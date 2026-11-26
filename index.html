@@ -100,6 +100,7 @@ input.num{width:100%;min-height:56px;font:600 1.4rem var(--font-d);border-radius
 .tag.no{background:var(--bad-soft);color:var(--bad)} .tag.skip{background:var(--warn-soft);color:var(--warn)} .tag.hint{background:var(--accent-soft);color:var(--accent)}
 .rv p{margin:4px 0}
 .sol{white-space:pre-line;margin:2px 0 0}
+.audio{background:var(--accent-soft);border-radius:12px;padding:12px;margin-bottom:12px}
 .sol-h{margin:8px 0 0;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -108,7 +109,7 @@ input.num{width:100%;min-height:56px;font:600 1.4rem var(--font-d);border-radius
 <main id="app" aria-live="polite"></main>
 <script>
 "use strict";
-function Q(q,opts,ans,h1,h2,sol){return{q:q,opts:opts,ans:ans,h1:h1,h2:h2,sol:sol};}
+function Q(q,opts,ans,h1,h2,sol,say){return{q:q,opts:opts,ans:ans,h1:h1,h2:h2,sol:sol,say:say||null};}
 //DATA-START
 const GRADES = {
 "5": { label: "Lớp 5", times: {toan: 120, viet: 60, anh: 45}, sets: [
@@ -173,14 +174,16 @@ Q("The cake ____ by my mother yesterday.", ["was made","made","is made","makes"]
   "Chủ ngữ “the cake” không tự làm ra, nên đây là câu bị động. Chú ý “yesterday”.",
   "Bị động quá khứ đơn: was/were + V3.",
   "Bánh được mẹ làm ra (chủ ngữ chịu tác động) nên là câu bị động. “Yesterday” là quá khứ đơn: was/were + V3. Chủ ngữ số ít nên dùng was made.\nVì sao các đáp án khác sai: “made” là câu chủ động (cái bánh không tự làm); “is made” là hiện tại; “makes” là chủ động hiện tại."),
-Q("Chọn từ trái nghĩa với “expensive”.", ["cheap","large","heavy","old"], "cheap",
-  "Expensive nói về giá cả.",
-  "Từ trái nghĩa cũng nói về giá cả, nhưng theo hướng ngược lại.",
-  "“Expensive” nghĩa là đắt, nói về giá. Từ trái nghĩa là “cheap” (rẻ).\nCác đáp án khác nói về thứ khác: large (to), heavy (nặng), old (cũ)."),
-Q("I have lived in Hanoi ____ five years.", ["for","since","in","at"], "for",
-  "“Five years” là một khoảng thời gian, không phải một mốc thời gian.",
-  "For + khoảng thời gian, since + mốc thời gian.",
-  "“Five years” là một khoảng thời gian (5 năm) nên dùng “for”. “Since” dùng với mốc thời gian (since 2020). “In/at” không dùng trong cấu trúc này.\nCâu đúng: I have lived in Hanoi for five years.")
+Q("🎧 Nghe đoạn văn rồi chọn đáp án đúng.\nLan thức dậy lúc mấy giờ?", ["6:15", "6:50", "7:00", "5:15"], "6:15",
+  "Nghe lại và chú ý con số đi kèm cụm “gets up” (thức dậy).",
+  "Trong bài có hai mốc giờ: giờ thức dậy và giờ đi học. Đề hỏi giờ thức dậy, là mốc được nói đầu tiên.",
+  "Bài nghe: “Lan is a fifth grade student. She gets up at six fifteen every morning. Then she brushes her teeth, has breakfast, and goes to school by bike at seven o'clock.”\nNghĩa: Lan là học sinh lớp 5. Mỗi sáng bạn ấy dậy lúc 6 giờ 15. Sau đó bạn đánh răng, ăn sáng và đạp xe đến trường lúc 7 giờ.\nGiải thích: “gets up at six fifteen” là dậy lúc 6:15. 7:00 là giờ đi học (“goes to school … at seven o'clock”), không phải giờ thức dậy.",
+  "Lan is a fifth grade student. She gets up at six fifteen every morning. Then she brushes her teeth, has breakfast, and goes to school by bike at seven o'clock."),
+Q("🎧 Nghe đoạn văn rồi chọn đáp án đúng.\nVào các ngày thứ Bảy, Tom chơi ở công viên cùng ai?", ["Con chó Max", "Em gái", "Bạn cùng lớp", "Mẹ"], "Con chó Max",
+  "Chú ý câu có từ “Saturdays” (các ngày thứ Bảy).",
+  "Sau “Saturdays”, bạn ấy nói “Max and I play in the park”. Hãy nhớ lại Max là ai (hay con gì) trong bài.",
+  "Bài nghe: “My name is Tom. I live in a small house near the park. I have a dog named Max. On Saturdays, Max and I play in the park together.”\nNghĩa: Mình tên là Tom. Mình sống trong một ngôi nhà nhỏ gần công viên. Mình có một con chó tên là Max. Vào các ngày thứ Bảy, Max và mình cùng chơi trong công viên.\nGiải thích: “I have a dog named Max” cho biết Max là con chó. “Max and I play in the park” nghĩa là Tom chơi cùng Max. Bài không nhắc đến em gái, bạn cùng lớp hay mẹ.",
+  "My name is Tom. I live in a small house near the park. I have a dog named Max. On Saturdays, Max and I play in the park together.")
 ]},
 // ===== LỚP 5 – BỘ 2 =====
 { toan: [
@@ -242,14 +245,16 @@ Q("English ____ in many countries.", ["speak","is spoken","spoke","speaks"], "is
   "Tiếng Anh không tự nói, mà được mọi người nói. Hãy nghĩ đến bị động.",
   "Bị động hiện tại đơn: am/is/are + V3.",
   "Tiếng Anh không tự nói mà được người ta nói, nên là câu bị động. Nói về sự thật hiện tại: is/are + V3. English số ít nên dùng is spoken.\nVì sao các đáp án khác sai: speak/spoke/speaks là câu chủ động."),
-Q("Chọn từ trái nghĩa với “ancient”.", ["modern","old","tall","quiet"], "modern",
-  "Ancient nghĩa là cổ xưa.",
-  "Từ trái nghĩa nói về thời hiện đại.",
-  "“Ancient” nghĩa là cổ xưa. Từ trái nghĩa là “modern” (hiện đại).\nCác đáp án khác: old (cũ, gần nghĩa), tall (cao), quiet (yên tĩnh) không phải từ trái nghĩa."),
-Q("She is ____ than her sister.", ["tall","taller","the tallest","more tall"], "taller",
-  "Câu có từ “than” nên là so sánh hơn.",
-  "Tính từ ngắn: thêm -er trước than.",
-  "Có từ “than” nên là so sánh hơn. Tính từ ngắn (tall) thêm -er: taller than.\nVì sao các đáp án khác sai: “the tallest” là so sánh nhất (không dùng với than); “more tall” sai vì tính từ ngắn không dùng more; “tall” không có dấu hiệu so sánh.")
+Q("🎧 Nghe đoạn văn rồi chọn đáp án đúng.\nHọc sinh KHÔNG cần mang theo thứ nào sau đây?", ["Mũ", "Chai nước", "Bữa trưa", "Máy tính bảng"], "Máy tính bảng",
+  "Nghe lại và ghi nhớ các vật được nhắc sau cụm “Please bring” (xin hãy mang theo).",
+  "Có 3 vật được nhắc: a hat, a bottle of water, your lunch. Đáp án là vật không nằm trong ba thứ này.",
+  "Bài nghe: “Hello, everyone. This week we have a school trip to the zoo. We will leave on Thursday at eight thirty. Please bring a hat, a bottle of water, and your lunch.”\nNghĩa: Xin chào các em. Tuần này chúng ta có chuyến đi thăm sở thú. Chúng ta sẽ khởi hành vào thứ Năm lúc 8 giờ 30. Các em hãy mang theo mũ, một chai nước và bữa trưa.\nGiải thích: Ba vật được nhắc là hat (mũ), bottle of water (chai nước), lunch (bữa trưa). “Máy tính bảng” (tablet) không được nhắc đến nên là đáp án đúng cho câu hỏi “KHÔNG cần mang”.",
+  "Hello, everyone. This week we have a school trip to the zoo. We will leave on Thursday at eight thirty. Please bring a hat, a bottle of water, and your lunch."),
+Q("🎧 Nghe đoạn văn rồi điền số.\nAnna được trả lại bao nhiêu nghìn đồng tiền thừa? (Viết số)", null, [8],
+  "Nghe lại hai con số: giá quyển vở và số tiền Anna đưa cho người bán.",
+  "Tiền thừa = tiền đưa − giá tiền. Hãy lấy số lớn trừ đi số nhỏ.",
+  "Bài nghe: “Anna wants to buy a notebook. The notebook costs twelve thousand dong. Anna gives the shop assistant twenty thousand dong.”\nNghĩa: Anna muốn mua một quyển vở. Quyển vở giá 12 nghìn đồng. Anna đưa cho người bán hàng 20 nghìn đồng.\nGiải thích: Giá: twelve thousand = 12 nghìn. Anna đưa: twenty thousand = 20 nghìn. Tiền thừa = 20 − 12 = 8 nghìn đồng. Kiểm tra: 12 + 8 = 20 ✓.",
+  "Anna wants to buy a notebook. The notebook costs twelve thousand dong. Anna gives the shop assistant twenty thousand dong.")
 ]},
 // ===== LỚP 5 – BỘ 3 =====
 { toan: [
@@ -311,14 +316,16 @@ Q("This is the boy ____ won the prize.", ["who","which","whose","where"], "who",
   "Từ cần điền thay thế cho một người, làm chủ ngữ trong mệnh đề quan hệ.",
   "Chọn đại từ quan hệ chỉ người.",
   "Chỗ trống thay cho “the boy” (người) và làm chủ ngữ của “won the prize”, nên dùng who.\nVì sao các đáp án khác sai: which dùng cho vật; whose chỉ sở hữu (whose + danh từ); where chỉ nơi chốn."),
-Q("Chọn từ trái nghĩa với “difficult”.", ["easy","hard","heavy","late"], "easy",
-  "Difficult nghĩa là khó.",
-  "Loại “hard” vì nó cũng có nghĩa là khó.",
-  "Difficult là khó; trái nghĩa là “easy” (dễ).\n“Hard” cũng có nghĩa là khó (đồng nghĩa), “heavy” là nặng, “late” là muộn."),
-Q("We ____ to the beach last summer.", ["go","went","have gone","going"], "went",
-  "“Last summer” là mốc thời gian đã qua.",
-  "Dùng quá khứ đơn của động từ go.",
-  "“Last summer” là thời gian đã qua nên dùng quá khứ đơn. Go → went.\nVì sao các đáp án khác sai: go (hiện tại), have gone (hiện tại hoàn thành, không đi với mốc “last summer”), going (thiếu to be).")
+Q("🎧 Nghe đoạn văn rồi chọn đáp án đúng.\nBuổi tối gia đình Ben làm gì?", ["Ăn hải sản ở một nhà hàng nhỏ", "Xây lâu đài cát", "Bơi ở biển", "Về nhà xem phim"], "Ăn hải sản ở một nhà hàng nhỏ",
+  "Tìm cụm “In the evening” (vào buổi tối).",
+  "Sau “In the evening”, bạn nghe thấy động từ “ate” (đã ăn). Họ ăn món gì, ở đâu?",
+  "Bài nghe: “Yesterday was Sunday. Ben went to the beach with his family. They swam in the sea and built a sandcastle. In the evening, they ate seafood at a small restaurant.”\nNghĩa: Hôm qua là Chủ nhật. Ben đi biển cùng gia đình. Họ bơi ở biển và xây một lâu đài cát. Buổi tối, họ ăn hải sản ở một nhà hàng nhỏ.\nGiải thích: “In the evening, they ate seafood at a small restaurant” là buổi tối ăn hải sản ở nhà hàng nhỏ. Bơi và xây lâu đài cát (swam, built a sandcastle) là việc làm ban ngày ở bãi biển.",
+  "Yesterday was Sunday. Ben went to the beach with his family. They swam in the sea and built a sandcastle. In the evening, they ate seafood at a small restaurant."),
+Q("🎧 Nghe đánh vần rồi chọn từ đúng.\nCon nghe thấy các chữ cái của từ nào?", ["bridge", "bride", "brigde", "bring"], "bridge",
+  "Ghi lại từng chữ cái nghe được, rồi so với các đáp án.",
+  "Có 6 chữ cái; hai chữ D và G đứng cạnh nhau, D đứng trước G.",
+  "Bài nghe: “Please spell the word. B. R. I. D. G. E.”\nNghĩa: Hãy đánh vần từ này. B-R-I-D-G-E.\nGiải thích: Ghép các chữ cái theo thứ tự nghe được: B-R-I-D-G-E = “bridge” (cây cầu). “brigde” sai thứ tự (G trước D); “bride” (cô dâu) và “bring” (mang) chỉ có 5 chữ cái.",
+  "Please spell the word. B. R. I. D. G. E.")
 ]},
 // ===== LỚP 5 – BỘ 4 =====
 { toan: [
@@ -379,14 +386,16 @@ Q("The window ____ by the boy.", ["broke","was broken","is breaking","breaks"], 
   "Cửa sổ là đối tượng bị tác động, nên đây là câu bị động quá khứ.",
   "Bị động quá khứ đơn: was/were + V3. Break → broken.",
   "Cửa sổ bị làm vỡ (chịu tác động) nên là câu bị động: was + V3. V3 của break là broken.\nVì sao các đáp án khác sai: “broke” là chủ động quá khứ; “is breaking” là hiện tại tiếp diễn chủ động; “breaks” là chủ động hiện tại."),
-Q("Chọn từ trái nghĩa với “generous”.", ["selfish","kind","friendly","polite"], "selfish",
-  "Generous là hào phóng, rộng lượng.",
-  "Chọn từ chỉ người chỉ nghĩ đến bản thân.",
-  "Generous là hào phóng, rộng rãi với người khác. Trái nghĩa là “selfish” (ích kỷ, chỉ nghĩ đến mình).\nKind (tốt bụng), friendly (thân thiện), polite (lịch sự) đều là tính cách tốt, không phải từ trái nghĩa."),
-Q("She asked me ____ I liked music.", ["that","if","what","which"], "if",
-  "Đây là câu hỏi Yes/No được tường thuật lại.",
-  "Câu hỏi Yes/No khi tường thuật dùng if hoặc whether.",
-  "Câu hỏi gốc dạng Yes/No (“Do you like music?”) khi tường thuật dùng if (hoặc whether).\nVì sao các đáp án khác sai: that dùng cho câu kể; what, which dùng khi câu hỏi có từ để hỏi.")
+Q("🎧 Nghe đoạn văn rồi chọn đáp án đúng.\nBuổi chiều ngày mai thời tiết thế nào?", ["Mưa to", "Nắng nóng", "Nhiều mây", "Mát và có gió"], "Mưa to",
+  "Tìm cụm “In the afternoon” (vào buổi chiều).",
+  "Sau buổi chiều có nhắc đến “umbrella” (cái ô). Thời tiết nào thì cần mang ô?",
+  "Bài nghe: “Here is the weather forecast for tomorrow. In the morning, it will be cloudy. In the afternoon, it will rain heavily, so please take an umbrella. In the evening, it will be cool and windy.”\nNghĩa: Đây là dự báo thời tiết ngày mai. Buổi sáng trời nhiều mây. Buổi chiều trời sẽ mưa to, vì vậy hãy mang theo ô. Buổi tối trời mát và có gió.\nGiải thích: “In the afternoon, it will rain heavily” là buổi chiều mưa to. Nhiều mây là buổi sáng (morning); mát và có gió là buổi tối (evening); bài không nói trời nắng nóng.",
+  "Here is the weather forecast for tomorrow. In the morning, it will be cloudy. In the afternoon, it will rain heavily, so please take an umbrella. In the evening, it will be cool and windy."),
+Q("🎧 Nghe đoạn văn rồi chọn đáp án đúng.\nThư viện đóng cửa cả ngày vào ngày nào?", ["Chủ nhật", "Thứ Bảy", "Thứ Hai", "Thứ Sáu"], "Chủ nhật",
+  "Tìm từ “closed” (đóng cửa) trong bài.",
+  "“closed on …” là ngày đóng cửa cả ngày. Thứ Bảy thư viện chỉ mở đến 12 giờ, không phải đóng cả ngày.",
+  "Bài nghe: “Welcome to the town library. It opens at eight in the morning and closes at five in the afternoon, from Monday to Friday. On Saturday, it is open only until twelve o'clock. It is closed on Sunday.”\nNghĩa: Chào mừng đến thư viện thị trấn. Thư viện mở cửa lúc 8 giờ sáng và đóng cửa lúc 5 giờ chiều, từ thứ Hai đến thứ Sáu. Vào thứ Bảy, thư viện chỉ mở đến 12 giờ. Chủ nhật thư viện đóng cửa.\nGiải thích: “It is closed on Sunday” nghĩa là Chủ nhật đóng cửa cả ngày. Thứ Hai đến thứ Sáu thư viện mở bình thường; thứ Bảy chỉ mở nửa ngày nên không phải đáp án.",
+  "Welcome to the town library. It opens at eight in the morning and closes at five in the afternoon, from Monday to Friday. On Saturday, it is open only until twelve o'clock. It is closed on Sunday.")
 ]},
 // ===== LỚP 5 – BỘ 5 =====
 { toan: [
@@ -447,14 +456,16 @@ Q("This is the book ____ I bought yesterday.", ["who","which","whose","when"], "
   "Từ cần điền thay cho vật (the book).",
   "Chọn đại từ quan hệ chỉ vật.",
   "Chỗ trống thay cho “the book” (vật) và làm tân ngữ trong mệnh đề, nên dùng which.\nVì sao các đáp án khác sai: who dùng cho người; whose chỉ sở hữu; when chỉ thời gian."),
-Q("He is interested ____ science.", ["in","on","at","for"], "in",
-  "Đây là cụm cố định: be interested + giới từ.",
-  "Interested đi với giới từ “in”.",
-  "Cụm cố định: be interested in + danh từ (quan tâm đến). Nên dùng “in”.\nCác giới từ on, at, for không đi với interested."),
-Q("The film was so boring ____ I fell asleep.", ["that","than","because","but"], "that",
-  "Cấu trúc so … that diễn tả kết quả.",
-  "so + tính từ + that + mệnh đề.",
-  "Cấu trúc so + tính từ + that + mệnh đề nghĩa là “quá … đến nỗi …”. Bộ phim chán đến nỗi tôi ngủ quên.\nVì sao các đáp án khác sai: than (so sánh hơn), because (không đi với so), but (chỉ tương phản).")
+Q("🎧 Nghe đoạn văn rồi điền số.\nPeter tập bóng rổ mấy lần mỗi tuần? (Viết số)", null, [3],
+  "Trong bài có nhiều con số (tuổi, số lần). Hãy chú ý số đứng trước “times a week”.",
+  "“times a week” nghĩa là số lần mỗi tuần. Không phải số 12, vì 12 là tuổi của Peter.",
+  "Bài nghe: “My brother is Peter. He is twelve years old, and he is very tall. He likes playing basketball, and he is in the school team. He practices three times a week.”\nNghĩa: Anh trai mình là Peter. Anh ấy 12 tuổi và rất cao. Anh thích chơi bóng rổ và ở trong đội của trường. Anh tập ba lần một tuần.\nGiải thích: “three times a week” nghĩa là 3 lần mỗi tuần. Số “twelve” là tuổi của Peter nên không dùng để trả lời câu hỏi này.",
+  "My brother is Peter. He is twelve years old, and he is very tall. He likes playing basketball, and he is in the school team. He practices three times a week."),
+Q("🎧 Nghe đoạn văn rồi chọn đáp án đúng.\nBưu điện nằm ngay bên cạnh nơi nào?", ["Ngân hàng", "Siêu thị", "Đèn giao thông", "Trường học"], "Ngân hàng",
+  "Phân biệt “next to” (bên cạnh) và “opposite” (đối diện).",
+  "Câu cuối có cả hai từ này. Đáp án là nơi đứng sau “next to”.",
+  "Bài nghe: “Excuse me, where is the post office? Go straight along this street. Turn left at the traffic lights. The post office is next to the bank, opposite the supermarket.”\nNghĩa: Xin lỗi, bưu điện ở đâu ạ? Hãy đi thẳng dọc con đường này. Rẽ trái ở chỗ đèn giao thông. Bưu điện nằm cạnh ngân hàng, đối diện siêu thị.\nGiải thích: “next to the bank” là bên cạnh ngân hàng. “opposite the supermarket” là đối diện siêu thị (không phải bên cạnh). Đèn giao thông chỉ là nơi rẽ trái, còn trường học không được nhắc đến.",
+  "Excuse me, where is the post office? Go straight along this street. Turn left at the traffic lights. The post office is next to the bank, opposite the supermarket.")
 ]}
 ]},
 "2": { label: "Lớp 2", times: {toan: 90, viet: 60, anh: 45}, sets: [
@@ -514,14 +525,16 @@ Q("How many legs does a cat have?", ["four","two","six","ten"], "four",
   "Một con mèo đi bằng mấy chân?",
   "Đếm chân của mèo: bốn chân.",
   "Con mèo (cat) có 4 chân. Four = 4.\nTwo là 2, six là 6, ten là 10."),
-Q("Hello! How are you?", ["I'm fine, thank you.","I am seven apples.","Goodbye, book.","Blue dog."], "I'm fine, thank you.",
-  "Đây là câu hỏi thăm sức khỏe.",
-  "Chọn câu trả lời lịch sự và có nghĩa.",
-  "“How are you?” là câu hỏi thăm sức khỏe, nên trả lời “I'm fine, thank you.” (Mình khỏe, cảm ơn bạn).\nCác câu khác không trả lời câu hỏi và không có nghĩa phù hợp."),
-Q("“Book” nghĩa là gì?", ["quyển sách","cái bút","cái bàn","cái ghế"], "quyển sách",
-  "Ta đọc vật này ở trường.",
-  "Book bắt đầu bằng chữ B.",
-  "Book = quyển sách.\nCác đáp án khác: pen là cái bút, table là cái bàn, chair là cái ghế.")
+Q("🎧 Nghe rồi chọn đáp án đúng.\nCon nghe thấy từ nào?", ["cat", "hat", "bat", "cap"], "cat",
+  "Nghe lại, chú ý âm đầu và âm cuối của từ.",
+  "Từ này bắt đầu bằng âm “c” và kết thúc bằng âm “t”.",
+  "Bài nghe: “Cat. Cat. It is a cat.”\nNghĩa: Con mèo. Con mèo. Đó là một con mèo.\nGiải thích: Từ được đọc là “cat” (con mèo). “hat” là cái mũ, “bat” là con dơi, “cap” là cái nắp hoặc mũ lưỡi trai; âm đầu hoặc âm cuối của chúng khác “cat”.",
+  "Cat. Cat. It is a cat."),
+Q("🎧 Nghe rồi chọn đáp án đúng.\nMai mấy tuổi?", ["6 tuổi", "7 tuổi", "8 tuổi", "9 tuổi"], "7 tuổi",
+  "Nghe lại câu có từ “years old” (tuổi).",
+  "Hãy lấy số đứng ngay trước “years old”. Đếm: five, six, … rồi nghe xem số nào.",
+  "Bài nghe: “Hello! My name is Mai. I am seven years old.”\nNghĩa: Xin chào! Mình tên là Mai. Mình 7 tuổi.\nGiải thích: “I am seven years old” nghĩa là Mình 7 tuổi. Seven = 7.",
+  "Hello! My name is Mai. I am seven years old.")
 ]},
 // ===== LỚP 2 – BỘ 2 =====
 { toan: [
@@ -580,14 +593,16 @@ Q("“Seven” là số mấy?", ["5","6","7","8"], "7",
   "Đếm: one, two, three, four, five, six, …",
   "Seven đứng ngay sau six.",
   "Đếm: one, two, three, four, five, six, seven. Seven = 7."),
-Q("“Apple” là quả gì?", ["táo","chuối","cam","nho"], "táo",
-  "Apple bắt đầu bằng chữ A, quả này có màu đỏ hoặc xanh.",
-  "Đây là quả tròn, ăn giòn và ngọt.",
-  "Apple = quả táo.\nCác đáp án khác: banana là chuối, orange là cam, grapes là nho."),
-Q("“Goodbye” nghĩa là gì?", ["tạm biệt","xin chào","cảm ơn","xin lỗi"], "tạm biệt",
-  "Ta nói câu này khi chia tay.",
-  "Bye là viết tắt của từ này.",
-  "Goodbye = tạm biệt (nói khi chia tay).\nCác đáp án khác: hello là xin chào, thank you là cảm ơn, sorry là xin lỗi.")
+Q("🎧 Nghe rồi chọn đáp án đúng.\nBạn nhỏ thích màu gì?", ["Đỏ", "Xanh", "Vàng", "Đen"], "Đỏ",
+  "Nghe lại câu đầu tiên, chú ý từ chỉ màu sắc.",
+  "Từ đầu tiên sau “I like” là một màu sắc.",
+  "Bài nghe: “I like red. I like apples. Red apples are nice.”\nNghĩa: Mình thích màu đỏ. Mình thích táo. Táo đỏ rất ngon.\nGiải thích: “I like red” nghĩa là Mình thích màu đỏ. Red = đỏ. “apples” là quả táo, không phải màu sắc.",
+  "I like red. I like apples. Red apples are nice."),
+Q("🎧 Nghe rồi chọn đáp án đúng.\nCô giáo bảo làm gì ĐẦU TIÊN?", ["Đứng lên", "Ngồi xuống", "Mở sách", "Đóng sách"], "Đứng lên",
+  "Câu hỏi hỏi việc ĐẦU TIÊN. Hãy nghe câu đầu tiên.",
+  "Câu đầu có từ “Stand”. Stand up nghĩa là đứng lên.",
+  "Bài nghe: “Stand up, please. Sit down, please. Open your book.”\nNghĩa: Mời các em đứng lên. Mời các em ngồi xuống. Hãy mở sách ra.\nGiải thích: Thứ tự: 1) Stand up (đứng lên), 2) Sit down (ngồi xuống), 3) Open your book (mở sách). Việc đầu tiên là đứng lên.",
+  "Stand up, please. Sit down, please. Open your book.")
 ]},
 // ===== LỚP 2 – BỘ 3 =====
 { toan: [
@@ -646,14 +661,16 @@ Q("This is a ____. (Đây là cái ghế)", ["chair","table","door","pen"], "cha
   "Cái ghế dùng để ngồi.",
   "Chair bắt đầu bằng chữ C.",
   "Chair = cái ghế (để ngồi).\nCác đáp án khác: table là cái bàn, door là cái cửa, pen là cái bút."),
-Q("“Thank you” nghĩa là gì?", ["cảm ơn","xin lỗi","chào buổi sáng","tạm biệt"], "cảm ơn",
-  "Ta nói câu này khi được giúp đỡ.",
-  "Thank you rất lịch sự.",
-  "Thank you = cảm ơn.\nCác đáp án khác: sorry là xin lỗi, Good morning là chào buổi sáng, Goodbye là tạm biệt."),
-Q("How many fingers are there on one hand?", ["five","four","three","ten"], "five",
-  "Hãy đếm ngón tay của một bàn tay.",
-  "Một bàn tay có 5 ngón, 5 đọc là “five”.",
-  "Một bàn tay có 5 ngón; số 5 đọc là five.\nFour là 4, three là 3, ten là 10.")
+Q("🎧 Nghe rồi chọn đáp án đúng.\nCon chó có màu gì?", ["Nâu", "Đen", "Trắng", "Vàng"], "Nâu",
+  "Nghe câu có từ chỉ màu sắc sau “It is”.",
+  "Màu này giống màu của sô-cô-la và gỗ.",
+  "Bài nghe: “I have a dog. It is brown. It is big.”\nNghĩa: Mình có một con chó. Nó màu nâu. Nó to.\nGiải thích: “It is brown” nghĩa là Nó màu nâu. Brown = nâu. “big” nghĩa là to, nói về kích thước.",
+  "I have a dog. It is brown. It is big."),
+Q("🎧 Nghe rồi chọn đáp án đúng.\nSố cuối cùng con nghe được là số mấy?", ["4", "5", "6", "7"], "6",
+  "Đếm theo: one, two, three, … và chú ý số cuối cùng.",
+  "Số cuối cùng đứng sau “five”.",
+  "Bài nghe: “Count with me. One, two, three, four, five, six.”\nNghĩa: Cùng đếm với mình nào. Một, hai, ba, bốn, năm, sáu.\nGiải thích: Dãy số: one (1), two (2), three (3), four (4), five (5), six (6). Số cuối cùng là six = 6.",
+  "Count with me. One, two, three, four, five, six.")
 ]},
 // ===== LỚP 2 – BỘ 4 =====
 { toan: [
@@ -711,14 +728,16 @@ Q("“Green” là màu gì?", ["xanh lá","đỏ","tím","hồng"], "xanh lá",
   "Màu của lá cây.",
   "Green bắt đầu bằng chữ G.",
   "Green = màu xanh lá.\nCác đáp án khác: red là đỏ, purple là tím, pink là hồng."),
-Q("Ta nói “Good morning” khi nào?", ["buổi sáng","buổi tối","trước khi đi ngủ","buổi chiều"], "buổi sáng",
-  "Morning là buổi sớm.",
-  "Gặp nhau lúc mặt trời mọc.",
-  "Morning là buổi sáng nên “Good morning” là chào buổi sáng.\nBuổi chiều nói Good afternoon; buổi tối nói Good evening; trước khi đi ngủ nói Good night."),
-Q("“Mother” nghĩa là gì?", ["mẹ","bố","ông","bà"], "mẹ",
-  "Người sinh ra em và chăm sóc em.",
-  "Mom là cách nói ngắn của từ này.",
-  "Mother = mẹ.\nCác đáp án khác: father là bố, grandfather là ông, grandmother là bà.")
+Q("🎧 Nghe rồi chọn đáp án đúng.\nMẹ của bạn nhỏ làm nghề gì?", ["Giáo viên", "Bác sĩ", "Ca sĩ", "Đầu bếp"], "Giáo viên",
+  "Nghe câu thứ hai, sau “She is a …”.",
+  "Từ “teacher” là nghề của người dạy học ở trường.",
+  "Bài nghe: “This is my mother. She is a teacher. She is kind.”\nNghĩa: Đây là mẹ của mình. Mẹ là giáo viên. Mẹ rất tốt bụng.\nGiải thích: “She is a teacher” nghĩa là Mẹ là giáo viên. Teacher = giáo viên. “kind” nghĩa là tốt bụng.",
+  "This is my mother. She is a teacher. She is kind."),
+Q("🎧 Nghe rồi chọn đáp án đúng.\nBạn nhỏ KHÔNG nhắc đến quả nào?", ["Nho", "Táo", "Chuối", "Cam"], "Nho",
+  "Nghe lại và đếm xem bạn nhỏ nhắc đến mấy loại quả.",
+  "Có 3 loại quả: apples, bananas, oranges. Đáp án là quả không nằm trong ba loại này.",
+  "Bài nghe: “I like apples. I like bananas. I like oranges.”\nNghĩa: Mình thích táo. Mình thích chuối. Mình thích cam.\nGiải thích: Các quả được nhắc: apples (táo), bananas (chuối), oranges (cam). “Nho” (grapes) không được nhắc đến.",
+  "I like apples. I like bananas. I like oranges.")
 ]},
 // ===== LỚP 2 – BỘ 5 =====
 { toan: [
@@ -776,14 +795,16 @@ Q("“Sun” nghĩa là gì?", ["mặt trời","mặt trăng","ngôi sao","đám
   "Vật này chiếu sáng vào ban ngày.",
   "Sun bắt đầu bằng chữ S.",
   "Sun = mặt trời.\nCác đáp án khác: moon là mặt trăng, star là ngôi sao, cloud là đám mây."),
-Q("“Bird” nghĩa là gì?", ["con chim","con cá","con chó","con mèo"], "con chim",
-  "Con vật này có cánh và biết bay.",
-  "Bird bắt đầu bằng chữ B.",
-  "Bird = con chim (biết bay).\nCác đáp án khác: fish là cá, dog là chó, cat là mèo."),
-Q("“Nice to meet you.” Ta trả lời thế nào?", ["Nice to meet you, too.","Goodbye.","I am a cat.","Yes, a book."], "Nice to meet you, too.",
-  "Đây là câu chào khi gặp lần đầu.",
-  "Chọn câu có nghĩa là Mình cũng rất vui được gặp bạn.",
-  "“Nice to meet you” (Rất vui được gặp bạn) thì đáp lại “Nice to meet you, too.” (Mình cũng vậy).\nCác câu khác không hợp nghĩa.")
+Q("🎧 Nghe rồi chọn đáp án đúng.\nHôm nay là thứ mấy?", ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Chủ nhật"], "Thứ Hai",
+  "Nghe câu đầu tiên, chú ý từ chỉ ngày trong tuần.",
+  "Từ đó bắt đầu bằng chữ M. Đó là ngày đầu tuần đi học.",
+  "Bài nghe: “Today is Monday. It is sunny. I go to school.”\nNghĩa: Hôm nay là thứ Hai. Trời nắng. Mình đi học.\nGiải thích: “Today is Monday” nghĩa là Hôm nay là thứ Hai. Monday = thứ Hai. “sunny” nghĩa là có nắng.",
+  "Today is Monday. It is sunny. I go to school."),
+Q("🎧 Nghe rồi chọn đáp án đúng.\nBạn nhỏ có mấy anh/em trai?", ["1", "2", "3", "4"], "2",
+  "Chú ý số đứng trước từ “brothers” (anh/em trai).",
+  "Bạn nhỏ có hai loại: brothers và sister. Hãy nghe số đứng trước “brothers”.",
+  "Bài nghe: “I have two brothers and one sister.”\nNghĩa: Mình có hai anh/em trai và một chị/em gái.\nGiải thích: “two brothers” nghĩa là hai anh/em trai. “one sister” là một chị/em gái (không phải anh/em trai).",
+  "I have two brothers and one sister.")
 ]}
 ]}
 };
@@ -793,7 +814,7 @@ Q("“Nice to meet you.” Ta trả lời thế nào?", ["Nice to meet you, too.
 var STORE_KEY = "luyen-tap-moi-ngay-v1";
 var SUBJ = {toan: "Toán tư duy", viet: "Tiếng Việt", anh: "Tiếng Anh"};
 var ORDER = ["toan", "viet", "anh"];
-var SET_COUNT = 5, PER_SUBJ = 5, MAX_SCORE = 30;
+var SET_COUNT = 5, PER_SUBJ = 5, MAX_SCORE = 30, LISTEN_EXTRA = 15;
 var storageOK = true;
 var store = {grade: "5", hist: {}};
 
@@ -878,11 +899,48 @@ function last7(g) {
 var ui = {screen: "home", setIdx: null, timerId: null};
 var run = null;
 
+/* ---- phát âm bài nghe (Web Speech API của trình duyệt) ---- */
+var CAN_SPEAK = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+function stopSpeak() { try { if (CAN_SPEAK) window.speechSynthesis.cancel(); } catch (e) {} }
+function pickVoice() {
+  try {
+    var vs = window.speechSynthesis.getVoices() || [], i;
+    for (i = 0; i < vs.length; i++) if (/^en[-_]US/i.test(vs[i].lang)) return vs[i];
+    for (i = 0; i < vs.length; i++) if (/^en/i.test(vs[i].lang)) return vs[i];
+  } catch (e) {}
+  return null;
+}
+function speak(text, rate) {
+  if (!CAN_SPEAK) return;
+  try {
+    stopSpeak();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = rate; u.pitch = 1;
+    var v = pickVoice(); if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function audioBox(qd) {
+  var box = el("div", {class: "audio"});
+  if (CAN_SPEAK) {
+    box.appendChild(el("div", {class: "row"},
+      el("button", {type: "button", class: "btn primary", id: "playbtn", text: "🔊 Nghe", onclick: function () { speak(qd.say, 0.9); }}),
+      el("button", {type: "button", class: "btn", id: "slowbtn", text: "🐢 Nghe chậm", onclick: function () { speak(qd.say, 0.6); }})));
+    box.appendChild(el("p", {class: "muted", style: "font-size:.85rem;margin:6px 0 0",
+      text: "Bài nghe tự phát khi vào câu. Con có thể nghe lại nhiều lần. Nếu không nghe thấy tiếng, hãy bật âm lượng."}));
+  } else {
+    box.appendChild(el("div", {class: "notice", role: "alert"},
+      "Thiết bị này chưa hỗ trợ phát âm tiếng Anh. Phụ huynh vui lòng đọc to giúp bé: ",
+      el("b", {text: "“" + qd.say + "”"})));
+  }
+  return box;
+}
+
 function stopTimer() { if (ui.timerId) { clearInterval(ui.timerId); ui.timerId = null; } }
 
 /* ================= MÀN HÌNH CHỦ ================= */
 function renderHome() {
-  stopTimer();
+  stopTimer(); stopSpeak();
   ui.screen = "home";
   var g = store.grade, G = GRADES[g], today = histFor(g)[dateKey(new Date())];
   var setIdx = ui.setIdx === null ? defaultSet() : ui.setIdx;
@@ -937,7 +995,7 @@ function renderHome() {
     el("section", {class: "card"}, el("h3", {text: "7 ngày gần nhất"}), chart),
     el("section", {class: "card"}, el("h3", {text: "Thời gian mỗi câu"}), times,
       el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
-        text: "Hết giờ sẽ hiện gợi ý 1; 30 giây sau hiện gợi ý 2. Con vẫn làm tiếp được."})),
+        text: "Câu nghe được cộng thêm 15 giây. Hết giờ sẽ hiện gợi ý 1; 30 giây sau hiện gợi ý 2. Con vẫn làm tiếp được."})),
     el("section", {class: "card"}, el("h3", {text: "Dành cho phụ huynh"}),
       el("label", {class: "f", for: "setsel", text: "Chọn bộ đề"}), sel,
       el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
@@ -950,7 +1008,7 @@ function startRun(g, setIdx) {
   var G = GRADES[g], set = G.sets[setIdx], list = [];
   ORDER.forEach(function (s) {
     set[s].forEach(function (q) {
-      list.push({subj: s, q: q.q, opts: q.opts ? shuffle(q.opts) : null, ans: q.ans, h1: q.h1, h2: q.h2, sol: q.sol});
+      list.push({subj: s, q: q.q, opts: q.opts ? shuffle(q.opts) : null, ans: q.ans, h1: q.h1, h2: q.h2, sol: q.sol, say: q.say});
     });
   });
   run = {grade: g, setIdx: setIdx, list: list, i: 0, results: [], times: G.times};
@@ -958,13 +1016,14 @@ function startRun(g, setIdx) {
 }
 
 function startQuestion() {
-  var qd = run.list[run.i], limit = run.times[qd.subj];
+  var qd = run.list[run.i], limit = run.times[qd.subj] + (qd.say ? LISTEN_EXTRA : 0);
   run.cur = {start: Date.now(), limit: limit, hint: 0, answered: false, sel: null};
   ui.screen = "quiz";
   renderQuestion();
   stopTimer();
   ui.timerId = setInterval(tick, 250);
   tick();
+  if (run.list[run.i].say) speak(run.list[run.i].say, 0.9);
 }
 
 function curPts() { return run.results.reduce(function (a, r) { return a + r.pts; }, 0); }
@@ -989,7 +1048,7 @@ function renderQuestion() {
 
   show([
     el("div", {class: "topline"},
-      el("span", {class: "chip", text: SUBJ[qd.subj]}),
+      el("span", {class: "chip", text: SUBJ[qd.subj] + (qd.say ? " · Nghe 🎧" : "")}),
       el("span", {class: "muted", id: "pts", text: "Câu " + (run.i + 1) + "/" + n + " · " + curPts() + " điểm"})),
     el("div", {class: "prog", "aria-hidden": "true"}, el("i", {style: "width:" + Math.round(run.i / n * 100) + "%"})),
     el("section", {class: "card"},
@@ -997,6 +1056,7 @@ function renderQuestion() {
         el("span", {class: "t", id: "tt", text: fmtTime(c.limit)}),
         el("span", {class: "track", "aria-hidden": "true"}, el("i", {id: "tbar", style: "width:100%"}))),
       el("p", {class: "qtext", id: "qtext", text: qd.q}),
+      qd.say ? audioBox(qd) : null,
       inputWrap,
       el("div", {id: "hints"}),
       el("p", {class: "msg", id: "msg", role: "alert"}),
@@ -1130,7 +1190,7 @@ function comment(score) {
 }
 
 function finishRun() {
-  stopTimer();
+  stopTimer(); stopSpeak();
   var per = {toan: 0, viet: 0, anh: 0}, total = 0;
   run.results.forEach(function (r) { per[r.subj] += r.pts; total += r.pts; });
   histFor(run.grade)[dateKey(new Date())] = {score: total, toan: per.toan, viet: per.viet, anh: per.anh, set: run.setIdx, ts: Date.now()};

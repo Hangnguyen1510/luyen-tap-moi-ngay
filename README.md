@@ -57,6 +57,14 @@ Mỗi lớp có bộ đề riêng và lịch sử riêng, chọn bằng hai nút
 - Nếu trình duyệt không cho lưu, trang vẫn chạy và báo rằng lịch sử sẽ mất khi đóng trang.
 - Điểm không đồng bộ giữa các thiết bị; mỗi bé nên dùng thiết bị của mình.
 
+### 3.6 Câu nghe (Tiếng Anh)
+- Mỗi bộ đề có 2 trong 5 câu Tiếng Anh là câu nghe (tổng vẫn 15 câu, 30 điểm).
+- Bài nghe được đọc bằng giọng tiếng Anh có sẵn của trình duyệt (Web Speech API), tự phát khi vào câu; có nút "Nghe" và "Nghe chậm", nghe lại không giới hạn.
+- Nội dung bài nghe được ẩn khi làm bài; chỉ hiện trong phần giải thích sau khi trả lời, kèm bản dịch tiếng Việt.
+- Câu nghe được cộng thêm 15 giây so với thời gian Tiếng Anh thông thường.
+- Nếu thiết bị không hỗ trợ phát âm, trang hiện nội dung để phụ huynh đọc to cho bé.
+- Khi thêm đề: dùng tham số thứ 7 của `Q(...)` là nội dung bài đọc, ví dụ `Q(đề, lựa_chọn, đáp_án, gợi_ý_1, gợi_ý_2, lời_giải, "bài đọc tiếng Anh")`. Viết số bằng chữ (six fifteen) để giọng đọc đúng.
+
 ## 4. Yêu cầu phi chức năng
 
 - Một tệp `index.html` duy nhất, không cần build. Phông chữ Baloo 2 và Be Vietnam Pro nạp từ Google Fonts, có phông dự phòng (Segoe UI, system-ui).
