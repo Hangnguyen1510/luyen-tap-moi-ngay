@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Luyện Tập Mỗi Ngày</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7ff;--card:#fff;--ink:#1f2540;--muted:#5d6486;--line:#dfe3f5;
+  --accent:#4f5bd5;--accent-ink:#fff;--accent-soft:#e8eaff;
+  --ok:#1a8a56;--ok-soft:#e1f6ec;--bad:#c93a3a;--bad-soft:#fde9e9;
+  --warn:#b45f00;--warn-soft:#fff1de;--shadow:0 4px 18px rgba(40,50,120,.08);--r:16px;
+  --font:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-d:"Baloo 2","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;
+}
+[data-grade="2"]{--accent:#c2570c;--accent-soft:#fff0e3}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#12152a;--card:#1b2040;--ink:#eef0ff;--muted:#a7addb;--line:#2e3563;
+    --accent:#8e9bff;--accent-ink:#10132b;--accent-soft:#262d5c;
+    --ok:#4fd39a;--ok-soft:#17382d;--bad:#ff8a8a;--bad-soft:#40202a;
+    --warn:#ffb14d;--warn-soft:#3f2e14;--shadow:0 4px 18px rgba(0,0,0,.35)}
+  [data-grade="2"]{--accent:#ffa05a;--accent-soft:#44301e}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font);
+  padding:max(12px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));overflow-x:hidden}
+#app{max-width:640px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-d);line-height:1.2;margin:0}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 14px}
+.brand h1{font-size:1.5rem}
+.brand small{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--accent-soft);padding:5px;border-radius:14px;margin-bottom:14px}
+.seg button{min-height:48px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 1.05rem var(--font-d);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{min-height:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--accent);background:transparent;color:var(--accent);font:600 1rem var(--font)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.big{width:100%;min-height:56px;font:700 1.2rem var(--font-d)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{border-color:var(--line);color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 140px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--accent-soft);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font:700 1.6rem var(--font-d)}
+.stat span{color:var(--muted);font-size:.85rem}
+.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:150px;margin-top:8px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:.78rem;color:var(--muted)}
+.bar{width:100%;max-width:34px;background:var(--accent);border-radius:8px 8px 3px 3px;min-height:4px}
+.bar.empty{background:transparent;border:2px dashed var(--line);min-height:6px;height:6px}
+.col b{color:var(--ink);font-size:.82rem}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+select{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit}
+.notice{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:.9rem;margin-bottom:14px}
+.muted{color:var(--muted)}
+table.times{width:100%;border-collapse:collapse;font-size:.92rem}
+table.times td{padding:4px 0}
+table.times td:last-child{text-align:right;font-weight:600}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.chip{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.85rem}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;background:var(--accent)}
+.timer{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.timer .t{font:700 1.6rem var(--font-d);min-width:84px}
+.timer .track{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.timer .track i{display:block;height:100%;background:var(--accent);transition:width .25s linear}
+.timer.warn .t{color:var(--warn)} .timer.warn .track i{background:var(--warn)}
+.timer.over .t{color:var(--bad)} .timer.over .track i{background:var(--bad)}
+.qtext{font-size:1.15rem;font-weight:500;white-space:pre-line;margin:0 0 14px}
+.opts{display:grid;gap:10px;margin-bottom:12px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:52px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 1rem var(--font)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:700 .9rem var(--font-d)}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+input.num{width:100%;min-height:56px;font:600 1.4rem var(--font-d);border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;margin-bottom:12px}
+.hint{border-left:5px solid var(--warn);background:var(--warn-soft);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:.96rem}
+.hint b{color:var(--warn)}
+.msg{color:var(--bad);font-weight:600;min-height:1.2em;margin:0 0 8px;font-size:.92rem}
+.fb{border-radius:12px;padding:12px 14px;margin:6px 0 12px}
+.fb.ok{background:var(--ok-soft)} .fb.no{background:var(--bad-soft)} .fb.skip{background:var(--warn-soft)}
+.fb h3{font-size:1.15rem;margin-bottom:4px}
+.fb.ok h3{color:var(--ok)} .fb.no h3{color:var(--bad)} .fb.skip h3{color:var(--warn)}
+.score{text-align:center}
+.score .big{font:700 3.2rem var(--font-d);color:var(--accent);line-height:1}
+.hbar{display:grid;grid-template-columns:92px 1fr 52px;align-items:center;gap:8px;margin:8px 0;font-size:.92rem}
+.hbar .tr{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.hbar .tr i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.rv{border-top:1px solid var(--line);padding:12px 0}
+.rv:first-child{border-top:0}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:99px;margin-right:6px}
+.tag.no{background:var(--bad-soft);color:var(--bad)} .tag.skip{background:var(--warn-soft);color:var(--warn)} .tag.hint{background:var(--accent-soft);color:var(--accent)}
+.rv p{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>
+"use strict";
+function Q(q,opts,ans,h1,h2,sol){return{q:q,opts:opts,ans:ans,h1:h1,h2:h2,sol:sol};}
+//DATA-START
+const GRADES = {
+"5": { label: "Lớp 5", times: {toan: 120, viet: 60, anh: 45}, sets: [
+// ===== LỚP 5 – BỘ 1 =====
+{ toan: [
+Q("Tổng của hai số là 84, hiệu của hai số là 18. Tìm số lớn.", null, [51],
+  "Vẽ sơ đồ đoạn thẳng: số lớn hơn số bé đúng một đoạn bằng hiệu.",
+  "Số lớn = (tổng + hiệu) : 2. Hãy tính (84 + 18) : 2.",
+  "Số lớn = (84 + 18) : 2 = 51. Số bé = 51 − 18 = 33. Kiểm tra: 51 + 33 = 84."),
+Q("Một hình chữ nhật có chu vi 56 cm, chiều dài hơn chiều rộng 6 cm. Tính diện tích hình chữ nhật đó (cm²).", null, [187],
+  "Tìm nửa chu vi trước, rồi dùng bài toán tổng – hiệu để tìm chiều dài và chiều rộng.",
+  "Nửa chu vi = 28 cm = dài + rộng. Dài = (28 + 6) : 2. Sau đó lấy dài × rộng.",
+  "Nửa chu vi: 56 : 2 = 28 cm. Dài = (28 + 6) : 2 = 17 cm, rộng = 11 cm. Diện tích = 17 × 11 = 187 cm²."),
+Q("Một xe máy đi từ A đến B với vận tốc 40 km/giờ, lúc về từ B đến A với vận tốc 60 km/giờ. Tính vận tốc trung bình (km/giờ) của xe trên cả đi lẫn về.", null, [48],
+  "Vận tốc trung bình không phải là trung bình cộng của hai vận tốc. Hãy lấy tổng quãng đường chia cho tổng thời gian.",
+  "Giả sử quãng đường AB dài 120 km (số chia hết cho cả 40 và 60). Tính thời gian đi, thời gian về.",
+  "Giả sử AB = 120 km: đi mất 120 : 40 = 3 giờ, về mất 120 : 60 = 2 giờ. Cả đi và về: 240 km trong 5 giờ, nên vận tốc trung bình = 240 : 5 = 48 km/giờ."),
+Q("Một lớp có 32 học sinh, mỗi bạn thích ít nhất một trong hai môn. 20 bạn thích bóng đá, 15 bạn thích bóng bàn. Có bao nhiêu bạn thích cả hai môn?", null, [3],
+  "Nếu cộng 20 và 15 thì những bạn thích cả hai môn bị đếm mấy lần?",
+  "Tổng 20 + 15 lớn hơn 32 bao nhiêu thì đó chính là số bạn bị đếm hai lần.",
+  "20 + 15 = 35, mà lớp chỉ có 32 bạn nên 35 − 32 = 3 bạn bị đếm hai lần. Vậy có 3 bạn thích cả hai môn."),
+Q("Tìm số tiếp theo của dãy: 2; 5; 11; 23; 47; ...", null, [95],
+  "Thử xem số sau gấp mấy lần số trước, rồi cộng hay trừ thêm bao nhiêu.",
+  "Quy luật: nhân 2 rồi cộng 1. Kiểm tra: 2 × 2 + 1 = 5. Áp dụng cho số 47.",
+  "Quy luật: số sau = số trước × 2 + 1. Số tiếp theo là 47 × 2 + 1 = 95.")
+], viet: [
+Q("Câu sau có quan hệ gì giữa hai vế? “Tuy trời rét đậm nhưng các bạn vẫn đến trường đúng giờ.”",
+  ["Nguyên nhân – kết quả","Tương phản","Điều kiện – kết quả","Tăng tiến"], "Tương phản",
+  "Hãy xem cặp quan hệ từ “tuy … nhưng”.",
+  "Hai vế của câu nói về hai điều trái ngược nhau: trời rét nhưng vẫn đi học đúng giờ.",
+  "Cặp quan hệ từ “tuy … nhưng” nối hai vế trái ngược nhau nên biểu thị quan hệ tương phản."),
+Q("Từ nào đồng nghĩa với “siêng năng”?",
+  ["lười biếng","chăm chỉ","vội vàng","nhút nhát"], "chăm chỉ",
+  "Siêng năng là làm việc đều đặn, không ngại khó.",
+  "Loại ngay từ mang nghĩa trái ngược là “lười biếng”.",
+  "“Siêng năng” và “chăm chỉ” cùng chỉ sự cần cù, chịu khó làm việc."),
+Q("Câu “Mặt trời xuống biển như hòn lửa.” sử dụng biện pháp tu từ nào?",
+  ["So sánh","Nhân hóa","Điệp ngữ","Ẩn dụ"], "So sánh",
+  "Tìm trong câu từ dùng để đối chiếu hai sự vật với nhau.",
+  "Từ “như” nối mặt trời với hòn lửa.",
+  "Câu dùng từ “như” để so sánh mặt trời với hòn lửa, nên là biện pháp so sánh."),
+Q("Từ nào sau đây là từ láy?",
+  ["xinh đẹp","lung linh","bầu trời","học sinh"], "lung linh",
+  "Từ láy có các tiếng giống nhau về âm đầu, vần hoặc cả hai.",
+  "Hai tiếng của từ láy thường không có nghĩa rõ ràng khi tách riêng.",
+  "“Lung linh” có hai tiếng lặp lại âm đầu “l”, là từ láy. Các từ còn lại là từ ghép."),
+Q("Trong câu “Bạn Lan, lớp trưởng lớp 5A, rất giỏi toán.”, bộ phận “lớp trưởng lớp 5A” có tác dụng gì?",
+  ["Giải thích thêm về “Bạn Lan”","Là vị ngữ của câu","Là trạng ngữ chỉ thời gian","Là trạng ngữ chỉ nơi chốn"], "Giải thích thêm về “Bạn Lan”",
+  "Bộ phận này được ngăn cách bằng hai dấu phẩy. Thử bỏ đi xem câu còn đủ ý không.",
+  "Nó cho biết thêm thông tin về người được nhắc đến ngay trước đó.",
+  "Bỏ bộ phận này, câu vẫn đủ ý: “Bạn Lan rất giỏi toán.” Nó chỉ bổ sung, giải thích thêm về Bạn Lan.")
+], anh: [
+Q("She ____ here since 2020.", ["live","lives","has lived","is living"], "has lived",
+  "Có mốc thời gian “since 2020”, hãy nhớ thì nào đi với since.",
+  "Since đi với thì hiện tại hoàn thành: has/have + V3. Chủ ngữ She dùng has.",
+  "“since 2020” dùng với thì hiện tại hoàn thành. She + has + lived."),
+Q("If it rains tomorrow, we ____ at home.", ["will stay","stayed","would stay","stay"], "will stay",
+  "Mệnh đề If ở hiện tại đơn, nói về chuyện có thể xảy ra ngày mai.",
+  "Câu điều kiện loại 1: If + hiện tại đơn, S + will + V.",
+  "Câu điều kiện loại 1: If it rains tomorrow, we will stay at home."),
+Q("The cake ____ by my mother yesterday.", ["was made","made","is made","makes"], "was made",
+  "Chủ ngữ “the cake” không tự làm ra, nên đây là câu bị động. Chú ý “yesterday”.",
+  "Bị động quá khứ đơn: was/were + V3.",
+  "Câu bị động ở quá khứ đơn: The cake was made by my mother yesterday."),
+Q("Chọn từ trái nghĩa với “expensive”.", ["cheap","large","heavy","old"], "cheap",
+  "Expensive nói về giá cả.",
+  "Từ trái nghĩa cũng nói về giá cả, nhưng theo hướng ngược lại.",
+  "“Expensive” (đắt) trái nghĩa với “cheap” (rẻ)."),
+Q("I have lived in Hanoi ____ five years.", ["for","since","in","at"], "for",
+  "“Five years” là một khoảng thời gian, không phải một mốc thời gian.",
+  "For + khoảng thời gian, since + mốc thời gian.",
+  "Five years là khoảng thời gian nên dùng “for”.")
+]},
+// ===== LỚP 5 – BỘ 2 =====
+{ toan: [
+Q("Tổng của hai số là 95, số lớn hơn số bé 15. Tìm số bé.", null, [40],
+  "Nếu bớt 15 ở số lớn thì hai số bằng nhau.",
+  "Số bé = (tổng − hiệu) : 2. Hãy tính (95 − 15) : 2.",
+  "Số bé = (95 − 15) : 2 = 40. Số lớn = 55. Kiểm tra: 40 + 55 = 95."),
+Q("Hiện nay mẹ 38 tuổi, con 8 tuổi. Sau bao nhiêu năm nữa thì tuổi mẹ gấp 3 lần tuổi con?", null, [7],
+  "Hiệu số tuổi của mẹ và con không bao giờ thay đổi theo năm tháng.",
+  "Hiệu tuổi là 30. Khi mẹ gấp 3 lần con thì hiệu ứng với 2 phần bằng nhau. Tìm tuổi con khi đó.",
+  "Hiệu tuổi = 38 − 8 = 30. Khi mẹ gấp 3 lần con, hiệu là 2 phần nên con = 30 : 2 = 15 tuổi. Số năm = 15 − 8 = 7 năm. Kiểm tra: mẹ 45, con 15."),
+Q("Có 30 con vừa gà vừa thỏ, đếm được tất cả 84 chân. Hỏi có bao nhiêu con thỏ?", null, [12],
+  "Thử giả sử cả 30 con đều là gà rồi so sánh số chân với 84.",
+  "30 con gà có 60 chân. Số chân còn thiếu là do mỗi con thỏ có nhiều hơn gà 2 chân.",
+  "Nếu cả 30 con là gà thì có 30 × 2 = 60 chân. Thiếu 84 − 60 = 24 chân. Mỗi con thỏ hơn gà 2 chân nên có 24 : 2 = 12 con thỏ."),
+Q("Một món hàng giá 200 000 đồng, được giảm 15%, sau đó lại giảm tiếp 10% trên giá đã giảm. Hỏi giá cuối cùng là bao nhiêu nghìn đồng?", null, [153],
+  "Hai lần giảm giá tính trên hai số khác nhau, không được cộng thẳng 15% + 10%.",
+  "Sau lần giảm đầu còn 85% giá gốc; sau lần hai còn 90% của số đó.",
+  "Giá sau lần 1: 200 × 85 : 100 = 170 nghìn đồng. Giá sau lần 2: 170 × 90 : 100 = 153 nghìn đồng."),
+Q("Có 5 người gặp nhau, hai người bất kì bắt tay nhau đúng một lần. Tổng cộng có bao nhiêu cái bắt tay?", null, [10],
+  "Người thứ nhất bắt tay với bao nhiêu người? Người thứ hai bắt tay thêm với bao nhiêu người mới?",
+  "Cộng dần: 4 + 3 + 2 + 1.",
+  "Người 1 bắt tay 4 người, người 2 bắt thêm 3 người, người 3 thêm 2, người 4 thêm 1. Tổng: 4 + 3 + 2 + 1 = 10.")
+], viet: [
+Q("Từ nào viết đúng chính tả?", ["trân trọng","chân trọng","trân chọng","chân chọng"], "trân trọng",
+  "Từ này có nghĩa là coi trọng, đánh giá cao.",
+  "Cả hai tiếng đều bắt đầu bằng “tr”.",
+  "“Trân trọng” viết đúng, cả hai tiếng đều bắt đầu bằng “tr”."),
+Q("Câu “Cô giáo giảng bài.” thuộc kiểu câu nào?", ["Ai làm gì?","Ai thế nào?","Ai là gì?","Câu cảm"], "Ai làm gì?",
+  "Xem vị ngữ “giảng bài” nói về hoạt động hay đặc điểm.",
+  "Vị ngữ chỉ hoạt động trả lời câu hỏi “làm gì?”.",
+  "Vị ngữ “giảng bài” chỉ hoạt động, nên câu thuộc kiểu Ai làm gì?"),
+Q("Câu thành ngữ “Uống nước nhớ nguồn” khuyên chúng ta điều gì?",
+  ["Lòng biết ơn","Sự chăm chỉ","Tinh thần đoàn kết","Tiết kiệm"], "Lòng biết ơn",
+  "Nước ở đây là hình ảnh những thành quả ta được hưởng.",
+  "Nguồn là nơi nước bắt đầu chảy ra, tức là những người đã tạo ra thành quả đó.",
+  "Uống nước thì nhớ đến nguồn nước, nghĩa là được hưởng thành quả thì phải nhớ ơn người đã tạo ra nó: lòng biết ơn."),
+Q("Từ “đi” trong câu nào được dùng với nghĩa chuyển?",
+  ["Mẹ đi chợ từ sáng sớm.","Chiếc đồng hồ đi nhanh hơn 5 phút.","Em bé đang tập đi.","Chúng em đi tham quan."],
+  "Chiếc đồng hồ đi nhanh hơn 5 phút.",
+  "Nghĩa gốc của “đi” là di chuyển bằng chân. Câu nào không phải chân di chuyển?",
+  "Đồng hồ không có chân, nó chỉ chạy theo thời gian.",
+  "Ở câu “Chiếc đồng hồ đi nhanh…”, từ “đi” nghĩa là chạy, hoạt động, đây là nghĩa chuyển."),
+Q("Chọn quan hệ từ thích hợp điền vào chỗ trống: “Em sẽ được thưởng ____ em học tập chăm chỉ.”",
+  ["nếu","vì thế","nhưng","tuy"], "nếu",
+  "Câu có ý: học chăm chỉ là điều kiện để được thưởng.",
+  "Hãy tìm quan hệ từ chỉ điều kiện.",
+  "“Nếu” nối điều kiện với kết quả: Em sẽ được thưởng nếu em học tập chăm chỉ.")
+], anh: [
+Q("He ____ his homework already.", ["finish","finished","has finished","finishing"], "has finished",
+  "Từ “already” gợi ý thì hiện tại hoàn thành.",
+  "Cấu trúc: has/have + V3, chủ ngữ He dùng has.",
+  "Với “already”, dùng hiện tại hoàn thành: He has finished his homework already."),
+Q("If I ____ rich, I would travel the world.", ["am","were","will be","have been"], "were",
+  "Mệnh đề chính dùng “would”, đây là câu điều kiện không có thật ở hiện tại.",
+  "Câu điều kiện loại 2: If + quá khứ đơn, S + would + V. Với to be thường dùng “were”.",
+  "Câu điều kiện loại 2: If I were rich, I would travel the world."),
+Q("English ____ in many countries.", ["speak","is spoken","spoke","speaks"], "is spoken",
+  "Tiếng Anh không tự nói, mà được mọi người nói. Hãy nghĩ đến bị động.",
+  "Bị động hiện tại đơn: am/is/are + V3.",
+  "English is spoken in many countries (câu bị động hiện tại đơn)."),
+Q("Chọn từ trái nghĩa với “ancient”.", ["modern","old","tall","quiet"], "modern",
+  "Ancient nghĩa là cổ xưa.",
+  "Từ trái nghĩa nói về thời hiện đại.",
+  "“Ancient” (cổ xưa) trái nghĩa với “modern” (hiện đại)."),
+Q("She is ____ than her sister.", ["tall","taller","the tallest","more tall"], "taller",
+  "Câu có từ “than” nên là so sánh hơn.",
+  "Tính từ ngắn: thêm -er trước than.",
+  "So sánh hơn của tính từ ngắn: tall → taller than.")
+]},
+// ===== LỚP 5 – BỘ 3 =====
+{ toan: [
+Q("Hiệu của hai số là 12, số lớn gấp 3 lần số bé. Tìm số lớn.", null, [18],
+  "Vẽ sơ đồ: số bé là 1 phần, số lớn là 3 phần.",
+  "Hiệu số phần là 3 − 1 = 2 phần, ứng với 12. Tìm giá trị 1 phần.",
+  "Hiệu ứng với 3 − 1 = 2 phần nên 1 phần = 12 : 2 = 6. Số bé = 6, số lớn = 6 × 3 = 18."),
+Q("Hai xe xuất phát cùng lúc từ A và B cách nhau 180 km, đi ngược chiều về phía nhau với vận tốc 50 km/giờ và 40 km/giờ. Sau mấy giờ hai xe gặp nhau?", null, [2],
+  "Mỗi giờ hai xe cùng tiến lại gần nhau một đoạn.",
+  "Tổng vận tốc = 50 + 40. Thời gian gặp nhau = quãng đường : tổng vận tốc.",
+  "Mỗi giờ hai xe lại gần nhau 50 + 40 = 90 km. Thời gian gặp nhau: 180 : 90 = 2 giờ."),
+Q("Một hình vuông có cạnh 12 cm. Người ta cắt bỏ một hình vuông nhỏ cạnh 4 cm ở một góc. Tính diện tích phần còn lại (cm²).", null, [128],
+  "Diện tích còn lại = diện tích hình lớn − diện tích phần bị cắt.",
+  "Tính diện tích hình vuông cạnh 12 và hình vuông cạnh 4 rồi trừ.",
+  "Diện tích hình vuông lớn: 12 × 12 = 144 cm². Phần cắt bỏ: 4 × 4 = 16 cm². Còn lại: 144 − 16 = 128 cm²."),
+Q("Trong một lớp, số bạn nữ bằng 3/5 số bạn nam. Cả lớp có 40 bạn. Hỏi lớp có bao nhiêu bạn nữ?", null, [15],
+  "Chia số bạn nam thành 5 phần bằng nhau thì số bạn nữ là mấy phần?",
+  "Nam 5 phần, nữ 3 phần, cả lớp 8 phần bằng nhau. Tìm giá trị một phần.",
+  "Nam 5 phần, nữ 3 phần, cả lớp 5 + 3 = 8 phần. Một phần = 40 : 8 = 5 bạn. Số bạn nữ = 5 × 3 = 15."),
+Q("Có bao nhiêu số có hai chữ số mà tổng hai chữ số bằng 9?", null, [9],
+  "Liệt kê theo chữ số hàng chục: 1, 2, 3, …",
+  "Hàng chục có thể là 1, 2, ..., 9. Với mỗi chữ số hàng chục, hàng đơn vị là 9 trừ đi nó.",
+  "Các số: 18, 27, 36, 45, 54, 63, 72, 81, 90. Có tất cả 9 số.")
+], viet: [
+Q("Từ nào sau đây là từ ghép phân loại?", ["bàn ghế","xe đạp","quần áo","ăn uống"], "xe đạp",
+  "Từ ghép phân loại có tiếng chính và tiếng phụ bổ sung ý nghĩa.",
+  "Từ ghép tổng hợp có hai tiếng ngang hàng nhau (bàn ghế, quần áo, ăn uống).",
+  "“Xe đạp”: tiếng “xe” là tiếng chính, “đạp” cho biết loại xe. Các từ còn lại là từ ghép tổng hợp."),
+Q("Từ nào đồng nghĩa với “tổ quốc”?", ["đất nước","thành phố","nhà cửa","đồng ruộng"], "đất nước",
+  "Tổ quốc là nước của chúng ta.",
+  "Chọn từ chỉ phạm vi cả quốc gia.",
+  "“Tổ quốc” và “đất nước” cùng chỉ nước nhà."),
+Q("Câu nào sử dụng biện pháp nhân hóa?",
+  ["Mây trắng như bông.","Những chú mây trắng đang nô đùa trên bầu trời.","Trời hôm nay nhiều mây.","Mây bay trên trời."],
+  "Những chú mây trắng đang nô đùa trên bầu trời.",
+  "Nhân hóa là gán cho vật những hoạt động hay tên gọi của con người.",
+  "Hãy tìm từ chỉ hành động của người dùng cho mây.",
+  "“Nô đùa” là hành động của người, “chú” là cách gọi người, được dùng cho mây: đó là nhân hóa."),
+Q("Dấu gạch ngang trong câu “Hà Nội – thủ đô của Việt Nam – rất đẹp.” dùng để làm gì?",
+  ["Đánh dấu phần chú thích","Đánh dấu lời nói trực tiếp","Nối các tiếng trong tên riêng","Liệt kê các ý"], "Đánh dấu phần chú thích",
+  "Thử bỏ đoạn nằm giữa hai dấu gạch ngang, câu có còn trọn nghĩa không?",
+  "Đoạn đó cho biết thêm thông tin về Hà Nội.",
+  "Phần giữa hai dấu gạch ngang là chú thích cho Hà Nội."),
+Q("Câu nào là câu cảm?",
+  ["Trời hôm nay đẹp quá!","Bạn đã ăn cơm chưa?","Hãy giữ trật tự.","Em học lớp 5A."], "Trời hôm nay đẹp quá!",
+  "Câu cảm bộc lộ cảm xúc, thường có các từ như “quá, thật, ôi”.",
+  "Tìm câu có từ bộc lộ cảm xúc và dấu chấm than.",
+  "“Trời hôm nay đẹp quá!” bộc lộ cảm xúc nên là câu cảm.")
+], anh: [
+Q("I ____ TV when she called me.", ["watched","was watching","am watching","have watched"], "was watching",
+  "Một việc đang diễn ra thì bị việc khác xen vào (she called).",
+  "Việc đang diễn ra dùng quá khứ tiếp diễn: was/were + V-ing.",
+  "Hành động đang diễn ra trong quá khứ: I was watching TV when she called me."),
+Q("You ____ wear a helmet. It is the law.", ["must","might","can","would"], "must",
+  "Đây là quy định bắt buộc theo luật.",
+  "Chọn động từ khuyết thiếu chỉ sự bắt buộc.",
+  "“Must” diễn tả sự bắt buộc: You must wear a helmet."),
+Q("This is the boy ____ won the prize.", ["who","which","whose","where"], "who",
+  "Từ cần điền thay thế cho một người, làm chủ ngữ trong mệnh đề quan hệ.",
+  "Chọn đại từ quan hệ chỉ người.",
+  "“Who” thay cho “the boy” (người): This is the boy who won the prize."),
+Q("Chọn từ trái nghĩa với “difficult”.", ["easy","hard","heavy","late"], "easy",
+  "Difficult nghĩa là khó.",
+  "Loại “hard” vì nó cũng có nghĩa là khó.",
+  "“Difficult” (khó) trái nghĩa với “easy” (dễ)."),
+Q("We ____ to the beach last summer.", ["go","went","have gone","going"], "went",
+  "“Last summer” là mốc thời gian đã qua.",
+  "Dùng quá khứ đơn của động từ go.",
+  "Với “last summer”, dùng quá khứ đơn: went.")
+]},
+// ===== LỚP 5 – BỘ 4 =====
+{ toan: [
+Q("Tổng ba số là 120. Số thứ nhất gấp đôi số thứ hai, số thứ ba bằng số thứ nhất. Tìm số thứ hai.", null, [24],
+  "Lấy số thứ hai làm 1 phần rồi biểu diễn hai số còn lại theo phần đó.",
+  "Số thứ nhất 2 phần, số thứ ba 2 phần, số thứ hai 1 phần. Tổng bao nhiêu phần?",
+  "Số thứ hai là 1 phần thì số thứ nhất và số thứ ba đều là 2 phần. Tổng 5 phần = 120, một phần = 24. Vậy số thứ hai là 24."),
+Q("Vòi A chảy một mình thì đầy bể trong 6 giờ, vòi B chảy một mình thì đầy bể trong 3 giờ. Mở cả hai vòi cùng lúc thì sau mấy giờ đầy bể?", null, [2],
+  "Tính xem mỗi giờ mỗi vòi chảy được mấy phần của bể.",
+  "Mỗi giờ: 1/6 + 1/3 của bể. Thời gian = 1 : (số phần chảy mỗi giờ).",
+  "Mỗi giờ vòi A chảy 1/6 bể, vòi B chảy 1/3 bể, cả hai 1/6 + 2/6 = 1/2 bể. Đầy bể sau 1 : 1/2 = 2 giờ."),
+Q("Một số thập phân nhân với 10 rồi trừ đi 3,5 thì được 8,5. Tìm số đó.", null, [1.2],
+  "Làm ngược từ kết quả: cộng lại 3,5 rồi chia cho 10.",
+  "(8,5 + 3,5) rồi chia 10.",
+  "Số đã nhân 10 là 8,5 + 3,5 = 12. Số ban đầu = 12 : 10 = 1,2. Kiểm tra: 1,2 × 10 − 3,5 = 8,5."),
+Q("Một hình tròn có bán kính 10 cm. Lấy π = 3,14. Tính diện tích hình tròn (cm²).", null, [314],
+  "Diện tích hình tròn = bán kính × bán kính × π.",
+  "10 × 10 × 3,14.",
+  "S = 10 × 10 × 3,14 = 314 cm²."),
+Q("Một cầu thang có 6 bậc. Mỗi bước bạn có thể lên 1 bậc hoặc 2 bậc. Có bao nhiêu cách để lên hết cầu thang?", null, [13],
+  "Hãy đếm số cách với cầu thang 1 bậc, 2 bậc, 3 bậc rồi tìm quy luật.",
+  "Số cách lên n bậc = số cách lên (n − 1) bậc + số cách lên (n − 2) bậc. Dãy: 1, 2, 3, 5, …",
+  "Số cách lên 1, 2, 3, 4, 5, 6 bậc lần lượt là 1, 2, 3, 5, 8, 13 (mỗi số bằng tổng hai số liền trước). Đáp án 13 cách.")
+], viet: [
+Q("Từ nào KHÔNG cùng nhóm nghĩa với các từ còn lại?", ["sông","suối","hồ","núi"], "núi",
+  "Ba từ chỉ nơi có nước.",
+  "Tìm từ chỉ địa hình trên cạn.",
+  "Sông, suối, hồ là nơi có nước, còn “núi” là địa hình trên cạn."),
+Q("Trong câu “Mùa xuân, hoa đào nở rộ.”, bộ phận “Mùa xuân” là:",
+  ["trạng ngữ chỉ thời gian","chủ ngữ","vị ngữ","trạng ngữ chỉ nơi chốn"], "trạng ngữ chỉ thời gian",
+  "Bộ phận này đứng đầu câu, tách bằng dấu phẩy, cho biết khi nào việc xảy ra.",
+  "Chủ ngữ của câu là “hoa đào”.",
+  "“Mùa xuân” trả lời câu hỏi “Khi nào?”, đây là trạng ngữ chỉ thời gian."),
+Q("Tục ngữ “Có công mài sắt, có ngày nên kim” khuyên chúng ta điều gì?",
+  ["Phải kiên trì, nhẫn nại","Phải tiết kiệm","Phải biết nhường nhịn","Phải nói thật"], "Phải kiên trì, nhẫn nại",
+  "Mài một thanh sắt thành chiếc kim cần rất nhiều thời gian.",
+  "Điều gì giúp ta thành công khi việc rất khó?",
+  "Ý nói chỉ cần kiên trì, nhẫn nại làm việc thì sẽ thành công."),
+Q("Từ nào đồng nghĩa với “dũng cảm”?", ["gan dạ","nhút nhát","yếu đuối","lười biếng"], "gan dạ",
+  "Dũng cảm là không sợ nguy hiểm.",
+  "Loại các từ mang nghĩa ngược lại.",
+  "“Gan dạ” cùng nghĩa với “dũng cảm”."),
+Q("Dấu hai chấm trong câu: Mẹ dặn: “Con nhớ mặc áo ấm.” dùng để làm gì?",
+  ["Báo hiệu lời nói trực tiếp","Liệt kê sự vật","Nối hai vế câu ghép","Kết thúc câu"], "Báo hiệu lời nói trực tiếp",
+  "Phần sau dấu hai chấm được đặt trong dấu ngoặc kép.",
+  "Đó là lời của mẹ được dẫn lại nguyên văn.",
+  "Sau dấu hai chấm là lời nói của mẹ được trích nguyên văn, nên dấu hai chấm báo hiệu lời nói trực tiếp.")
+], anh: [
+Q("How ____ apples are there in the basket?", ["much","many","long","often"], "many",
+  "Apples là danh từ đếm được số nhiều.",
+  "How many + danh từ đếm được số nhiều.",
+  "“Apples” đếm được nên dùng How many."),
+Q("If you heat ice, it ____.", ["melts","melt","will melted","melting"], "melts",
+  "Đây là một sự thật hiển nhiên.",
+  "Điều kiện loại 0: If + hiện tại đơn, hiện tại đơn. Chủ ngữ “it” số ít.",
+  "Câu điều kiện loại 0 diễn tả sự thật: If you heat ice, it melts."),
+Q("The window ____ by the boy.", ["broke","was broken","is breaking","breaks"], "was broken",
+  "Cửa sổ là đối tượng bị tác động, nên đây là câu bị động quá khứ.",
+  "Bị động quá khứ đơn: was/were + V3. Break → broken.",
+  "The window was broken by the boy."),
+Q("Chọn từ trái nghĩa với “generous”.", ["selfish","kind","friendly","polite"], "selfish",
+  "Generous là hào phóng, rộng lượng.",
+  "Chọn từ chỉ người chỉ nghĩ đến bản thân.",
+  "“Generous” (hào phóng) trái nghĩa với “selfish” (ích kỷ)."),
+Q("She asked me ____ I liked music.", ["that","if","what","which"], "if",
+  "Đây là câu hỏi Yes/No được tường thuật lại.",
+  "Câu hỏi Yes/No khi tường thuật dùng if hoặc whether.",
+  "Câu hỏi Yes/No tường thuật dùng “if”: She asked me if I liked music.")
+]},
+// ===== LỚP 5 – BỘ 5 =====
+{ toan: [
+Q("Trung bình cộng của 5 số là 24. Khi thêm một số nữa thì trung bình cộng của 6 số là 26. Tìm số thêm vào.", null, [36],
+  "Tìm tổng của 5 số ban đầu và tổng của 6 số sau khi thêm.",
+  "Tổng 5 số = 5 × 24, tổng 6 số = 6 × 26. Số thêm vào là hiệu hai tổng.",
+  "Tổng 5 số: 5 × 24 = 120. Tổng 6 số: 6 × 26 = 156. Số thêm vào: 156 − 120 = 36."),
+Q("Một người mua 20 quyển vở giá 6 000 đồng/quyển, bán hết với giá 7 500 đồng/quyển. Hỏi tiền lãi bằng bao nhiêu phần trăm tiền vốn?", null, [25],
+  "Tính tiền vốn, tiền bán, rồi tiền lãi.",
+  "Phần trăm lãi = tiền lãi : tiền vốn × 100.",
+  "Vốn: 20 × 6 000 = 120 000 đồng. Bán: 20 × 7 500 = 150 000 đồng. Lãi 30 000 đồng. 30 000 : 120 000 = 0,25 = 25%."),
+Q("Tìm số tự nhiên nhỏ nhất chia 3 dư 2, chia 4 dư 3, chia 5 dư 4.", null, [59],
+  "Số dư luôn kém số chia đúng 1 đơn vị. Nếu cộng thêm 1 vào số đó thì sao?",
+  "Số cộng thêm 1 sẽ chia hết cho cả 3, 4 và 5. Tìm bội chung nhỏ nhất rồi trừ 1.",
+  "Gọi số đó là n thì n + 1 chia hết cho 3, 4, 5. BCNN(3, 4, 5) = 60 nên n = 60 − 1 = 59."),
+Q("Một hình thang có đáy lớn 14 cm, đáy bé 8 cm, chiều cao 6 cm. Tính diện tích (cm²).", null, [66],
+  "Diện tích hình thang = (đáy lớn + đáy bé) × chiều cao : 2.",
+  "(14 + 8) × 6 : 2.",
+  "S = (14 + 8) × 6 : 2 = 66 cm²."),
+Q("Trên một bàn cờ 4 × 4 ô vuông có tất cả bao nhiêu hình vuông (kể cả các hình vuông có kích thước khác nhau)?", null, [30],
+  "Đếm riêng các hình vuông theo từng kích cỡ: 1 × 1, 2 × 2, 3 × 3, 4 × 4.",
+  "Số hình vuông cạnh 1 ô là 16, cạnh 2 ô là 9, …",
+  "Cạnh 1 ô: 16 hình. Cạnh 2 ô: 9 hình. Cạnh 3 ô: 4 hình. Cạnh 4 ô: 1 hình. Tổng: 16 + 9 + 4 + 1 = 30.")
+], viet: [
+Q("Từ “ăn” trong câu nào mang nghĩa chuyển?",
+  ["Cả nhà ăn cơm lúc 6 giờ.","Sắt bị gỉ ăn mòn dần.","Em bé ăn rất ngoan.","Con mèo ăn cá."],
+  "Sắt bị gỉ ăn mòn dần.",
+  "Nghĩa gốc của “ăn” là cho thức ăn vào miệng rồi nuốt.",
+  "Sắt có ăn bằng miệng được không?",
+  "“Ăn mòn” là làm mòn dần, đây là nghĩa chuyển. Các câu còn lại dùng nghĩa gốc."),
+Q("Câu “Vì trời mưa nên trận đấu bị hoãn.” là loại câu nào?", ["câu ghép","câu đơn","câu cảm","câu khiến"], "câu ghép",
+  "Đếm số cụm chủ ngữ – vị ngữ trong câu.",
+  "Có hai vế, mỗi vế có cụm chủ – vị riêng.",
+  "Câu có hai vế: “trời mưa” và “trận đấu bị hoãn”, nối bằng cặp “vì … nên”, nên là câu ghép."),
+Q("Từ nào trái nghĩa với “nhân hậu”?", ["độc ác","hiền từ","tốt bụng","thân thiện"], "độc ác",
+  "Nhân hậu là có lòng thương người.",
+  "Loại các từ cùng nghĩa với nhân hậu.",
+  "“Nhân hậu” trái nghĩa với “độc ác”."),
+Q("Chọn cặp quan hệ từ thích hợp: “… trời nắng to … chúng em vẫn đi lao động.”",
+  ["Tuy … nhưng","Nếu … thì","Vì … nên","Không những … mà"], "Tuy … nhưng",
+  "Hai vế nói về hai điều trái ngược.",
+  "Chọn cặp quan hệ từ chỉ sự tương phản.",
+  "Nắng to mà vẫn đi lao động: Tuy trời nắng to nhưng chúng em vẫn đi lao động."),
+Q("Từ nào là danh từ chỉ khái niệm?", ["niềm vui","bàn học","con mèo","dòng sông"], "niềm vui",
+  "Danh từ chỉ khái niệm là những thứ không nhìn hay sờ thấy được.",
+  "Các từ còn lại là sự vật cụ thể.",
+  "“Niềm vui” không nhìn thấy hay sờ được nên là danh từ chỉ khái niệm.")
+], anh: [
+Q("They ____ football when it started to rain.", ["played","were playing","have played","play"], "were playing",
+  "Việc đang diễn ra thì bị mưa xen vào.",
+  "Quá khứ tiếp diễn: were + V-ing.",
+  "They were playing football when it started to rain."),
+Q("I wish I ____ a bird.", ["am","were","will be","have been"], "were",
+  "Wish diễn tả điều ước không có thật ở hiện tại.",
+  "Sau wish ở hiện tại dùng quá khứ đơn, với to be thường dùng “were”.",
+  "I wish I were a bird."),
+Q("This is the book ____ I bought yesterday.", ["who","which","whose","when"], "which",
+  "Từ cần điền thay cho vật (the book).",
+  "Chọn đại từ quan hệ chỉ vật.",
+  "“Which” thay cho vật: This is the book which I bought yesterday."),
+Q("He is interested ____ science.", ["in","on","at","for"], "in",
+  "Đây là cụm cố định: be interested + giới từ.",
+  "Interested đi với giới từ “in”.",
+  "Be interested in + danh từ: He is interested in science."),
+Q("The film was so boring ____ I fell asleep.", ["that","than","because","but"], "that",
+  "Cấu trúc so … that diễn tả kết quả.",
+  "so + tính từ + that + mệnh đề.",
+  "Cấu trúc so + adj + that: The film was so boring that I fell asleep.")
+]}
+]},
+"2": { label: "Lớp 2", times: {toan: 90, viet: 60, anh: 45}, sets: [
+// ===== LỚP 2 – BỘ 1 =====
+{ toan: [
+Q("36 + 27 = ?", ["63","53","61","64"], "63",
+  "Cộng hàng đơn vị trước: 6 + 7.",
+  "6 + 7 = 13, viết 3 nhớ 1. Rồi cộng hàng chục: 3 + 2 + 1.",
+  "36 + 27 = 63."),
+Q("Lan có 15 viên bi. Nam có nhiều hơn Lan 8 viên bi. Hỏi Nam có bao nhiêu viên bi?", ["7","23","24","22"], "23",
+  "“Nhiều hơn” nghĩa là phải cộng thêm.",
+  "Lấy số bi của Lan cộng với 8.",
+  "Nam có: 15 + 8 = 23 (viên bi)."),
+Q("Số tiếp theo của dãy 2, 4, 6, 8, … là số nào?", ["9","10","12","11"], "10",
+  "Hai số cạnh nhau hơn kém nhau bao nhiêu?",
+  "Mỗi số hơn số liền trước 2 đơn vị.",
+  "Dãy tăng dần 2 đơn vị: 8 + 2 = 10."),
+Q("Số lớn nhất có hai chữ số là số nào?", ["90","99","100","98"], "99",
+  "Hai chữ số lớn nhất là chữ số nào?",
+  "Chữ số lớn nhất là 9, viết cả hàng chục và hàng đơn vị.",
+  "Số lớn nhất có hai chữ số là 99."),
+Q("Có 4 túi, mỗi túi có 5 quả cam. Hỏi có tất cả bao nhiêu quả cam? (Viết số)", null, [20],
+  "Mỗi túi 5 quả, có 4 túi, hãy dùng phép nhân.",
+  "5 × 4 hoặc 5 + 5 + 5 + 5.",
+  "Có tất cả: 5 × 4 = 20 (quả cam).")
+], viet: [
+Q("Từ nào chỉ đồ vật?", ["cái bàn","chạy","đẹp","vui vẻ"], "cái bàn",
+  "Đồ vật là những thứ ta có thể nhìn thấy và cầm nắm.",
+  "Loại các từ chỉ hoạt động và đặc điểm.",
+  "“Cái bàn” là từ chỉ đồ vật."),
+Q("Từ nào viết đúng chính tả?", ["con trâu","con châu","con trau","con chau"], "con trâu",
+  "Con vật này đi cày ruộng.",
+  "Tiếng đầu có âm “tr”.",
+  "“Con trâu” viết đúng."),
+Q("Từ nào trái nghĩa với “to”?", ["nhỏ","cao","dài","tròn"], "nhỏ",
+  "To nói về kích thước lớn.",
+  "Từ trái nghĩa nói về kích thước bé.",
+  "“To” trái nghĩa với “nhỏ”."),
+Q("Câu “Mẹ nấu cơm.” thuộc kiểu câu nào?", ["Ai làm gì?","Ai thế nào?","Ai là gì?","Khi nào?"], "Ai làm gì?",
+  "“Nấu cơm” chỉ một việc làm.",
+  "Câu nói về hoạt động thì thuộc kiểu “Ai làm gì?”.",
+  "“Mẹ” là ai, “nấu cơm” là làm gì, nên đây là câu Ai làm gì?"),
+Q("Cuối câu hỏi, ta dùng dấu gì?", ["dấu chấm hỏi","dấu chấm","dấu phẩy","dấu chấm than"], "dấu chấm hỏi",
+  "Câu “Bạn tên là gì?” kết thúc bằng dấu nào?",
+  "Dấu có hình móc câu và một chấm.",
+  "Cuối câu hỏi dùng dấu chấm hỏi (?).")
+], anh: [
+Q("“Dog” nghĩa là gì?", ["con chó","con mèo","con gà","con cá"], "con chó",
+  "Con vật này hay sủa “gâu gâu”.",
+  "Dog bắt đầu bằng chữ D.",
+  "Dog = con chó."),
+Q("What color is the sky?", ["blue","red","green","black"], "blue",
+  "Hãy nhìn lên bầu trời ban ngày.",
+  "Color nghĩa là màu sắc. Bầu trời có màu xanh.",
+  "The sky is blue (bầu trời màu xanh)."),
+Q("How many legs does a cat have?", ["four","two","six","ten"], "four",
+  "Một con mèo đi bằng mấy chân?",
+  "Đếm chân của mèo: bốn chân.",
+  "A cat has four legs. Four = 4."),
+Q("Hello! How are you?", ["I'm fine, thank you.","I am seven apples.","Goodbye, book.","Blue dog."], "I'm fine, thank you.",
+  "Đây là câu hỏi thăm sức khỏe.",
+  "Chọn câu trả lời lịch sự và có nghĩa.",
+  "“I'm fine, thank you.” nghĩa là Mình khỏe, cảm ơn bạn."),
+Q("“Book” nghĩa là gì?", ["quyển sách","cái bút","cái bàn","cái ghế"], "quyển sách",
+  "Ta đọc vật này ở trường.",
+  "Book bắt đầu bằng chữ B.",
+  "Book = quyển sách.")
+]},
+// ===== LỚP 2 – BỘ 2 =====
+{ toan: [
+Q("82 − 35 = ?", ["47","57","53","43"], "47",
+  "Đặt tính rồi trừ từ hàng đơn vị. 2 không trừ được 5.",
+  "Mượn 1 chục: 12 − 5 = 7, nhớ 1. Rồi 8 − 3 − 1 = 4.",
+  "82 − 35 = 47."),
+Q("Lớp em có 28 bạn, trong đó có 13 bạn nữ. Hỏi có bao nhiêu bạn nam? (Viết số)", null, [15],
+  "Số bạn nam = cả lớp trừ số bạn nữ.",
+  "28 − 13.",
+  "Số bạn nam: 28 − 13 = 15 (bạn)."),
+Q("6 × 3 = ?", ["18","9","12","21"], "18",
+  "6 × 3 là 3 lần số 6: 6 + 6 + 6.",
+  "6 + 6 = 12, rồi cộng thêm 6.",
+  "6 × 3 = 18."),
+Q("Số liền sau của 79 là số nào?", ["78","80","70","89"], "80",
+  "Số liền sau lớn hơn 1 đơn vị.",
+  "79 + 1 = ?",
+  "Số liền sau của 79 là 80."),
+Q("Một tuần có 7 ngày. Hỏi 2 tuần có bao nhiêu ngày? (Viết số)", null, [14],
+  "2 tuần là 2 lần 7 ngày.",
+  "7 + 7.",
+  "Hai tuần có: 7 × 2 = 14 (ngày).")
+], viet: [
+Q("Từ nào chỉ hoạt động?", ["chạy","xanh","quyển vở","cao"], "chạy",
+  "Từ chỉ hoạt động là việc con người hay con vật làm.",
+  "Hãy thử đặt trước từ đó chữ “đang”.",
+  "“Chạy” là từ chỉ hoạt động."),
+Q("Từ nào chỉ đặc điểm?", ["xinh đẹp","ăn cơm","cái bảng","hát"], "xinh đẹp",
+  "Từ chỉ đặc điểm cho biết sự vật như thế nào.",
+  "Có thể thêm “rất” trước từ đó.",
+  "“Xinh đẹp” là từ chỉ đặc điểm (rất xinh đẹp)."),
+Q("Từ nào đồng nghĩa với “chăm chỉ”?", ["siêng năng","lười","chậm","buồn"], "siêng năng",
+  "Chăm chỉ là làm việc đều đặn, không lười.",
+  "Từ cần chọn có nghĩa gần giống chăm chỉ.",
+  "“Chăm chỉ” và “siêng năng” có nghĩa giống nhau."),
+Q("Chọn từ điền vào chỗ trống: “Con mèo đang … chuột.”", ["bắt","xanh","bàn","đẹp"], "bắt",
+  "Chỗ trống cần một từ chỉ hoạt động.",
+  "Mèo làm gì với chuột?",
+  "Con mèo đang bắt chuột."),
+Q("Câu nào viết đúng?",
+  ["Hôm nay em đi học.","hôm nay em đi học.","Hôm nay Em đi học.","hôm nay Em Đi học."], "Hôm nay em đi học.",
+  "Chữ cái đầu câu phải viết hoa, các chữ khác viết thường (trừ tên riêng).",
+  "Chọn câu có chữ H viết hoa đầu câu và có dấu chấm.",
+  "Câu viết đúng: “Hôm nay em đi học.”")
+], anh: [
+Q("“Cat” nghĩa là gì?", ["con mèo","con chó","con vịt","con bò"], "con mèo",
+  "Con vật này kêu “meo meo”.",
+  "Cat bắt đầu bằng chữ C.",
+  "Cat = con mèo."),
+Q("I ____ a student.", ["am","is","are","be"], "am",
+  "Đi với chủ ngữ “I” (tôi).",
+  "Chủ ngữ I đi với “am”.",
+  "I am a student."),
+Q("“Seven” là số mấy?", ["5","6","7","8"], "7",
+  "Đếm: one, two, three, four, five, six, …",
+  "Seven đứng ngay sau six.",
+  "Seven = 7."),
+Q("“Apple” là quả gì?", ["táo","chuối","cam","nho"], "táo",
+  "Apple bắt đầu bằng chữ A, quả này có màu đỏ hoặc xanh.",
+  "Đây là quả tròn, ăn giòn và ngọt.",
+  "Apple = quả táo."),
+Q("“Goodbye” nghĩa là gì?", ["tạm biệt","xin chào","cảm ơn","xin lỗi"], "tạm biệt",
+  "Ta nói câu này khi chia tay.",
+  "Bye là viết tắt của từ này.",
+  "Goodbye = tạm biệt.")
+]},
+// ===== LỚP 2 – BỘ 3 =====
+{ toan: [
+Q("45 + 38 = ?", ["83","73","82","93"], "83",
+  "Cộng hàng đơn vị trước: 5 + 8.",
+  "5 + 8 = 13, viết 3 nhớ 1. Rồi 4 + 3 + 1.",
+  "45 + 38 = 83."),
+Q("Có 24 cái kẹo chia đều cho 4 bạn. Hỏi mỗi bạn được mấy cái kẹo?", ["5","6","7","8"], "6",
+  "Chia đều thì dùng phép chia.",
+  "24 : 4, nhớ bảng nhân 4: 4 × 6 = ?",
+  "24 : 4 = 6. Mỗi bạn được 6 cái kẹo."),
+Q("Số nào lớn nhất trong các số sau?", ["58","85","49","76"], "85",
+  "So sánh chữ số hàng chục trước.",
+  "Số có hàng chục lớn nhất thì lớn nhất.",
+  "85 có hàng chục là 8, lớn nhất."),
+Q("Một hình chữ nhật có 4 cạnh. Hỏi 3 hình chữ nhật có tất cả bao nhiêu cạnh? (Viết số)", null, [12],
+  "3 hình, mỗi hình 4 cạnh.",
+  "4 × 3 hoặc 4 + 4 + 4.",
+  "Có tất cả: 4 × 3 = 12 (cạnh)."),
+Q("1 giờ chiều còn gọi là mấy giờ?", ["11 giờ","12 giờ","13 giờ","14 giờ"], "13 giờ",
+  "Buổi chiều, đồng hồ đếm tiếp sau 12 giờ trưa.",
+  "12 + 1 = ?",
+  "1 giờ chiều là 13 giờ.")
+], viet: [
+Q("Từ nào chỉ người?", ["cô giáo","cái bút","chạy","đỏ"], "cô giáo",
+  "Từ chỉ người là người thân hoặc nghề nghiệp.",
+  "Loại đồ vật, hoạt động và màu sắc.",
+  "“Cô giáo” là từ chỉ người."),
+Q("Từ nào trái nghĩa với “nóng”?", ["lạnh","nắng","đỏ","to"], "lạnh",
+  "Nóng nói về nhiệt độ cao.",
+  "Từ trái nghĩa nói về nhiệt độ thấp.",
+  "“Nóng” trái nghĩa với “lạnh”."),
+Q("Từ nào viết đúng chính tả?", ["cái ghế","cái gế","cái ghê","cái gê"], "cái ghế",
+  "Đồ vật để ngồi, có chữ “gh”.",
+  "Tiếng thứ hai viết là “gh” + ê, dấu sắc.",
+  "“Cái ghế” viết đúng (gh đứng trước ê)."),
+Q("Sắp xếp các từ thành câu đúng: “đi học / Em / mỗi sáng”",
+  ["Mỗi sáng, em đi học.","Em mỗi đi sáng học.","Đi học mỗi em sáng.","Sáng em học mỗi đi."], "Mỗi sáng, em đi học.",
+  "Câu thường cho biết ai làm gì.",
+  "“Mỗi sáng” cho biết khi nào, “em” là ai, “đi học” là làm gì.",
+  "Câu đúng: “Mỗi sáng, em đi học.”"),
+Q("Cuối câu kể, ta thường dùng dấu gì?", ["dấu chấm","dấu chấm hỏi","dấu chấm than","dấu phẩy"], "dấu chấm",
+  "Câu “Em đi học.” kết thúc bằng dấu nào?",
+  "Dấu chỉ là một chấm nhỏ.",
+  "Cuối câu kể dùng dấu chấm (.).")
+], anh: [
+Q("“Red” là màu gì?", ["đỏ","xanh","vàng","đen"], "đỏ",
+  "Quả cà chua chín có màu này.",
+  "Red bắt đầu bằng chữ R.",
+  "Red = màu đỏ."),
+Q("She ____ a teacher.", ["is","am","are","do"], "is",
+  "Chủ ngữ She là một người, số ít.",
+  "She/He/It đi với “is”.",
+  "She is a teacher."),
+Q("This is a ____. (Đây là cái ghế)", ["chair","table","door","pen"], "chair",
+  "Cái ghế dùng để ngồi.",
+  "Chair bắt đầu bằng chữ C.",
+  "Chair = cái ghế."),
+Q("“Thank you” nghĩa là gì?", ["cảm ơn","xin lỗi","chào buổi sáng","tạm biệt"], "cảm ơn",
+  "Ta nói câu này khi được giúp đỡ.",
+  "Thank you rất lịch sự.",
+  "Thank you = cảm ơn."),
+Q("How many fingers are there on one hand?", ["five","four","three","ten"], "five",
+  "Hãy đếm ngón tay của một bàn tay.",
+  "Một bàn tay có 5 ngón, 5 đọc là “five”.",
+  "One hand has five fingers.")
+]},
+// ===== LỚP 2 – BỘ 4 =====
+{ toan: [
+Q("100 − 64 = ?", ["36","46","34","44"], "36",
+  "Trừ từng hàng, nhớ mượn khi cần.",
+  "100 − 60 = 40, rồi 40 − 4.",
+  "100 − 64 = 36."),
+Q("Bình có 9 bông hoa, mẹ cho thêm 7 bông, sau đó Bình tặng bạn 5 bông. Hỏi Bình còn bao nhiêu bông hoa?", ["10","11","12","21"], "11",
+  "Làm từng bước: cộng rồi trừ.",
+  "9 + 7 = 16. Rồi 16 − 5.",
+  "9 + 7 = 16, 16 − 5 = 11. Bình còn 11 bông hoa."),
+Q("7 × 4 = ?", ["24","28","32","21"], "28",
+  "7 × 4 là 4 lần số 7.",
+  "7 + 7 = 14; 14 + 14 = ?",
+  "7 × 4 = 28."),
+Q("Điền số tiếp theo: 5, 10, 15, 20, …", ["22","25","30","24"], "25",
+  "Mỗi số hơn số trước bao nhiêu?",
+  "Mỗi lần thêm 5.",
+  "20 + 5 = 25."),
+Q("Một con gà có 2 chân. Hỏi 6 con gà có bao nhiêu chân? (Viết số)", null, [12],
+  "6 con, mỗi con 2 chân.",
+  "2 × 6 hoặc 6 + 6.",
+  "6 con gà có: 2 × 6 = 12 (chân).")
+], viet: [
+Q("Từ nào chỉ con vật?", ["con voi","cái nồi","xanh","nhảy"], "con voi",
+  "Con vật là những loài vật sống.",
+  "Loại đồ vật, màu sắc và hoạt động.",
+  "“Con voi” chỉ con vật."),
+Q("Từ nào chỉ màu sắc?", ["vàng","chạy","bàn","cười"], "vàng",
+  "Màu sắc như đỏ, xanh, …",
+  "Quả chuối chín có màu gì?",
+  "“Vàng” là từ chỉ màu sắc."),
+Q("Từ nào trái nghĩa với “cao”?", ["thấp","dài","to","béo"], "thấp",
+  "Cao nói về chiều cao lớn.",
+  "Từ trái nghĩa nói về chiều cao nhỏ.",
+  "“Cao” trái nghĩa với “thấp”."),
+Q("Câu nào là câu hỏi?", ["Bạn tên là gì?","Mình tên là Mai.","Trời đang mưa.","Em yêu mẹ."], "Bạn tên là gì?",
+  "Câu hỏi dùng để hỏi và có từ như “gì, ai, đâu”.",
+  "Câu hỏi kết thúc bằng dấu chấm hỏi.",
+  "“Bạn tên là gì?” là câu hỏi."),
+Q("Điền chữ “c” hay “k”: “… ể chuyện”", ["k","c","q","g"], "k",
+  "Chữ c không đứng trước e, ê, i.",
+  "Trước ê ta viết k.",
+  "Viết là “kể chuyện”.")
+], anh: [
+Q("“Fish” nghĩa là gì?", ["con cá","con chim","con gà","con bò"], "con cá",
+  "Con vật này sống dưới nước.",
+  "Fish bắt đầu bằng chữ F.",
+  "Fish = con cá."),
+Q("I have two ____.", ["eye","eyes","an eye","eyeing"], "eyes",
+  "Có hai (two) nên danh từ phải ở dạng số nhiều.",
+  "Thêm “s” vào cuối danh từ.",
+  "Two eyes (hai con mắt)."),
+Q("“Green” là màu gì?", ["xanh lá","đỏ","tím","hồng"], "xanh lá",
+  "Màu của lá cây.",
+  "Green bắt đầu bằng chữ G.",
+  "Green = xanh lá."),
+Q("Ta nói “Good morning” khi nào?", ["buổi sáng","buổi tối","trước khi đi ngủ","buổi chiều"], "buổi sáng",
+  "Morning là buổi sớm.",
+  "Gặp nhau lúc mặt trời mọc.",
+  "Good morning = chào buổi sáng."),
+Q("“Mother” nghĩa là gì?", ["mẹ","bố","ông","bà"], "mẹ",
+  "Người sinh ra em và chăm sóc em.",
+  "Mom là cách nói ngắn của từ này.",
+  "Mother = mẹ.")
+]},
+// ===== LỚP 2 – BỘ 5 =====
+{ toan: [
+Q("56 + 29 = ?", ["85","75","84","95"], "85",
+  "Cộng hàng đơn vị trước: 6 + 9.",
+  "6 + 9 = 15, viết 5 nhớ 1. Rồi 5 + 2 + 1.",
+  "56 + 29 = 85."),
+Q("Trong bể có 45 lít nước, đã dùng hết 18 lít. Hỏi trong bể còn lại bao nhiêu lít nước?", ["37","27","33","23"], "27",
+  "“Còn lại” nghĩa là phải trừ.",
+  "45 − 18.",
+  "45 − 18 = 27 (lít)."),
+Q("9 × 5 = ?", ["45","40","54","36"], "45",
+  "Nhớ bảng nhân 5.",
+  "5 × 9, đếm cách 5: 5, 10, 15, …",
+  "9 × 5 = 45."),
+Q("Hôm nay là thứ Hai. Hỏi 3 ngày nữa là thứ mấy?", ["Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu"], "Thứ Năm",
+  "Đếm tiếp từng ngày: Thứ Ba, Thứ Tư, …",
+  "Sau thứ Hai 1 ngày là thứ Ba, sau 2 ngày là thứ Tư.",
+  "Thứ Hai + 3 ngày = Thứ Năm."),
+Q("Có 3 bạn gặp nhau, hai bạn bất kì bắt tay nhau đúng một lần. Hỏi có bao nhiêu cái bắt tay? (Viết số)", null, [3],
+  "Gọi 3 bạn là A, B, C. Hãy liệt kê các cặp bắt tay.",
+  "Các cặp: A với B, A với C, … còn cặp nào nữa?",
+  "Các cặp: A–B, A–C, B–C. Có 3 cái bắt tay.")
+], viet: [
+Q("Từ nào chỉ cây cối?", ["cây bàng","con bướm","chạy","đẹp"], "cây bàng",
+  "Cây cối là các loại cây sống ở vườn, sân trường.",
+  "Loại con vật, hoạt động và đặc điểm.",
+  "“Cây bàng” chỉ cây cối."),
+Q("Từ nào chỉ hoạt động?", ["bơi","nhanh","xanh","bàn"], "bơi",
+  "Từ chỉ việc ai đó làm.",
+  "Có thể nói “em đang …”.",
+  "“Bơi” là từ chỉ hoạt động."),
+Q("Từ nào đồng nghĩa với “đẹp”?", ["xinh","xấu","lớn","buồn"], "xinh",
+  "Đẹp là dễ nhìn, làm người ta thích.",
+  "Từ cần chọn có nghĩa gần giống “đẹp”.",
+  "“Đẹp” và “xinh” có nghĩa giống nhau."),
+Q("Câu “Hoa hồng rất thơm.” thuộc kiểu câu nào?", ["Ai (cái gì) thế nào?","Ai làm gì?","Ai là gì?","Ở đâu?"], "Ai (cái gì) thế nào?",
+  "“Rất thơm” cho biết hoa hồng như thế nào.",
+  "“Thơm” là đặc điểm, không phải hoạt động.",
+  "“Hoa hồng” là cái gì, “rất thơm” là thế nào: câu thuộc kiểu Ai (cái gì) thế nào?"),
+Q("Điền “g” hay “gh”: “… ế gỗ”", ["gh","g","ng","ngh"], "gh",
+  "Chữ g đứng trước e, ê, i thì phải viết thêm h.",
+  "Từ này là một đồ vật để ngồi.",
+  "Viết là “ghế gỗ” (gh đứng trước ê).")
+], anh: [
+Q("“Blue” là màu gì?", ["xanh dương","đỏ","vàng","trắng"], "xanh dương",
+  "Màu của bầu trời và biển.",
+  "Blue bắt đầu bằng chữ B.",
+  "Blue = xanh dương."),
+Q("He ____ a boy.", ["is","am","are","be"], "is",
+  "Chủ ngữ He là một bạn trai, số ít.",
+  "He/She/It đi với “is”.",
+  "He is a boy."),
+Q("“Sun” nghĩa là gì?", ["mặt trời","mặt trăng","ngôi sao","đám mây"], "mặt trời",
+  "Vật này chiếu sáng vào ban ngày.",
+  "Sun bắt đầu bằng chữ S.",
+  "Sun = mặt trời."),
+Q("“Bird” nghĩa là gì?", ["con chim","con cá","con chó","con mèo"], "con chim",
+  "Con vật này có cánh và biết bay.",
+  "Bird bắt đầu bằng chữ B.",
+  "Bird = con chim."),
+Q("“Nice to meet you.” Ta trả lời thế nào?", ["Nice to meet you, too.","Goodbye.","I am a cat.","Yes, a book."], "Nice to meet you, too.",
+  "Đây là câu chào khi gặp lần đầu.",
+  "Chọn câu có nghĩa là Mình cũng rất vui được gặp bạn.",
+  "Trả lời: “Nice to meet you, too.”")
+]}
+]}
+};
+//DATA-END
+
+/* ================= ỨNG DỤNG ================= */
+var STORE_KEY = "luyen-tap-moi-ngay-v1";
+var SUBJ = {toan: "Toán tư duy", viet: "Tiếng Việt", anh: "Tiếng Anh"};
+var ORDER = ["toan", "viet", "anh"];
+var SET_COUNT = 5, PER_SUBJ = 5, MAX_SCORE = 30;
+var storageOK = true;
+var store = {grade: "5", hist: {}};
+
+function loadStore() {
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      var d = JSON.parse(raw);
+      if (d && typeof d === "object") {
+        if (d.grade === "5" || d.grade === "2") store.grade = d.grade;
+        if (d.hist && typeof d.hist === "object") store.hist = d.hist;
+      }
+    }
+    localStorage.setItem(STORE_KEY + ".probe", "1");
+    localStorage.removeItem(STORE_KEY + ".probe");
+  } catch (e) { storageOK = false; }
+}
+function saveStore() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); }
+  catch (e) { storageOK = false; }
+}
+
+/* ---- ngày tháng (giờ địa phương) ---- */
+function pad(n) { return (n < 10 ? "0" : "") + n; }
+function dateKey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function dayNumber(d) { return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+function defaultSet() { return ((dayNumber(new Date()) % SET_COUNT) + SET_COUNT) % SET_COUNT; }
+var WD = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+
+/* ---- tiện ích DOM ---- */
+function el(tag, attrs) {
+  var n = document.createElement(tag);
+  if (attrs) for (var k in attrs) {
+    var v = attrs[k];
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (var i = 2; i < arguments.length; i++) {
+    var c = arguments[i];
+    if (c === null || c === undefined || c === false) continue;
+    n.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+  }
+  return n;
+}
+var root = document.getElementById("app");
+function show(nodes) {
+  root.replaceChildren.apply(root, nodes.filter(Boolean));
+  window.scrollTo(0, 0);
+}
+function fmtNum(n) { return String(n).replace(".", ","); }
+function fmtTime(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + pad(s % 60); }
+function shuffle(a) {
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+/* ---- lịch sử ---- */
+function histFor(g) { return store.hist[g] || (store.hist[g] = {}); }
+function streak(g) {
+  var h = histFor(g), d = new Date(), n = 0;
+  if (!h[dateKey(d)]) d.setDate(d.getDate() - 1);
+  while (h[dateKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function last7(g) {
+  var h = histFor(g), out = [], d = new Date();
+  for (var i = 6; i >= 0; i--) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i);
+    var rec = h[dateKey(x)];
+    out.push({wd: WD[x.getDay()], day: x.getDate(), score: rec ? rec.score : null, today: i === 0});
+  }
+  return out;
+}
+
+/* ---- trạng thái ---- */
+var ui = {screen: "home", setIdx: null, timerId: null};
+var run = null;
+
+function stopTimer() { if (ui.timerId) { clearInterval(ui.timerId); ui.timerId = null; } }
+
+/* ================= MÀN HÌNH CHỦ ================= */
+function renderHome() {
+  stopTimer();
+  ui.screen = "home";
+  var g = store.grade, G = GRADES[g], today = histFor(g)[dateKey(new Date())];
+  var setIdx = ui.setIdx === null ? defaultSet() : ui.setIdx;
+  document.body.setAttribute("data-grade", g);
+
+  var seg = el("div", {class: "seg", role: "group", "aria-label": "Chọn lớp"});
+  ["5", "2"].forEach(function (k) {
+    seg.appendChild(el("button", {type: "button", "aria-pressed": String(k === g), text: GRADES[k].label,
+      onclick: function () { store.grade = k; ui.setIdx = null; saveStore(); renderHome(); }}));
+  });
+
+  var streakN = streak(g);
+  var chart = el("div", {class: "chart", role: "img", "aria-label": "Điểm 7 ngày gần nhất"});
+  last7(g).forEach(function (d) {
+    var bar = d.score === null
+      ? el("div", {class: "bar empty"})
+      : el("div", {class: "bar", style: "height:" + Math.max(4, Math.round(d.score / MAX_SCORE * 100)) + "%"});
+    chart.appendChild(el("div", {class: "col"},
+      el("b", {text: d.score === null ? "" : String(d.score)}), bar,
+      el("span", {text: d.today ? "Nay" : d.wd})));
+  });
+
+  var sel = el("select", {id: "setsel", "aria-label": "Chọn bộ đề",
+    onchange: function (e) { ui.setIdx = Number(e.target.value); }});
+  for (var i = 0; i < SET_COUNT; i++) {
+    var o = el("option", {value: String(i), text: "Bộ đề " + (i + 1) + (i === defaultSet() ? " (hôm nay)" : "")});
+    if (i === setIdx) o.selected = true;
+    sel.appendChild(o);
+  }
+
+  var times = el("table", {class: "times"});
+  ORDER.forEach(function (s) {
+    times.appendChild(el("tr", null, el("td", {text: SUBJ[s] + " (5 câu)"}), el("td", {text: G.times[s] + " giây / câu"})));
+  });
+
+  show([
+    el("div", {class: "brand"}, el("h1", {text: "Luyện Tập Mỗi Ngày"}), el("small", {text: "15 câu · 30 điểm"})),
+    storageOK ? null : el("div", {class: "notice", role: "alert",
+      text: "Trình duyệt không cho lưu dữ liệu, nên lịch sử điểm sẽ mất khi đóng trang."}),
+    seg,
+    el("section", {class: "card"},
+      el("h2", {text: "Hôm nay con làm bài nhé!"}),
+      el("p", {class: "muted", text: today
+        ? "Hôm nay con đã làm: " + today.score + "/" + MAX_SCORE + " điểm. Con có thể làm lại để cải thiện."
+        : "Mỗi ngày 15 câu: Toán tư duy, Tiếng Việt, Tiếng Anh. Đúng không cần gợi ý được 2 điểm, đúng sau khi xem gợi ý được 1 điểm."}),
+      el("div", {class: "stats"},
+        el("div", {class: "stat"}, el("b", {text: String(streakN)}), el("span", {text: "ngày luyện liên tiếp"})),
+        el("div", {class: "stat"}, el("b", {text: today ? String(today.score) : "–"}), el("span", {text: "điểm hôm nay"}))),
+      el("div", {style: "height:14px"}),
+      el("button", {type: "button", class: "btn primary big", id: "startbtn", text: "Bắt đầu làm bài",
+        onclick: function () { startRun(g, Number(document.getElementById("setsel").value)); }})),
+    el("section", {class: "card"}, el("h3", {text: "7 ngày gần nhất"}), chart),
+    el("section", {class: "card"}, el("h3", {text: "Thời gian mỗi câu"}), times,
+      el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
+        text: "Hết giờ sẽ hiện gợi ý 1; 30 giây sau hiện gợi ý 2. Con vẫn làm tiếp được."})),
+    el("section", {class: "card"}, el("h3", {text: "Dành cho phụ huynh"}),
+      el("label", {class: "f", for: "setsel", text: "Chọn bộ đề"}), sel,
+      el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
+        text: "Bộ đề mặc định đổi mỗi ngày. Điểm lưu trên chính thiết bị này, không đồng bộ giữa các thiết bị."}))
+  ]);
+}
+
+/* ================= LÀM BÀI ================= */
+function startRun(g, setIdx) {
+  var G = GRADES[g], set = G.sets[setIdx], list = [];
+  ORDER.forEach(function (s) {
+    set[s].forEach(function (q) {
+      list.push({subj: s, q: q.q, opts: q.opts ? shuffle(q.opts) : null, ans: q.ans, h1: q.h1, h2: q.h2, sol: q.sol});
+    });
+  });
+  run = {grade: g, setIdx: setIdx, list: list, i: 0, results: [], times: G.times};
+  startQuestion();
+}
+
+function startQuestion() {
+  var qd = run.list[run.i], limit = run.times[qd.subj];
+  run.cur = {start: Date.now(), limit: limit, hint: 0, answered: false, sel: null};
+  ui.screen = "quiz";
+  renderQuestion();
+  stopTimer();
+  ui.timerId = setInterval(tick, 250);
+  tick();
+}
+
+function curPts() { return run.results.reduce(function (a, r) { return a + r.pts; }, 0); }
+
+function renderQuestion() {
+  var qd = run.list[run.i], c = run.cur, n = run.list.length;
+  document.body.setAttribute("data-grade", run.grade);
+
+  var inputWrap;
+  if (qd.opts) {
+    inputWrap = el("div", {class: "opts", role: "radiogroup", "aria-label": "Các lựa chọn"});
+    qd.opts.forEach(function (o, idx) {
+      inputWrap.appendChild(el("button", {type: "button", class: "opt", role: "radio", "aria-checked": "false", "data-v": o,
+        onclick: function () { selectOpt(o); }},
+        el("span", {class: "k", text: "ABCD".charAt(idx)}), el("span", {text: o})));
+    });
+  } else {
+    inputWrap = el("input", {type: "text", class: "num", id: "numin", inputmode: "decimal", autocomplete: "off",
+      "aria-label": "Nhập đáp án là một số", placeholder: "Nhập số",
+      onkeydown: function (e) { if (e.key === "Enter") submitAnswer(); }});
+  }
+
+  show([
+    el("div", {class: "topline"},
+      el("span", {class: "chip", text: SUBJ[qd.subj]}),
+      el("span", {class: "muted", id: "pts", text: "Câu " + (run.i + 1) + "/" + n + " · " + curPts() + " điểm"})),
+    el("div", {class: "prog", "aria-hidden": "true"}, el("i", {style: "width:" + Math.round(run.i / n * 100) + "%"})),
+    el("section", {class: "card"},
+      el("div", {class: "timer", id: "timer"},
+        el("span", {class: "t", id: "tt", text: fmtTime(c.limit)}),
+        el("span", {class: "track", "aria-hidden": "true"}, el("i", {id: "tbar", style: "width:100%"}))),
+      el("p", {class: "qtext", id: "qtext", text: qd.q}),
+      inputWrap,
+      el("div", {id: "hints"}),
+      el("p", {class: "msg", id: "msg", role: "alert"}),
+      el("div", {class: "row", id: "actions"},
+        el("button", {type: "button", class: "btn primary", id: "okbtn", text: "Trả lời", onclick: submitAnswer}),
+        el("button", {type: "button", class: "btn", id: "hintbtn", text: "Xin gợi ý", onclick: function () { giveHint(); }}),
+        el("button", {type: "button", class: "btn ghost", id: "skipbtn", text: "Chưa làm được, xem lời giải", onclick: skipQuestion})),
+      el("div", {id: "fb"}))
+  ]);
+  var inp = document.getElementById("numin");
+  if (inp) inp.focus();
+}
+
+function tick() {
+  if (!run || !run.cur || run.cur.answered) return;
+  var c = run.cur, elapsed = (Date.now() - c.start) / 1000, left = c.limit - elapsed;
+  var timer = document.getElementById("timer");
+  if (!timer) return;
+  var tt = document.getElementById("tt"), bar = document.getElementById("tbar");
+  if (left > 0) {
+    tt.textContent = fmtTime(Math.ceil(left));
+    bar.style.width = Math.max(0, left / c.limit * 100) + "%";
+    timer.className = "timer" + (left <= 10 ? " warn" : "");
+  } else {
+    tt.textContent = "+" + fmtTime(-left);
+    bar.style.width = "0%";
+    timer.className = "timer over";
+    if (c.hint < 1) giveHint(1, true);
+    if (-left >= 30 && c.hint < 2) giveHint(2, true);
+  }
+}
+
+function giveHint(level, auto) {
+  var c = run.cur;
+  if (c.answered) return;
+  level = level || Math.min(2, c.hint + 1);
+  if (level <= c.hint) return;
+  c.hint = level;
+  var qd = run.list[run.i], box = document.getElementById("hints");
+  box.replaceChildren();
+  box.appendChild(el("div", {class: "hint"}, el("b", {text: "Gợi ý 1: "}), qd.h1));
+  if (level >= 2) box.appendChild(el("div", {class: "hint"}, el("b", {text: "Gợi ý 2: "}), qd.h2));
+  var hb = document.getElementById("hintbtn");
+  if (hb && level >= 2) hb.disabled = true;
+}
+
+function selectOpt(v) {
+  if (run.cur.answered) return;
+  run.cur.sel = v;
+  document.querySelectorAll(".opt").forEach(function (b) {
+    b.setAttribute("aria-checked", String(b.getAttribute("data-v") === v));
+  });
+  document.getElementById("msg").textContent = "";
+}
+
+function parseNum(s) {
+  s = String(s).trim().replace(/\s+/g, "").replace(",", ".");
+  return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : null;
+}
+
+function answerText(qd) { return qd.opts ? qd.ans : fmtNum(qd.ans[0]); }
+
+function submitAnswer() {
+  var c = run.cur, qd = run.list[run.i];
+  if (c.answered) return;
+  var msg = document.getElementById("msg"), user, ok;
+  if (qd.opts) {
+    if (c.sel === null) { msg.textContent = "Hãy chọn một đáp án nhé."; return; }
+    user = c.sel; ok = user === qd.ans;
+  } else {
+    var raw = document.getElementById("numin").value, v = parseNum(raw);
+    if (v === null) { msg.textContent = "Hãy nhập đáp án là một số (ví dụ 12 hoặc 3,5)."; return; }
+    user = fmtNum(v);
+    ok = qd.ans.some(function (a) { return Math.abs(a - v) < 1e-9; });
+  }
+  finishQuestion(ok ? "right" : "wrong", user);
+}
+
+function skipQuestion() { if (!run.cur.answered) finishQuestion("skip", null); }
+
+function finishQuestion(status, user) {
+  var c = run.cur, qd = run.list[run.i];
+  c.answered = true;
+  stopTimer();
+  var hinted = c.hint > 0, pts = status === "right" ? (hinted ? 1 : 2) : 0;
+  run.results.push({subj: qd.subj, q: qd.q, status: status, user: user, ans: answerText(qd), sol: qd.sol, hinted: hinted, pts: pts});
+
+  document.querySelectorAll(".opt").forEach(function (b) {
+    b.disabled = true;
+    var v = b.getAttribute("data-v");
+    if (v === qd.ans) b.classList.add("right");
+    else if (v === user) b.classList.add("wrong");
+  });
+  var inp = document.getElementById("numin");
+  if (inp) inp.disabled = true;
+  ["okbtn", "hintbtn", "skipbtn"].forEach(function (id) { var b = document.getElementById(id); if (b) b.disabled = true; });
+  document.getElementById("msg").textContent = "";
+  document.getElementById("pts").textContent = "Câu " + (run.i + 1) + "/" + run.list.length + " · " + curPts() + " điểm";
+
+  var cls = status === "right" ? "ok" : status === "wrong" ? "no" : "skip";
+  var title = status === "right"
+    ? (hinted ? "Đúng rồi! +1 điểm (có dùng gợi ý)" : "Chính xác! +2 điểm")
+    : status === "wrong" ? "Chưa đúng rồi, không sao đâu!" : "Con xem lời giải nhé!";
+  var last = run.i + 1 >= run.list.length;
+  var fb = document.getElementById("fb");
+  fb.replaceChildren(
+    el("div", {class: "fb " + cls},
+      el("h3", {text: title}),
+      status === "right" ? null : el("p", {style: "margin:4px 0"}, el("b", {text: "Đáp án đúng: "}), answerText(qd)),
+      el("p", {style: "margin:4px 0"}, el("b", {text: "Lời giải: "}), qd.sol)),
+    el("button", {type: "button", class: "btn primary big", id: "nextbtn", text: last ? "Xem kết quả" : "Câu tiếp theo",
+      onclick: nextQuestion}));
+  var nb = document.getElementById("nextbtn");
+  nb.focus();
+}
+
+function nextQuestion() {
+  run.i++;
+  if (run.i >= run.list.length) finishRun(); else startQuestion();
+}
+
+/* ================= KẾT QUẢ ================= */
+function comment(score) {
+  if (score >= 27) return "Xuất sắc! Con làm bài thật giỏi.";
+  if (score >= 21) return "Rất tốt! Chỉ còn vài câu để hoàn hảo.";
+  if (score >= 15) return "Khá tốt! Xem lại các câu bên dưới là con tiến bộ ngay.";
+  if (score >= 9) return "Con đã cố gắng rồi. Hãy xem kỹ lời giải và thử lại nhé!";
+  return "Đừng nản nhé! Mỗi ngày một chút, con sẽ giỏi dần.";
+}
+
+function finishRun() {
+  stopTimer();
+  var per = {toan: 0, viet: 0, anh: 0}, total = 0;
+  run.results.forEach(function (r) { per[r.subj] += r.pts; total += r.pts; });
+  histFor(run.grade)[dateKey(new Date())] = {score: total, toan: per.toan, viet: per.viet, anh: per.anh, set: run.setIdx, ts: Date.now()};
+  saveStore();
+  renderResult(total, per);
+}
+
+function renderResult(total, per) {
+  ui.screen = "result";
+  document.body.setAttribute("data-grade", run.grade);
+  var bars = el("div");
+  ORDER.forEach(function (s) {
+    bars.appendChild(el("div", {class: "hbar"},
+      el("span", {text: SUBJ[s]}),
+      el("span", {class: "tr", role: "img", "aria-label": per[s] + " trên 10 điểm"}, el("i", {style: "width:" + per[s] * 10 + "%"})),
+      el("b", {text: per[s] + "/10"})));
+  });
+  var review = run.results.filter(function (r) { return r.pts < 2; });
+  var revCard = el("section", {class: "card"}, el("h3", {text: "Các câu cần xem lại (" + review.length + ")"}));
+  if (!review.length) revCard.appendChild(el("p", {text: "Tuyệt vời! Con đã trả lời đúng tất cả các câu mà không cần gợi ý."}));
+  review.forEach(function (r) {
+    var tag = r.status === "wrong" ? el("span", {class: "tag no", text: "Sai"})
+      : r.status === "skip" ? el("span", {class: "tag skip", text: "Bỏ qua"})
+      : el("span", {class: "tag hint", text: "Đúng nhờ gợi ý"});
+    revCard.appendChild(el("div", {class: "rv"},
+      el("p", null, tag, el("span", {class: "muted", text: SUBJ[r.subj]})),
+      el("p", {style: "white-space:pre-line;font-weight:500", text: r.q}),
+      r.status === "wrong" ? el("p", null, el("b", {text: "Con trả lời: "}), r.user) : null,
+      el("p", null, el("b", {text: "Đáp án: "}), r.ans),
+      el("p", {class: "muted"}, el("b", {text: "Lời giải: "}), r.sol)));
+  });
+
+  show([
+    el("div", {class: "brand"}, el("h1", {text: "Kết quả hôm nay"}), el("small", {text: GRADES[run.grade].label + " · Bộ " + (run.setIdx + 1)})),
+    el("section", {class: "card score"},
+      el("div", {class: "big", text: total + "/" + MAX_SCORE}),
+      el("p", {style: "font-weight:600;margin:6px 0 0", text: comment(total)})),
+    el("section", {class: "card"}, el("h3", {text: "Điểm từng môn"}), bars),
+    revCard,
+    storageOK ? null : el("div", {class: "notice", role: "alert", text: "Lịch sử điểm sẽ mất khi đóng trang vì trình duyệt không cho lưu."}),
+    el("button", {type: "button", class: "btn primary big", text: "Về trang chủ", onclick: renderHome})
+  ]);
+}
+
+/* ================= KHỞI ĐỘNG ================= */
+loadStore();
+renderHome();
+</script>
+</body>
+</html>

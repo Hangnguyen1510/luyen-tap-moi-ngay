@@ -1,0 +1,112 @@
+# Luyện Tập Mỗi Ngày
+
+Trang web một tệp (`index.html`) để hai bé (lớp 5 và lớp 2) làm bài luyện mỗi ngày: 15 câu, có đồng hồ cho từng câu, gợi ý khi hết giờ và tự chấm điểm. Chạy hoàn toàn trên trình duyệt, không cần máy chủ.
+
+## 1. Mục tiêu
+
+- Mỗi ngày mỗi bé làm 15 câu: 5 Toán tư duy, 5 Tiếng Việt, 5 Tiếng Anh.
+- Nội dung nâng cao hơn chương trình ở trường (ví dụ toán tư duy logic).
+- Có tính thời gian cho từng câu. Quá thời gian mà chưa làm được thì hiện gợi ý để bé có hướng nghĩ tiếp.
+- Làm xong tự chấm điểm, cho xem lời giải.
+- Phụ huynh đưa link cho bé mở bằng điện thoại hoặc máy tính bảng, không cần đăng nhập.
+
+## 2. Người dùng
+
+| Người dùng | Nhu cầu |
+|---|---|
+| Bé lớp 5 | Đề nâng cao: toán logic, tổng - hiệu, bài toán đố, câu ghép, hiện tại hoàn thành, câu điều kiện, bị động |
+| Bé lớp 2 | Đề đơn giản, chủ yếu trắc nghiệm để ít phải gõ |
+| Phụ huynh | Duyệt đề, thêm đề, xem điểm và tiến bộ |
+
+Mỗi lớp có bộ đề riêng và lịch sử riêng, chọn bằng hai nút "Lớp 5" / "Lớp 2" ở đầu trang.
+
+## 3. Yêu cầu chức năng
+
+### 3.1 Bộ đề
+- Mỗi lớp có 5 bộ đề, mỗi bộ gồm 15 câu (5 `toan`, 5 `viet`, 5 `anh`). Bộ đề mặc định của ngày = (số ngày kể từ 1/1/1970) chia 5 lấy dư; phụ huynh có thể chọn bộ khác trong ô "Chọn bộ đề".
+- Thứ tự làm bài: Toán, rồi Tiếng Việt, rồi Tiếng Anh.
+- Dạng câu hỏi: trắc nghiệm (các lựa chọn được xáo thứ tự mỗi lần) hoặc điền một số (chấp nhận dấu phẩy hoặc dấu chấm thập phân).
+
+### 3.2 Đồng hồ và gợi ý
+| Lớp | Toán tư duy | Tiếng Việt | Tiếng Anh |
+|---|---|---|---|
+| 5 | 120 giây | 60 giây | 45 giây |
+| 2 | 90 giây | 60 giây | 45 giây |
+
+- Mỗi câu đếm ngược theo thời gian trên. Còn 10 giây thì đổi màu cảnh báo.
+- Hết giờ: tự hiện **gợi ý 1**. Sau thêm 30 giây: tự hiện **gợi ý 2**. Bé vẫn làm tiếp được, không bị khóa câu.
+- Bé có thể bấm "Xin gợi ý" sớm; mỗi lần bấm mở một tầng gợi ý.
+- Nút "Chưa làm được, xem lời giải" để bỏ qua câu và xem đáp án.
+- Gợi ý 1 chỉ dẫn hướng nghĩ, gợi ý 2 cụ thể hơn, cả hai đều không nêu đáp án cuối.
+
+### 3.3 Chấm điểm
+- Đúng khi chưa xem gợi ý: **2 điểm**.
+- Đúng sau khi đã xem gợi ý: **1 điểm**.
+- Sai hoặc bỏ qua: **0 điểm**.
+- Tối đa 30 điểm mỗi ngày (10 điểm mỗi môn).
+- Sau mỗi câu: báo đúng/sai kèm lời giải. Sai thì hiện thêm đáp án đúng.
+
+### 3.4 Màn kết quả
+- Tổng điểm /30 kèm lời nhận xét ngắn theo mức điểm.
+- Điểm từng môn dạng thanh ngang.
+- Danh sách các câu cần xem lại: câu sai, câu bỏ qua, câu đúng nhờ gợi ý (kèm câu trả lời của bé, đáp án và lời giải).
+
+### 3.5 Lịch sử
+- Lưu điểm theo ngày và theo lớp trong `localStorage` của trình duyệt (khóa `luyen-tap-moi-ngay-v1`).
+- Trang chủ hiển thị biểu đồ 7 ngày gần nhất và số ngày luyện liên tiếp.
+- Nếu trình duyệt không cho lưu, trang vẫn chạy và báo rằng lịch sử sẽ mất khi đóng trang.
+- Điểm không đồng bộ giữa các thiết bị; mỗi bé nên dùng thiết bị của mình.
+
+## 4. Yêu cầu phi chức năng
+
+- Một tệp `index.html` duy nhất, không cần build. Phông chữ Baloo 2 và Be Vietnam Pro nạp từ Google Fonts, có phông dự phòng (Segoe UI, system-ui).
+- Hiển thị tốt ở khổ điện thoại (khoảng 400 px), không cuộn ngang, nút bấm cao tối thiểu 44 px.
+- Có giao diện sáng và tối theo cài đặt thiết bị.
+- Tôn trọng `prefers-reduced-motion`.
+- Không thu thập dữ liệu cá nhân, không gọi dịch vụ bên ngoài ngoài phông chữ.
+
+## 5. Định dạng dữ liệu đề
+
+Dữ liệu nằm trong khối `GRADES` ở đầu thẻ `<script>`, giữa hai dòng chú thích `//DATA-START` và `//DATA-END`.
+
+```js
+Q(đề, lựa_chọn_hoặc_null, đáp_án, gợi_ý_1, gợi_ý_2, lời_giải)
+```
+
+- Trắc nghiệm: `lựa_chọn` là mảng chuỗi, `đáp_án` là **một chuỗi trùng khớp hoàn toàn** với một lựa chọn.
+- Điền số: `lựa_chọn = null`, `đáp_án` là mảng số chấp nhận được, ví dụ `[14.4]`.
+
+```js
+const GRADES = {
+  "5": { label: "Lớp 5", times: {toan: 120, viet: 60, anh: 45},
+         sets: [ { toan:[Q(...)×5], viet:[Q(...)×5], anh:[Q(...)×5] }, /* ×5 bộ */ ] },
+  "2": { label: "Lớp 2", times: {toan: 90, viet: 60, anh: 45}, sets: [ /* ×5 bộ */ ] }
+};
+```
+
+Quy tắc khi thêm đề:
+- Mỗi bộ đúng 5 + 5 + 5 câu.
+- Mọi đáp án trắc nghiệm phải nằm trong danh sách lựa chọn, các lựa chọn không trùng nhau.
+- Tính lại đáp án các câu toán bằng cách độc lập trước khi đưa lên.
+- Gợi ý và lời giải viết bằng tiếng Việt, dễ hiểu theo độ tuổi.
+
+## 6. Triển khai
+
+GitHub Pages: tạo repo công khai, tải `index.html` lên, vào Settings > Pages > Deploy from a branch, chọn nhánh `main` và thư mục `/(root)`. Cập nhật đề bằng cách tải `index.html` mới đè lên.
+
+## 7. Việc tiếp theo (đề xuất, chưa làm)
+
+1. Soạn đủ 30 bộ đề mỗi lớp để không lặp lại trong một tháng.
+2. Chế độ phụ huynh: xem điểm theo môn và dạng câu hay sai.
+3. Tự sinh đề mới mỗi ngày kèm bước rà soát đáp án của phụ huynh.
+4. Thêm dạng câu: sắp xếp thứ tự, nối cặp.
+5. Đồng bộ điểm giữa các thiết bị nếu cần (cần thêm nơi lưu dữ liệu).
+
+## 8. Tiêu chí nghiệm thu
+
+- Mở link trên điện thoại: thấy hai nút lớp, bấm "Bắt đầu làm bài" vào được câu 1 trong 1 lần chạm.
+- Để hết giờ một câu: gợi ý 1 tự hiện, 30 giây sau gợi ý 2 tự hiện.
+- Trả lời đúng sau khi có gợi ý được 1 điểm; đúng không gợi ý được 2 điểm.
+- Làm hết 15 câu: màn kết quả hiện tổng điểm /30 và danh sách câu cần xem lại.
+- Đóng và mở lại trang: ngày vừa làm vẫn xuất hiện trong biểu đồ 7 ngày.
+- Không có lỗi trong console của trình duyệt.
