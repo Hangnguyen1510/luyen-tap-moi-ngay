@@ -23,7 +23,7 @@ Mỗi lớp có bộ đề riêng và lịch sử riêng, chọn bằng hai nút
 ## 3. Yêu cầu chức năng
 
 ### 3.1 Bộ đề
-- Mỗi lớp có 5 bộ đề, mỗi bộ gồm 15 câu (5 `toan`, 5 `viet`, 5 `anh`). Bộ đề mặc định của ngày = (số ngày kể từ 1/1/1970) chia 5 lấy dư; phụ huynh có thể chọn bộ khác trong ô "Chọn bộ đề".
+- Mỗi lớp có 5 bộ đề, mỗi bộ gồm 15 câu (5 `toan`, 5 `viet`, 5 `anh`). Bộ đề đầu tiên của ngày = (số ngày kể từ 1/1/1970) chia 5 lấy dư. Mỗi lượt làm xong, lượt sau tự chuyển sang bộ chưa làm trong ngày (không lặp lại bộ cũ); khi đã làm hết 5 bộ thì quay lại bộ làm sớm nhất. Phụ huynh vẫn chọn được bộ khác trong ô "Chọn bộ đề".
 - Thứ tự làm bài: Toán, rồi Tiếng Việt, rồi Tiếng Anh.
 - Dạng câu hỏi: trắc nghiệm (các lựa chọn được xáo thứ tự mỗi lần) hoặc điền một số (chấp nhận dấu phẩy hoặc dấu chấm thập phân).
 

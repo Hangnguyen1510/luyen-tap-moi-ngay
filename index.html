@@ -844,6 +844,31 @@ function dayNumber(d) { return Math.floor((d.getTime() - d.getTimezoneOffset() *
 function defaultSet() { return ((dayNumber(new Date()) % SET_COUNT) + SET_COUNT) % SET_COUNT; }
 var WD = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
 
+/* ---- các lượt làm trong ngày: mỗi lượt xong sẽ chuyển sang bộ chưa làm ---- */
+function todayRec(g) {
+  var r = (store.hist[g] || {})[dateKey(new Date())];
+  if (!r) return null;
+  if (!Array.isArray(r.attempts))   // dữ liệu cũ chỉ có một lượt
+    r.attempts = [{set: r.set, score: r.score, toan: r.toan, viet: r.viet, anh: r.anh, ts: r.ts || 0}];
+  return r;
+}
+function usedSets(g) {
+  var r = todayRec(g), out = [];
+  if (r) r.attempts.forEach(function (a) { if (out.indexOf(a.set) < 0) out.push(a.set); });
+  return out;
+}
+function allSetsUsed(g) { return usedSets(g).length >= SET_COUNT; }
+// Bộ đề kế tiếp: bắt đầu từ bộ mặc định của ngày, bỏ qua các bộ đã làm hôm nay.
+// Nếu đã làm hết 5 bộ thì quay lại bộ làm sớm nhất.
+function nextSet(g) {
+  var used = usedSets(g), def = defaultSet();
+  for (var k = 0; k < SET_COUNT; k++) {
+    var idx = (def + k) % SET_COUNT;
+    if (used.indexOf(idx) < 0) return idx;
+  }
+  return used[0];
+}
+
 /* ---- tiện ích DOM ---- */
 function el(tag, attrs) {
   var n = document.createElement(tag);
@@ -942,8 +967,9 @@ function stopTimer() { if (ui.timerId) { clearInterval(ui.timerId); ui.timerId =
 function renderHome() {
   stopTimer(); stopSpeak();
   ui.screen = "home";
-  var g = store.grade, G = GRADES[g], today = histFor(g)[dateKey(new Date())];
-  var setIdx = ui.setIdx === null ? defaultSet() : ui.setIdx;
+  var g = store.grade, G = GRADES[g], today = todayRec(g);
+  var used = usedSets(g), suggested = nextSet(g);
+  var setIdx = ui.setIdx === null ? suggested : ui.setIdx;
   document.body.setAttribute("data-grade", g);
 
   var seg = el("div", {class: "seg", role: "group", "aria-label": "Chọn lớp"});
@@ -966,7 +992,7 @@ function renderHome() {
   var sel = el("select", {id: "setsel", "aria-label": "Chọn bộ đề",
     onchange: function (e) { ui.setIdx = Number(e.target.value); }});
   for (var i = 0; i < SET_COUNT; i++) {
-    var o = el("option", {value: String(i), text: "Bộ đề " + (i + 1) + (i === defaultSet() ? " (hôm nay)" : "")});
+    var o = el("option", {value: String(i), text: "Bộ đề " + (i + 1) + (used.indexOf(i) >= 0 ? " ✓ đã làm hôm nay" : "") + (i === suggested ? " · đề xuất" : "")});
     if (i === setIdx) o.selected = true;
     sel.appendChild(o);
   }
@@ -984,11 +1010,12 @@ function renderHome() {
     el("section", {class: "card"},
       el("h2", {text: "Hôm nay con làm bài nhé!"}),
       el("p", {class: "muted", text: today
-        ? "Hôm nay con đã làm: " + today.score + "/" + MAX_SCORE + " điểm. Con có thể làm lại để cải thiện."
+        ? "Hôm nay con đã làm " + today.attempts.length + " lượt (" + today.attempts.map(function (a) { return "bộ " + (a.set + 1) + ": " + a.score + "/" + MAX_SCORE; }).join(", ") + ")." +
+          (allSetsUsed(g) ? " Con đã làm hết 5 bộ hôm nay, lượt tới sẽ làm lại từ bộ " + (suggested + 1) + "." : " Lượt tiếp theo là bộ đề mới: bộ " + (suggested + 1) + ".")
         : "Mỗi ngày 15 câu: Toán tư duy, Tiếng Việt, Tiếng Anh. Đúng không cần gợi ý được 2 điểm, đúng sau khi xem gợi ý được 1 điểm."}),
       el("div", {class: "stats"},
         el("div", {class: "stat"}, el("b", {text: String(streakN)}), el("span", {text: "ngày luyện liên tiếp"})),
-        el("div", {class: "stat"}, el("b", {text: today ? String(today.score) : "–"}), el("span", {text: "điểm hôm nay"}))),
+        el("div", {class: "stat"}, el("b", {text: today ? String(today.score) : "–"}), el("span", {text: today && today.attempts.length > 1 ? "điểm cao nhất hôm nay" : "điểm hôm nay"}))),
       el("div", {style: "height:14px"}),
       el("button", {type: "button", class: "btn primary big", id: "startbtn", text: "Bắt đầu làm bài",
         onclick: function () { startRun(g, Number(document.getElementById("setsel").value)); }})),
@@ -1193,7 +1220,13 @@ function finishRun() {
   stopTimer(); stopSpeak();
   var per = {toan: 0, viet: 0, anh: 0}, total = 0;
   run.results.forEach(function (r) { per[r.subj] += r.pts; total += r.pts; });
-  histFor(run.grade)[dateKey(new Date())] = {score: total, toan: per.toan, viet: per.viet, anh: per.anh, set: run.setIdx, ts: Date.now()};
+  var rec = todayRec(run.grade) || {attempts: []};
+  var att = {set: run.setIdx, score: total, toan: per.toan, viet: per.viet, anh: per.anh, ts: Date.now()};
+  rec.attempts.push(att);
+  var best = rec.attempts.reduce(function (b, a) { return a.score > b.score ? a : b; });   // biểu đồ và điểm ngày lấy lượt cao nhất
+  rec.score = best.score; rec.toan = best.toan; rec.viet = best.viet; rec.anh = best.anh; rec.set = best.set; rec.ts = att.ts;
+  histFor(run.grade)[dateKey(new Date())] = rec;
+  ui.setIdx = null;
   saveStore();
   renderResult(total, per);
 }
@@ -1232,7 +1265,10 @@ function renderResult(total, per) {
     el("section", {class: "card"}, el("h3", {text: "Điểm từng môn"}), bars),
     revCard,
     storageOK ? null : el("div", {class: "notice", role: "alert", text: "Lịch sử điểm sẽ mất khi đóng trang vì trình duyệt không cho lưu."}),
-    el("button", {type: "button", class: "btn primary big", text: "Về trang chủ", onclick: renderHome})
+    el("div", {class: "row"},
+      el("button", {type: "button", class: "btn primary", text: "Làm thêm bộ đề khác (bộ " + (nextSet(run.grade) + 1) + ")",
+        onclick: function () { startRun(run.grade, nextSet(run.grade)); }}),
+      el("button", {type: "button", class: "btn", text: "Về trang chủ", onclick: renderHome}))
   ]);
 }
 
