@@ -1027,6 +1027,9 @@ function renderHome() {
       el("label", {class: "f", for: "setsel", text: "Chọn bộ đề"}), sel,
       el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
         text: "Bộ đề mặc định đổi mỗi ngày. Điểm lưu trên chính thiết bị này, không đồng bộ giữa các thiết bị."}))
+,
+    el("p", {class: "muted", style: "font-size:.8rem;text-align:center;margin:4px 0 0"},
+      "Phiên bản 28/11/2026 (đề không lặp trong ngày) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
   ]);
 }
 
