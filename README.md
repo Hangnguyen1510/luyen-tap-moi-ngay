@@ -118,3 +118,17 @@ GitHub Pages: tạo repo công khai, tải `index.html` lên, vào Settings > Pa
 - Làm hết 15 câu: màn kết quả hiện tổng điểm /30 và danh sách câu cần xem lại.
 - Đóng và mở lại trang: ngày vừa làm vẫn xuất hiện trong biểu đồ 7 ngày.
 - Không có lỗi trong console của trình duyệt.
+
+## 7. Cập nhật 06/12/2026
+
+### 7.1 Ngân hàng đề sinh tự động (thay cho 5 bộ đề cố định)
+- Mỗi lần bấm "Bắt đầu làm bài" / "Làm thêm đề mới" là một đề mới (5 Toán, 5 Tiếng Việt, 5 Tiếng Anh, trong đó 2 câu Tiếng Anh là câu nghe).
+- Câu hỏi được sinh bằng bộ sinh đề (số liệu ngẫu nhiên, đáp án và lời giải tính sẵn) kết hợp câu tĩnh; thiết bị ghi nhớ các câu đã ra (`seen`) để hạn chế lặp.
+- **Lớp 5 – Toán** bám 5 chủ đề học kỳ I: Ôn tập và bổ sung (phân số); Số thập phân; Đơn vị đo diện tích; Các phép tính với số thập phân; Hình phẳng, chu vi và diện tích (tam giác, hình thang, hình tròn). Mỗi đề lấy đủ 5 chủ đề.
+- **Lớp 5 – Tiếng Việt** bám các dạng bài viết/đọc hiểu: kể chuyện sáng tạo, tả phong cảnh, đoạn văn cảm xúc, giới thiệu nhân vật, báo cáo công việc; kèm từ và câu. Phần viết văn không chấm tự động: kết quả hiển thị một đề viết gợi ý "không chấm điểm".
+- **Lớp 2** và **Tiếng Anh**: chương trình chung (chưa có tài liệu của trường) — cần điều chỉnh khi có mục lục/chủ điểm cụ thể.
+- Có thể chọn "Trọng tâm ôn tập" để cả 5 câu của một môn tập trung vào một dạng bài.
+
+### 7.2 Tab Sudoku
+- Chọn cấp độ khi vào: Rất dễ 4×4, Dễ 6×6, Dễ / Trung bình / Khó / Rất khó 9×9 (khác nhau ở số ô cho sẵn).
+- Mỗi ván được sinh mới, luôn có đúng một nghiệm. Có ghi chú, xóa ô, gợi ý, kiểm tra, tô trùng số, đồng hồ, kỷ lục theo cấp độ (chỉ tính ván không dùng gợi ý), tự lưu ván dở (`luyen-tap-sudoku-v1`).
