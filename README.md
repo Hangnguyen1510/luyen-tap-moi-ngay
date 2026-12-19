@@ -136,4 +136,4 @@ GitHub Pages: tạo repo công khai, tải `index.html` lên, vào Settings > Pa
 ### 7.3 Bộ ôn tập 100 câu (lớp 5, học kỳ I) – 19/12/2026
 - Thẻ "Bộ ôn tập 100 câu" trên trang chủ lớp 5: chọn Cả 100 câu / Toán 50 câu / Tiếng Việt 50 câu. Điểm lưu riêng (`rev`), không tính vào điểm hằng ngày và chuỗi ngày.
 - Toán 50 câu bám bảng tổng hợp: Số thập phân 13; Đơn vị đo diện tích 12; Tính nhẩm – chuyển dấu phẩy (đủ 12 trường hợp ×/: với 10; 100; 1 000; 0,1; 0,01; 0,001) 12; Công thức hình phẳng (tam giác, hình thang, hình tròn) 13. Số liệu sinh ngẫu nhiên.
-- Tiếng Việt 50 câu: từ loại 8; đồng nghĩa 5; đa nghĩa 6; thành ngữ 6; từ Hán Việt "vô" 3; đại từ 8; kết từ và cặp kết từ 7; dấu gạch ngang 4; điệp từ, điệp ngữ 3. Ngân hàng 63 câu, mỗi lượt bốc theo chỉ tiêu nên đề khác nhau.
+- Tiếng Việt 50 câu: từ loại 8; đồng nghĩa 5; đa nghĩa 6; thành ngữ 6; từ Hán Việt "vô" 3; đại từ 8; kết từ và cặp kết từ 7; dấu gạch ngang 4; điệp từ, điệp ngữ 3. Ngân hàng 70 câu, mỗi lượt bốc theo chỉ tiêu nên đề khác nhau.
