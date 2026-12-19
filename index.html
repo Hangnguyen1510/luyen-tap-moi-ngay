@@ -1763,6 +1763,313 @@ function topicOptions(g) {
 }
 //BANK-END
 
+//REVIEW-START
+/* ================= BỘ ÔN TẬP 100 CÂU · LỚP 5 · HỌC KỲ I (bám 2 bảng tổng hợp kiến thức) ================= */
+function rvGroup(topic) { return GEN["5"].toan.filter(function (g) { return g.topic === topic; }); }
+
+// Tính nhẩm theo đúng bảng: nhân/chia với 10; 100; 1000 và 0,1; 0,01; 0,001
+var RV_NHAM = [];
+[["nhân", 1], ["nhân", 2], ["nhân", 3], ["nhân0", 1], ["nhân0", 2], ["nhân0", 3],
+ ["chia", 1], ["chia", 2], ["chia", 3], ["chia0", 1], ["chia0", 2], ["chia0", 3]].forEach(function (c) { RV_NHAM.push(c); });
+function rvNham(c, idx) {
+  var kind = c[0], k = c[1], s = ri(0, 2), m = ri(11, 9999), x = m / Math.pow(10, s);
+  var p10 = Math.pow(10, k), f = {1: "10", 2: "100", 3: "1 000"}[k], f0 = {1: "0,1", 2: "0,01", 3: "0,001"}[k];
+  var q, shiftRight, rule, hint;                     // shiftRight = true: dấu phẩy sang phải k chữ số
+  if (kind === "nhân") { q = fd(x) + " × " + f; shiftRight = true; rule = "Nhân với " + f + ": chuyển dấu phẩy sang phải " + k + " chữ số"; }
+  else if (kind === "nhân0") { q = fd(x) + " × " + f0; shiftRight = false; rule = "Nhân với " + f0 + " cũng như chia cho " + f + ": chuyển dấu phẩy sang trái " + k + " chữ số"; }
+  else if (kind === "chia") { q = fd(x) + " : " + f; shiftRight = false; rule = "Chia cho " + f + ": chuyển dấu phẩy sang trái " + k + " chữ số"; }
+  else { q = fd(x) + " : " + f0; shiftRight = true; rule = "Chia cho " + f0 + " cũng như nhân với " + f + ": chuyển dấu phẩy sang phải " + k + " chữ số"; }
+  var ans = shiftRight ? m * Math.pow(10, k) / Math.pow(10, s) : m / Math.pow(10, s + k);
+  ans = Math.round(ans * 1e9) / 1e9;
+  var wrongSame = shiftRight ? m / Math.pow(10, s + k) : m * Math.pow(10, k) / Math.pow(10, s);          // đổi nhầm chiều
+  var wrongOff = shiftRight ? m * Math.pow(10, k - 1) / Math.pow(10, s) : m / Math.pow(10, s + k + 1);    // lệch 1 chữ số
+  var wrongOff2 = shiftRight ? m * Math.pow(10, k + 1) / Math.pow(10, s) : m / Math.pow(10, s + k - 1);
+  var sol = q + " = " + fd(ans) + ". " + rule + " (thêm chữ số 0 nếu thiếu).";
+  var h2 = "Hãy xét: dấu phẩy phải di chuyển sang " + (shiftRight ? "phải" : "trái") + " " + k + " chữ số.";
+  if (idx % 2 === 0) return NUM("Tính nhẩm: " + q + " = ?", ans, rule + ".", h2, sol);
+  return MC("Tính nhẩm: " + q + " = ?", fd(ans), [fd(Math.round(wrongSame * 1e9) / 1e9), fd(Math.round(wrongOff * 1e9) / 1e9), fd(Math.round(wrongOff2 * 1e9) / 1e9)],
+    rule + ".", h2, sol);
+}
+
+function rvToan() {
+  var out = [], used = {}, B = rvGroup(T5_B).slice(0, 5).concat([rvGroup(T5_A)[3]]), C = rvGroup(T5_C), E = rvGroup(T5_E);
+  // nhóm sinh theo nhiều dạng: lấy lần lượt từng dạng, bỏ trùng
+  function fill(gens, n, topic) {
+    var tries = 0, k = Math.floor(Math.random() * gens.length);
+    while (n > 0 && tries++ < 400) {
+      var g = gens[k++ % gens.length], q = g.fn();
+      if (!okQ(q)) continue;
+      var sg = sigOf(q); if (used[sg]) continue;
+      used[sg] = 1; n--; out.push(Object.assign({subj: "toan", topic: topic, say: null}, q));
+    }
+  }
+  fill(B, 13, "Số thập phân");
+  fill(C, 12, "Đơn vị đo diện tích");
+  var tries = 0, nham = 0;
+  while (nham < 12 && tries++ < 400) {
+    var q = rvNham(RV_NHAM[nham], nham), sg = sigOf(q);
+    if (used[sg] || !okQ(q)) continue;
+    used[sg] = 1; out.push(Object.assign({subj: "toan", topic: "Tính nhẩm – chuyển dấu phẩy", say: null}, q)); nham++;
+  }
+  fill(E, 13, "Công thức hình phẳng");
+  return out;
+}
+
+/* ---------- Tiếng Việt: câu hỏi tĩnh theo từng nhóm kiến thức (bốc theo chỉ tiêu) ---------- */
+var RV_VIET = [];
+function RV(topic, n, list) { RV_VIET.push({topic: topic, n: n, list: list}); }
+RV("Danh từ, động từ, tính từ", 8, [
+Q("Từ nào sau đây là danh từ?", ["suối","chạy","xanh biếc","vui chơi"], "suối",
+  "Danh từ là từ chỉ sự vật: người, vật, hiện tượng tự nhiên, thời gian…", "Từ nào gọi tên một sự vật?",
+  "“Suối” gọi tên một sự vật nên là danh từ. “Chạy”, “vui chơi” là động từ; “xanh biếc” là tính từ."),
+Q("Từ nào sau đây là động từ?", ["hưởng ứng","cỏ","sỏi","rộn ràng"], "hưởng ứng",
+  "Động từ là từ chỉ hoạt động, trạng thái của sự vật.", "Từ nào cho biết con người làm gì?",
+  "“Hưởng ứng” chỉ hoạt động nên là động từ. “Cỏ”, “sỏi” là danh từ; “rộn ràng” là tính từ."),
+Q("Từ nào sau đây là tính từ?", ["rộn ràng","gió","trôi","nước"], "rộn ràng",
+  "Tính từ là từ chỉ đặc điểm, tính chất của sự vật, hoạt động, trạng thái.", "Từ nào miêu tả đặc điểm?",
+  "“Rộn ràng” chỉ đặc điểm của hoạt động nên là tính từ. “Gió”, “nước” là danh từ; “trôi” là động từ."),
+Q("Trong câu “Dòng suối chảy róc rách qua những tảng đá.”, từ “chảy” thuộc từ loại nào?", ["động từ","danh từ","tính từ","đại từ"], "động từ",
+  "Hỏi: “chảy” chỉ điều gì của dòng suối?", "Từ chỉ hoạt động của sự vật là động từ.",
+  "“Chảy” chỉ hoạt động của dòng suối nên là động từ."),
+Q("Trong câu “Cánh đồng lúa xanh biếc trải dài đến chân trời.”, từ chỉ đặc điểm màu sắc của cánh đồng là:", ["xanh biếc","trải","cánh đồng","chân trời"], "xanh biếc",
+  "Tìm từ nói lên đặc điểm (màu sắc) của cánh đồng lúa.", "Từ đó là tính từ.",
+  "“Xanh biếc” chỉ màu sắc – là tính từ. “Trải” là động từ; “cánh đồng”, “chân trời” là danh từ."),
+Q("Dãy từ nào gồm toàn danh từ?", ["cỏ, nước, cát, gió","chạy, trôi, bay, nhảy","đẹp, cao, xanh, rộng","vui, buồn, giận, thương"], "cỏ, nước, cát, gió",
+  "Danh từ chỉ người, vật, hiện tượng tự nhiên…", "Loại các dãy có từ chỉ hoạt động hoặc đặc điểm.",
+  "“Cỏ, nước, cát, gió” đều chỉ sự vật, hiện tượng. Các dãy còn lại là động từ hoặc tính từ."),
+Q("Dãy từ nào gồm toàn động từ?", ["vui chơi, hưởng ứng, chảy, trôi","cỏ, suối, gió, sỏi","tưng bừng, rộn ràng, xanh biếc, lung linh","núi, sông, biển, đảo"], "vui chơi, hưởng ứng, chảy, trôi",
+  "Động từ chỉ hoạt động, trạng thái.", "Dãy đúng gồm các từ cho biết ai đó (hay vật gì đó) đang làm gì.",
+  "“Vui chơi, hưởng ứng, chảy, trôi” đều chỉ hoạt động. Dãy 2 và 4 là danh từ, dãy 3 là tính từ."),
+Q("Dãy từ nào gồm toàn tính từ?", ["tưng bừng, rộn ràng, xanh biếc","chảy, trôi, bay","suối, cát, sỏi","hưởng ứng, vui chơi, nhảy"], "tưng bừng, rộn ràng, xanh biếc",
+  "Tính từ chỉ đặc điểm, tính chất.", "Loại các dãy chứa từ chỉ hoạt động hoặc chỉ sự vật.",
+  "“Tưng bừng, rộn ràng, xanh biếc” đều chỉ đặc điểm. Các dãy còn lại là động từ hoặc danh từ."),
+Q("Từ nào sau đây là danh từ chỉ hiện tượng tự nhiên?", ["mưa","đọc","rực rỡ","thân thiện"], "mưa",
+  "Hiện tượng tự nhiên: mưa, gió, sấm, chớp…", "“Đọc” là hoạt động; “rực rỡ”, “thân thiện” là đặc điểm.",
+  "“Mưa” là hiện tượng tự nhiên nên là danh từ. “Đọc” là động từ; “rực rỡ”, “thân thiện” là tính từ."),
+Q("Từ nào không cùng loại với các từ còn lại?", ["đẹp","chạy","nhảy","bơi"], "đẹp",
+  "Xếp các từ vào ba nhóm: danh từ, động từ, tính từ.", "Ba từ cùng chỉ hoạt động; một từ chỉ đặc điểm.",
+  "“Chạy, nhảy, bơi” là động từ; “đẹp” là tính từ nên khác loại."),
+]);
+RV("Từ đồng nghĩa", 5, [
+Q("Chọn từ thích hợp: Bác nông dân ... bao thóc nặng trên vai đi ra sân phơi.", ["vác","tha","nhấc","khuân"], "vác",
+  "Các từ này đều chỉ việc mang đồ vật, nhưng cách mang khác nhau.", "“Trên vai” gợi cách mang nào?",
+  "“Vác” là mang vật nặng bằng cách đặt lên vai, hợp với “trên vai”. “Tha” dùng cho vật nhỏ ngậm bằng miệng; “nhấc” là nâng lên; “khuân” là chuyển đồ nặng từ nơi này sang nơi khác."),
+Q("Chọn từ thích hợp: Chim mẹ ... mồi về nuôi đàn chim non.", ["tha","vác","khuân","nhấc"], "tha",
+  "Nghĩ xem chim mang mồi bằng bộ phận nào.", "Chim ngậm mồi trong mỏ.",
+  "“Tha” là ngậm trong miệng (mỏ) mang đi – dùng cho chim, thú. Các từ còn lại không hợp với chim mẹ và mồi."),
+Q("Chọn từ thích hợp: Hai anh em ... chiếc tủ nặng từ xe vào trong nhà.", ["khuân","tha","nhấc","ngậm"], "khuân",
+  "Chiếc tủ là vật nặng, cồng kềnh, phải di chuyển từ chỗ này sang chỗ khác.", "Từ cần tìm chỉ việc chuyển vật nặng.",
+  "“Khuân” là chuyển vật nặng, cồng kềnh từ nơi này sang nơi khác nên hợp với “chiếc tủ”. “Tha”, “ngậm” không dùng cho người và tủ."),
+Q("Chọn từ thích hợp: Gương mặt bé lúc nào cũng ... như hoa.", ["tươi tắn","tươi tốt","xanh tươi","tươi sống"], "tươi tắn",
+  "“Tươi” có nhiều từ ghép khác nhau, mỗi từ hợp với một đối tượng.", "Tìm từ nói về nét mặt.",
+  "“Tươi tắn” nói về nét mặt, vẻ mặt vui. “Tươi tốt” nói về cây cối; “tươi sống” nói về thực phẩm."),
+Q("Chọn từ thích hợp: Sau cơn mưa, vườn cây ... hẳn lên.", ["tươi tốt","tươi tắn","tươi cười","tươi sống"], "tươi tốt",
+  "Tìm từ nói về cây lá.", "“Tươi tắn” là nét mặt, không hợp với cây.",
+  "“Tươi tốt” dùng cho cây lá phát triển xanh tốt, hợp với “vườn cây”."),
+Q("Cặp từ nào dưới đây là cặp từ đồng nghĩa?", ["bố – ba","ăn – ngủ","cao – thấp","nhanh – chậm"], "bố – ba",
+  "Từ đồng nghĩa là những từ có nghĩa giống nhau hoặc gần giống nhau.", "Loại các cặp có nghĩa trái ngược hoặc khác hẳn.",
+  "“Bố” và “ba” cùng chỉ người cha nên đồng nghĩa. “Cao – thấp”, “nhanh – chậm” là trái nghĩa; “ăn – ngủ” khác nghĩa hoàn toàn."),
+Q("Cặp từ “ăn – chén” thuộc nhóm từ nào?", ["đồng nghĩa","trái nghĩa","đồng âm","đa nghĩa"], "đồng nghĩa",
+  "Hai từ có nghĩa giống nhau thì là từ đồng nghĩa.", "“Chén” trong “ăn chén” là cách nói khác của “ăn”.",
+  "“Ăn” và “chén” cùng chỉ việc ăn (sắc thái khác nhau) nên là từ đồng nghĩa."),
+]);
+RV("Từ đa nghĩa", 6, [
+Q("Từ “mắt” trong cụm “mắt đèn” được dùng với nghĩa nào?", ["nghĩa chuyển","nghĩa gốc","nghĩa đen","không có nghĩa"], "nghĩa chuyển",
+  "Nghĩa gốc của “mắt”: bộ phận trên mặt dùng để nhìn.", "“Mắt đèn” có phải bộ phận của người không?",
+  "“Mắt người” là nghĩa gốc; “mắt đèn” là nghĩa chuyển (nơi phát ra ánh sáng, giống hình dáng mắt)."),
+Q("Từ “hạt” trong câu nào mang nghĩa chuyển?", ["Hạt mưa rơi lộp độp trên mái.","Mẹ phơi hạt thóc ngoài sân.","Bé nhặt hạt đậu bỏ vào lọ.","Ông gieo hạt giống xuống luống."], "Hạt mưa rơi lộp độp trên mái.",
+  "Nghĩa gốc của “hạt”: bộ phận nhỏ, cứng của cây dùng để gieo trồng hoặc ăn.", "Câu nào “hạt” không phải của cây?",
+  "“Hạt mưa” là nghĩa chuyển (giọt nước nhỏ như hạt). Ở ba câu còn lại, “hạt” là hạt của cây (nghĩa gốc)."),
+Q("Từ “chân” trong câu nào được dùng với nghĩa gốc?", ["Em đau chân nên đi khập khiễng.","Chân bàn bị gãy.","Chân núi phủ đầy sương.","Chân trời đỏ rực."], "Em đau chân nên đi khập khiễng.",
+  "Nghĩa gốc của “chân”: bộ phận cơ thể người, động vật dùng để đi, đứng.", "Câu nào nói về bộ phận cơ thể?",
+  "“Chân em” là bộ phận cơ thể – nghĩa gốc. “Chân bàn, chân núi, chân trời” là nghĩa chuyển."),
+Q("Dòng nào nêu đúng đặc điểm của từ nhiều nghĩa?", ["Có một nghĩa gốc và một hay nhiều nghĩa chuyển, các nghĩa có liên hệ với nhau","Phát âm giống nhau nhưng nghĩa khác hẳn nhau","Có nghĩa giống hoặc gần giống nhau","Có nghĩa trái ngược nhau"], "Có một nghĩa gốc và một hay nhiều nghĩa chuyển, các nghĩa có liên hệ với nhau",
+  "Nhớ định nghĩa từ nhiều nghĩa.", "Từ đồng âm, đồng nghĩa, trái nghĩa là các nhóm khác.",
+  "Từ nhiều nghĩa có nghĩa gốc và nghĩa chuyển, các nghĩa có liên hệ. Dòng 2 là từ đồng âm, dòng 3 là đồng nghĩa, dòng 4 là trái nghĩa."),
+Q("Từ “đầu” trong “đầu người” và “đầu bút” là:", ["từ nhiều nghĩa","từ đồng âm","từ đồng nghĩa","từ trái nghĩa"], "từ nhiều nghĩa",
+  "Hai nghĩa này có liên hệ với nhau không?", "“Đầu bút” là phần trên cùng/đầu của cây bút, giống vị trí đầu của người.",
+  "Hai nghĩa có liên hệ (phần ở trên cùng, phần đầu) nên “đầu” là từ nhiều nghĩa, không phải từ đồng âm."),
+Q("Từ “ăn” trong câu nào được dùng với nghĩa chuyển?", ["Chiếc ca nô ăn xăng rất nhiều.","Cả nhà cùng ăn cơm tối.","Con trâu đang ăn cỏ.","Em ăn một quả táo."], "Chiếc ca nô ăn xăng rất nhiều.",
+  "Nghĩa gốc của “ăn”: cho thức ăn vào miệng, nhai nuốt.", "Câu nào chủ ngữ không phải người hay con vật?",
+  "“Ca nô ăn xăng” nghĩa là tiêu thụ nhiên liệu – nghĩa chuyển. Ba câu còn lại “ăn” là nghĩa gốc."),
+Q("Trong câu “Mùa xuân, chân núi phủ đầy hoa mận.”, từ “chân” có nghĩa:", ["chuyển – phần dưới cùng của núi","gốc – bộ phận cơ thể dùng để đi","đồng âm với “chân tay”","trái nghĩa với “đầu”"], "chuyển – phần dưới cùng của núi",
+  "“Núi” có bộ phận cơ thể không?", "Chân người ở dưới cùng cơ thể, giống phần dưới cùng của núi.",
+  "“Chân núi” là phần dưới cùng của núi – nghĩa chuyển, dựa trên sự giống nhau về vị trí."),
+]);
+RV("Thành ngữ", 6, [
+Q("Thành ngữ “Ngày lành tháng tốt” nói đến điều gì?", ["Ngày, tháng tốt đẹp, thuận lợi để làm việc lớn","Thời tiết nóng bức","Làm việc lười biếng","Ngày tháng trôi qua rất nhanh"], "Ngày, tháng tốt đẹp, thuận lợi để làm việc lớn",
+  "“Lành”, “tốt” đều là những từ mang nghĩa tích cực.", "Thường nói khi chọn ngày cưới hỏi, khai trương…",
+  "“Ngày lành tháng tốt” chỉ thời điểm tốt đẹp, thuận lợi để làm việc quan trọng."),
+Q("Thành ngữ “Năm lần bảy lượt” có nghĩa là:", ["Nhiều lần, lặp đi lặp lại","Chỉ làm một lần","Rất nhanh chóng","Làm việc rất cẩn thận"], "Nhiều lần, lặp đi lặp lại",
+  "Các số “năm”, “bảy” ở đây chỉ số lượng nhiều.", "Không phải đếm đúng 5 hay 7 lần.",
+  "“Năm lần bảy lượt” nghĩa là nhiều lần liên tiếp, lặp đi lặp lại."),
+Q("Thành ngữ “Sóng yên biển lặng” chỉ:", ["Cảnh yên bình, không có chuyện rắc rối","Biển động dữ dội","Thuyền ra khơi đánh cá","Trời sắp mưa"], "Cảnh yên bình, không có chuyện rắc rối",
+  "“Yên”, “lặng” có nghĩa là gì?", "Nghĩa bóng: cuộc sống yên ổn.",
+  "“Sóng yên biển lặng” nghĩa đen là biển không sóng, nghĩa bóng là cuộc sống, tình hình yên ổn, bình lặng."),
+Q("Thành ngữ “Cầu được ước thấy” có nghĩa là:", ["Mong muốn điều gì thì được điều đó","Ước mơ không bao giờ thành","Cầu xin người khác giúp đỡ","Nhìn thấy điều không có thật"], "Mong muốn điều gì thì được điều đó",
+  "“Cầu”, “ước” là mong muốn; “được”, “thấy” là đạt được.", "Điều mong ước trở thành sự thật.",
+  "“Cầu được ước thấy” nghĩa là mong muốn gì thì được nấy, như ý."),
+Q("Thành ngữ “Học một biết mười” khen người như thế nào?", ["Thông minh, học ít mà hiểu và suy ra được nhiều điều","Học rất nhiều nhưng không nhớ","Học chậm hơn các bạn","Chỉ học một môn"], "Thông minh, học ít mà hiểu và suy ra được nhiều điều",
+  "“Một” là ít, “mười” là nhiều.", "Từ một điều học được, suy ra nhiều điều.",
+  "“Học một biết mười” khen người thông minh, tiếp thu nhanh, từ ít suy ra nhiều."),
+Q("Thành ngữ “Mắt thấy tai nghe” nói về điều gì?", ["Tận mắt chứng kiến, tận tai nghe thấy – hoàn toàn có thật","Nghe người khác kể lại","Không nhìn, không nghe gì","Rất tò mò"], "Tận mắt chứng kiến, tận tai nghe thấy – hoàn toàn có thật",
+  "“Mắt thấy”, “tai nghe” là chính mình thấy, chính mình nghe.", "Không phải nghe kể lại.",
+  "“Mắt thấy tai nghe” nghĩa là tự mình chứng kiến nên chắc chắn là thật."),
+Q("Điền thành ngữ vào chỗ trống: Bố mẹ em quanh năm ..., vất vả nuôi các con ăn học.", ["một nắng hai sương","ngày lành tháng tốt","sóng yên biển lặng","cầu được ước thấy"], "một nắng hai sương",
+  "Thành ngữ cần điền nói về sự vất vả khi làm việc ngoài trời.", "“Nắng”, “sương” gợi nhớ công việc ngoài đồng.",
+  "“Một nắng hai sương” chỉ sự vất vả, cần cù lao động, hợp với “vất vả nuôi các con”."),
+Q("Điền thành ngữ vào chỗ trống: Bạn Nam rất thông minh, đúng là người ... .", ["học một biết mười","năm lần bảy lượt","sóng yên biển lặng","một nắng hai sương"], "học một biết mười",
+  "Chọn thành ngữ khen sự thông minh.", "Các thành ngữ còn lại nói về số lần, sự yên bình, sự vất vả.",
+  "“Học một biết mười” khen người thông minh nên hợp với câu."),
+Q("Thành ngữ nào nói về sự vất vả, cần cù lao động?", ["Một nắng hai sương","Sóng yên biển lặng","Cầu được ước thấy","Ngày lành tháng tốt"], "Một nắng hai sương",
+  "Ý nghĩa: làm việc vất vả, chịu nắng chịu sương.", "Loại các thành ngữ nói về sự yên bình hoặc may mắn.",
+  "“Một nắng hai sương” chỉ sự vất vả, chịu thương chịu khó trong lao động."),
+]);
+RV("Từ Hán Việt có yếu tố “vô”", 3, [
+Q("Trong các từ “vô biên, vô số, vô giá, vô hình”, yếu tố “vô” có nghĩa là:", ["không","rất","nhiều","trong"], "không",
+  "Từ Hán Việt “vô” mang nghĩa phủ định.", "“Vô hình” là gì? Là không có hình.",
+  "“Vô” nghĩa là “không”: vô biên (không bờ bến), vô số (không đếm được), vô giá (không định giá được), vô hình (không có hình)."),
+Q("Từ “vô số” có nghĩa là:", ["rất nhiều, không đếm xuể","không có số nào","số rất nhỏ","số chẵn"], "rất nhiều, không đếm xuể",
+  "“Vô” là không; “số” là con số.", "Không đếm hết được thì là nhiều hay ít?",
+  "“Vô số” nghĩa là nhiều đến mức không đếm hết."),
+Q("Từ “vô giá” có nghĩa là:", ["quý đến mức không thể định giá","không ai mua","rẻ tiền","giá rất cao nhưng vẫn bán được"], "quý đến mức không thể định giá",
+  "“Vô” là không; “giá” là giá tiền.", "Dùng cho những thứ vô cùng quý.",
+  "“Vô giá” là quý đến mức không thể tính bằng tiền."),
+Q("Điền từ: Bầu trời đêm có ... vì sao lấp lánh.", ["vô số","vô hình","vô giá","vô lí"], "vô số",
+  "Chọn từ nói lên số lượng rất nhiều.", "Loại các từ không hợp về nghĩa.",
+  "“Vô số” là rất nhiều, hợp với “vì sao lấp lánh”."),
+Q("Điền từ: Không khí là thứ ... nhưng rất cần cho sự sống.", ["vô hình","vô số","vô giá","vô lí"], "vô hình",
+  "Chọn từ nói không nhìn thấy được.", "“Vô hình” là không có hình dạng nhìn thấy được.",
+  "Không khí ta không nhìn thấy nên “vô hình”."),
+Q("Từ nào có nghĩa là “không có bờ bến, không có giới hạn”?", ["vô biên","vô giá","vô hình","vô số"], "vô biên",
+  "“Biên” là bờ, ranh giới.", "“Vô biên” = không có biên giới.",
+  "“Vô biên” nghĩa là không có giới hạn, rộng lớn vô cùng."),
+]);
+RV("Đại từ", 8, [
+Q("Đại từ xưng hô là những từ dùng để:", ["chỉ người nói, người nghe trong giao tiếp","hỏi về người, vật, thời gian…","thay thế từ ngữ đã nêu trước đó","nối các vế câu"], "chỉ người nói, người nghe trong giao tiếp",
+  "Nhớ ba nhóm đại từ: xưng hô, nghi vấn, thay thế.", "Ví dụ: tôi, tớ, chúng tôi, mày, chúng ta.",
+  "Đại từ xưng hô chỉ người nói, người nghe (hoặc người được nói tới). Đại từ nghi vấn dùng để hỏi; đại từ thay thế dùng để tránh lặp từ."),
+Q("Từ nào sau đây là đại từ nghi vấn?", ["ai","tôi","chúng ta","đó"], "ai",
+  "Đại từ nghi vấn dùng để hỏi.", "Hỏi về người, vật, thời gian, địa điểm, số lượng, nguyên nhân.",
+  "“Ai” dùng để hỏi nên là đại từ nghi vấn. “Tôi, chúng ta” là đại từ xưng hô; “đó” là đại từ thay thế."),
+Q("Trong câu “Bao giờ bạn đi Đà Lạt?”, đại từ nghi vấn là:", ["bao giờ","bạn","đi","Đà Lạt"], "bao giờ",
+  "Tìm từ dùng để hỏi.", "Từ đó hỏi về thời gian.",
+  "“Bao giờ” hỏi về thời gian nên là đại từ nghi vấn. “Bạn” là đại từ xưng hô."),
+Q("Trong đoạn “Em thích đọc truyện. Chị em cũng vậy.”, từ “vậy” thay thế cho:", ["thích đọc truyện","chị em","em","truyện"], "thích đọc truyện",
+  "Đại từ thay thế giúp tránh lặp từ.", "“Chị em cũng vậy” nghĩa là chị em cũng làm gì?",
+  "“Vậy” thay cho cụm “thích đọc truyện” ở câu trước, giúp không phải nhắc lại."),
+Q("Từ nào sau đây là đại từ thay thế?", ["thế","ai","tôi","mày"], "thế",
+  "Đại từ thay thế: thế, vậy, đó, này, ấy…", "“Ai” là nghi vấn; “tôi, mày” là xưng hô.",
+  "“Thế” dùng để thay thế từ ngữ đã nêu nên là đại từ thay thế."),
+Q("Các từ “tôi, tớ, chúng tôi, mày” thuộc nhóm đại từ nào?", ["đại từ xưng hô","đại từ nghi vấn","đại từ thay thế","kết từ"], "đại từ xưng hô",
+  "Các từ này dùng để làm gì trong giao tiếp?", "Chúng chỉ người nói hoặc người nghe.",
+  "Các từ này chỉ người nói hoặc người nghe nên là đại từ xưng hô."),
+Q("Dòng nào gồm toàn đại từ nghi vấn?", ["ai, gì, nào, sao, bao nhiêu","tôi, tớ, mày","thế, vậy, đó, này","và, với, hay, hoặc"], "ai, gì, nào, sao, bao nhiêu",
+  "Đại từ nghi vấn dùng để hỏi.", "Loại các dãy là đại từ xưng hô, thay thế, kết từ.",
+  "“Ai, gì, nào, sao, bao nhiêu” đều dùng để hỏi. Dãy 2 là xưng hô, dãy 3 là thay thế, dãy 4 là kết từ."),
+Q("Dòng nào gồm toàn đại từ thay thế?", ["thế, vậy, đó, này, ấy","ai, gì, nào","tôi, tớ, cậu","và, nhưng, nên"], "thế, vậy, đó, này, ấy",
+  "Đại từ thay thế dùng để thay từ đã nêu trước đó.", "Tránh lặp từ, liên kết câu.",
+  "“Thế, vậy, đó, này, ấy” là đại từ thay thế. Các dãy còn lại là đại từ nghi vấn, xưng hô và kết từ."),
+Q("Từ nào sau đây không phải đại từ nhưng vẫn có thể dùng để xưng hô?", ["bà","tôi","chúng ta","mày"], "bà",
+  "Một số danh từ chỉ quan hệ gia đình cũng được dùng để xưng hô.", "Ông, bà, bố, mẹ, anh, chị, em…",
+  "“Bà” là danh từ chỉ người nhưng có thể dùng để xưng hô. “Tôi, chúng ta, mày” là đại từ xưng hô."),
+Q("Trong câu “Tớ sẽ giúp cậu làm bài.”, các đại từ xưng hô là:", ["tớ và cậu","sẽ và giúp","làm và bài","chỉ có “giúp”"], "tớ và cậu",
+  "Tìm từ chỉ người nói và người nghe.", "“Tớ” là người nói; “cậu” là người nghe.",
+  "“Tớ” chỉ người nói, “cậu” chỉ người nghe nên đều là đại từ xưng hô."),
+]);
+RV("Kết từ và cặp kết từ", 7, [
+Q("Từ nào sau đây là kết từ?", ["của","xanh","chạy","bạn"], "của",
+  "Kết từ (và, với, hay, hoặc, vì, do, bởi, để, nên, của…) dùng để nối các từ, cụm từ hoặc câu.", "Loại các từ chỉ sự vật, hoạt động, đặc điểm.",
+  "“Của” là kết từ nối các từ ngữ. “Xanh” là tính từ, “chạy” là động từ, “bạn” là danh từ."),
+Q("Trong câu “Quyển sách của em rất đẹp.”, kết từ là:", ["của","quyển","rất","đẹp"], "của",
+  "Tìm từ nối “quyển sách” với “em”.", "Kết từ chỉ quan hệ sở hữu.",
+  "“Của” nối “quyển sách” với “em”, chỉ quan hệ sở hữu nên là kết từ."),
+Q("Chọn kết từ thích hợp: Bạn muốn uống trà ... uống sữa?", ["hay","nhưng","vì","nên"], "hay",
+  "Câu có hai lựa chọn.", "Kết từ chỉ quan hệ lựa chọn.",
+  "“Hay” nối hai khả năng để lựa chọn. “Nhưng” chỉ tương phản, “vì” chỉ nguyên nhân, “nên” chỉ kết quả."),
+Q("Chọn cặp kết từ thích hợp: ... trời mưa to ... em vẫn đến trường đúng giờ.", ["Mặc dù – nhưng","Vì – nên","Nếu – thì","Không những – mà còn"], "Mặc dù – nhưng",
+  "Hai vế câu có ý đối lập (mưa to mà vẫn đi học).", "Quan hệ tương phản.",
+  "Trời mưa to đáng lẽ khó đi học, nhưng em vẫn đi nên dùng “Mặc dù – nhưng”."),
+Q("Chọn cặp kết từ thích hợp: ... Lan chăm chỉ ... bạn ấy học giỏi.", ["Vì – nên","Mặc dù – nhưng","Nếu – thì","Không những – mà còn"], "Vì – nên",
+  "Vế đầu là lí do, vế sau là kết quả.", "Quan hệ nguyên nhân – kết quả.",
+  "Chăm chỉ là nguyên nhân, học giỏi là kết quả nên dùng “Vì – nên”."),
+Q("Chọn cặp kết từ thích hợp: ... em chăm chỉ luyện tập ... em sẽ tiến bộ.", ["Nếu – thì","Vì – nên","Mặc dù – nhưng","Không những – mà còn"], "Nếu – thì",
+  "Vế đầu nêu giả thiết, vế sau nêu điều sẽ xảy ra.", "Quan hệ điều kiện – kết quả.",
+  "Chăm chỉ luyện tập là điều kiện, tiến bộ là kết quả nên dùng “Nếu – thì”."),
+Q("Chọn cặp kết từ thích hợp: Bạn Hà ... học giỏi ... hát hay.", ["không những – mà còn","vì – nên","nếu – thì","mặc dù – nhưng"], "không những – mà còn",
+  "Hai vế cùng nói về ưu điểm, vế sau nhấn mạnh hơn.", "Quan hệ tăng tiến.",
+  "Cả học giỏi và hát hay đều là ưu điểm, vế sau tăng thêm ý nên dùng “không những – mà còn”."),
+Q("Cặp kết từ “vì … nên …” biểu thị quan hệ nào?", ["nguyên nhân – kết quả","tương phản","điều kiện – kết quả","tăng tiến"], "nguyên nhân – kết quả",
+  "“Vì” nêu lí do; “nên” nêu kết quả.", "Ví dụ: Vì trời mưa nên đường ướt.",
+  "“Vì … nên …” biểu thị quan hệ nguyên nhân – kết quả."),
+Q("Cặp kết từ “mặc dù … nhưng …” biểu thị quan hệ nào?", ["tương phản","nguyên nhân – kết quả","điều kiện – kết quả","tăng tiến"], "tương phản",
+  "Hai vế có ý trái ngược nhau.", "Ví dụ: Mặc dù mệt nhưng em vẫn làm bài.",
+  "“Mặc dù … nhưng …” biểu thị quan hệ tương phản."),
+Q("Cặp kết từ “không những … mà còn …” biểu thị quan hệ nào?", ["tăng tiến","tương phản","nguyên nhân – kết quả","điều kiện – kết quả"], "tăng tiến",
+  "Vế sau bổ sung, nhấn mạnh hơn vế trước.", "Ví dụ: Không những giỏi mà còn ngoan.",
+  "“Không những … mà còn …” biểu thị quan hệ tăng tiến."),
+]);
+RV("Dấu gạch ngang", 4, [
+Q("Trong câu “Việt Nam tự hào về Giáo sư Tạ Quang Bửu – nhà khoa học, nhà giáo dục đa tài, uyên bác.”, dấu gạch ngang có công dụng gì?", ["Đánh dấu bộ phận chú thích, giải thích","Đánh dấu lời nói trực tiếp của nhân vật","Đánh dấu các ý liệt kê","Nối các từ ngữ trong một liên danh"], "Đánh dấu bộ phận chú thích, giải thích",
+  "Phần sau dấu gạch ngang giải thích thêm cho cụm từ đứng trước.", "“nhà khoa học, nhà giáo dục…” giải thích cho “Giáo sư Tạ Quang Bửu”.",
+  "Phần sau dấu gạch ngang giải thích cho “Giáo sư Tạ Quang Bửu” nên dấu gạch ngang đánh dấu bộ phận chú thích."),
+Q("Trong câu “– Đã có ngọn đèn lớn, ngọn đèn vĩnh cửu kia.”, dấu gạch ngang đầu dòng dùng để:", ["đánh dấu lời nói trực tiếp của nhân vật","đánh dấu bộ phận chú thích","đánh dấu các ý liệt kê","nối các từ trong liên danh"], "đánh dấu lời nói trực tiếp của nhân vật",
+  "Dấu gạch ngang đứng ở đầu dòng, trước lời một người nói.", "Đây là lời của nhân vật.",
+  "Dấu gạch ngang đầu dòng đánh dấu lời nói trực tiếp của nhân vật."),
+Q("Em cần chuẩn bị:\n– bút;\n– thước;\n– vở.\nDấu gạch ngang đầu dòng ở đây dùng để:", ["đánh dấu các ý liệt kê","đánh dấu lời nói trực tiếp","đánh dấu bộ phận chú thích","nối các từ ngữ trong liên danh"], "đánh dấu các ý liệt kê",
+  "Mỗi gạch đầu dòng là một ý trong danh sách.", "Các ý được trình bày xuống dòng.",
+  "Các gạch đầu dòng đánh dấu từng ý được liệt kê."),
+Q("Trong câu “Theo hành trình Đại Tây Dương – Thái Bình Dương, đoàn thám hiểm đã đi vòng quanh thế giới.”, dấu gạch ngang dùng để:", ["nối các từ ngữ trong một liên danh","đánh dấu lời nói trực tiếp","đánh dấu các ý liệt kê","đánh dấu bộ phận chú thích"], "nối các từ ngữ trong một liên danh",
+  "Dấu gạch ngang nối hai tên riêng chỉ một hành trình.", "Liên danh là tên gọi ghép gồm nhiều tên riêng.",
+  "Dấu gạch ngang nối “Đại Tây Dương” và “Thái Bình Dương” trong một liên danh."),
+Q("Theo bảng tổng hợp ôn tập, dấu gạch ngang có mấy công dụng?", ["4","2","3","5"], "4",
+  "Chú thích, lời nói trực tiếp, liệt kê, nối liên danh.", "Đếm lại bốn công dụng đã nêu.",
+  "Dấu gạch ngang có 4 công dụng: đánh dấu chú thích; lời nói trực tiếp; các ý liệt kê; nối các từ trong một liên danh."),
+Q("Câu nào dùng dấu gạch ngang để nối các từ trong một liên danh?", ["Tuyến đường sắt Hà Nội – Đà Nẵng rất dài.","Mẹ nói: – Con ăn cơm đi.","Em cần mang: – bút, – thước, – vở.","Cô giáo – người mẹ hiền của em – rất yêu học trò."], "Tuyến đường sắt Hà Nội – Đà Nẵng rất dài.",
+  "Liên danh nối hai tên riêng, ví dụ tên hai địa điểm.", "Câu nào có hai địa danh nối với nhau?",
+  "Ở câu 1, dấu gạch ngang nối “Hà Nội” và “Đà Nẵng”. Câu 2 là lời nói trực tiếp, câu 3 là liệt kê, câu 4 là chú thích."),
+]);
+RV("Điệp từ, điệp ngữ", 3, [
+Q("Câu “Học ăn, học nói, học gói, học mở.” dùng biện pháp tu từ nào?", ["điệp từ (điệp ngữ)","so sánh","nhân hóa","ẩn dụ"], "điệp từ (điệp ngữ)",
+  "Biện pháp này lặp lại từ ngữ để nhấn mạnh.", "Từ “học” xuất hiện mấy lần?",
+  "Từ “học” được lặp lại nhiều lần, đó là điệp từ (điệp ngữ)."),
+Q("Từ ngữ nào được lặp lại trong câu “Học ăn, học nói, học gói, học mở.”?", ["học","ăn","nói","mở"], "học",
+  "Tìm từ xuất hiện nhiều lần nhất.", "Đếm số lần từng từ xuất hiện.",
+  "Từ “học” được lặp lại 4 lần."),
+Q("Tác dụng của điệp từ, điệp ngữ là:", ["nhấn mạnh nội dung, làm nổi bật sự vật, hoạt động và tăng tính biểu cảm","làm câu văn ngắn gọn hơn","giải thích nghĩa của từ","nối các vế câu với nhau"], "nhấn mạnh nội dung, làm nổi bật sự vật, hoạt động và tăng tính biểu cảm",
+  "Lặp lại để nhấn mạnh.", "Điệp từ không dùng để giải thích hay nối câu.",
+  "Lặp lại từ ngữ giúp nhấn mạnh, làm nổi bật nội dung và tăng tính biểu cảm."),
+Q("Câu nào có dùng biện pháp điệp từ, điệp ngữ?", ["Quê hương tôi có con sông xanh, quê hương tôi có cánh đồng thơm.","Mặt trời như quả bóng đỏ.","Cây bàng đứng gác ngoài sân.","Chim hót líu lo."], "Quê hương tôi có con sông xanh, quê hương tôi có cánh đồng thơm.",
+  "Tìm câu có cụm từ lặp lại.", "“Như” là so sánh; “đứng gác” là nhân hóa.",
+  "Cụm “quê hương tôi có” được lặp lại nên là điệp ngữ. Câu 2 là so sánh, câu 3 là nhân hóa, câu 4 không có biện pháp nổi bật."),
+Q("Trong đoạn “Lá cờ đỏ bay trong gió. Lá cờ đỏ bay trên nóc nhà. Lá cờ đỏ bay trong lòng người.”, cụm từ được lặp lại là:", ["Lá cờ đỏ bay","trong gió","nóc nhà","lòng người"], "Lá cờ đỏ bay",
+  "Đọc lại ba câu và tìm cụm từ giống nhau ở đầu câu.", "Cụm từ nằm ở đầu cả ba câu.",
+  "“Lá cờ đỏ bay” xuất hiện ở đầu cả ba câu – đó là điệp ngữ."),
+]);
+
+function rvViet() {
+  var out = [], used = {};
+  RV_VIET.forEach(function (g) {
+    var pool = shuffle(g.list), taken = 0;
+    for (var i = 0; i < pool.length && taken < g.n; i++) {
+      var q = pool[i], sg = sigOf(q);
+      if (used[sg]) continue;
+      used[sg] = 1; taken++;
+      out.push(Object.assign({subj: "viet", topic: g.topic, say: null}, q));
+    }
+  });
+  return out;
+}
+// part: "all" | "toan" | "viet"  → trả về danh sách câu hỏi (mỗi môn gom theo nhóm kiến thức)
+function buildReview(part) {
+  var out = [];
+  if (part !== "viet") out = out.concat(rvToan());
+  if (part !== "toan") out = out.concat(rvViet());
+  return out;
+}
+//REVIEW-END
+
+
 
 
 /* ================= ỨNG DỤNG ================= */
@@ -1782,6 +2089,7 @@ function loadStore() {
         if (d.grade === "5" || d.grade === "2") store.grade = d.grade;
         if (d.hist && typeof d.hist === "object") store.hist = d.hist;
         if (d.seen && typeof d.seen === "object") store.seen = d.seen;
+        if (Array.isArray(d.rev)) store.rev = d.rev;
       }
     }
     localStorage.setItem(STORE_KEY + ".probe", "1");
@@ -1902,6 +2210,19 @@ function audioBox(qd) {
 function stopTimer() { if (ui.timerId) { clearInterval(ui.timerId); ui.timerId = null; } }
 
 /* ================= MÀN HÌNH CHỦ ================= */
+function reviewCard() {
+  var last = (store.rev || []).slice(-3).reverse().map(function (r) { return RV_PART[r.part].split(" (")[0] + ": " + r.score + "/" + r.max; });
+  return el("section", {class: "card"},
+    el("h3", {text: "Bộ ôn tập 100 câu · Học kỳ I"}),
+    el("p", {class: "muted", style: "margin:0 0 10px;font-size:.92rem",
+      text: "50 câu Toán (số thập phân, đơn vị đo diện tích, tính nhẩm chuyển dấu phẩy, công thức hình phẳng) và 50 câu Tiếng Việt (từ loại, đồng nghĩa, đa nghĩa, thành ngữ, từ Hán Việt “vô”, đại từ, kết từ, dấu gạch ngang, điệp từ). Câu mới mỗi lần; điểm không tính vào điểm hằng ngày."}),
+    el("div", {class: "row"},
+      el("button", {type: "button", class: "btn primary", text: "Cả 100 câu", onclick: function () { startReview("all"); }}),
+      el("button", {type: "button", class: "btn", text: "Toán 50 câu", onclick: function () { startReview("toan"); }}),
+      el("button", {type: "button", class: "btn", text: "Tiếng Việt 50 câu", onclick: function () { startReview("viet"); }})),
+    last.length ? el("p", {class: "muted", style: "font-size:.85rem;margin:10px 0 0", text: "Gần đây: " + last.join(" · ")}) : null);
+}
+
 function renderHome() {
   stopTimer(); stopSpeak(); sdkStop();
   ui.screen = "home";
@@ -1959,6 +2280,7 @@ function renderHome() {
       el("div", {style: "height:12px"}),
       el("button", {type: "button", class: "btn primary big", id: "startbtn", text: "Bắt đầu làm bài",
         onclick: function () { startRun(g, ui.topicIdx >= 0 ? opts[ui.topicIdx] : null); }})),
+    g === "5" ? reviewCard() : null,
     el("section", {class: "card"}, el("h3", {text: "7 ngày gần nhất"}), chart),
     el("section", {class: "card"}, el("h3", {text: "Thời gian mỗi câu"}), times,
       el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
@@ -1967,7 +2289,7 @@ function renderHome() {
       el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
         text: "Đề được sinh ngẫu nhiên từ ngân hàng câu hỏi theo chương trình học kỳ I; thiết bị ghi nhớ các câu đã ra để hạn chế lặp lại. Chọn “Trọng tâm ôn tập” để cả 5 câu của một môn tập trung vào một dạng bài. Điểm lưu trên chính thiết bị và trình duyệt này, không đồng bộ giữa các thiết bị."})),
     el("p", {class: "muted", style: "font-size:.8rem;text-align:center;margin:4px 0 0"},
-      "Phiên bản 06/12/2026 (ngân hàng đề sinh tự động + Sudoku) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
+      "Phiên bản 19/12/2026 (ngân hàng đề + Sudoku + ôn tập 100 câu) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
   ]);
 }
 
@@ -1978,6 +2300,14 @@ function startRun(g, topicSel) {
   });
   saveStore();   // lưu danh sách câu đã ra
   run = {grade: g, topicSel: topicSel, list: list, i: 0, results: [], times: G.times};
+  startQuestion();
+}
+
+function startReview(part) {
+  var G = GRADES["5"], list = buildReview(part).map(function (q) {
+    return {subj: q.subj, q: q.q, opts: q.opts ? shuffle(q.opts) : null, ans: q.ans, h1: q.h1, h2: q.h2, sol: q.sol, say: null, topic: q.topic};
+  });
+  run = {grade: "5", review: part, list: list, i: 0, results: [], times: G.times};
   startQuestion();
 }
 
@@ -2444,6 +2774,13 @@ function finishRun() {
   stopTimer(); stopSpeak();
   var per = {toan: 0, viet: 0, anh: 0}, total = 0;
   run.results.forEach(function (r) { per[r.subj] += r.pts; total += r.pts; });
+  if (run.review) {          // bộ ôn tập: lưu riêng, không tính vào điểm ngày / chuỗi ngày
+    if (!store.rev) store.rev = [];
+    store.rev.push({part: run.review, score: total, max: run.list.length * 2, ts: Date.now()});
+    store.rev = store.rev.slice(-30);
+    saveStore();
+    return renderResult(total, per);
+  }
   var rec = todayRec(run.grade) || {attempts: []};
   var att = {set: 0, score: total, toan: per.toan, viet: per.viet, anh: per.anh, ts: Date.now()};
   rec.attempts.push(att);
@@ -2453,6 +2790,8 @@ function finishRun() {
   saveStore();
   renderResult(total, per);
 }
+
+var RV_PART = {all: "Ôn tập 100 câu (Toán + Tiếng Việt)", toan: "Ôn tập Toán 50 câu", viet: "Ôn tập Tiếng Việt 50 câu"};
 
 function writeCard() {
   var w = pick(WRITE5);
@@ -2464,12 +2803,15 @@ function writeCard() {
 function renderResult(total, per) {
   ui.screen = "result";
   document.body.setAttribute("data-grade", run.grade);
-  var bars = el("div");
+  var bars = el("div"), maxAll = run.list.length * 2, cnt = {toan: 0, viet: 0, anh: 0};
+  run.list.forEach(function (q) { cnt[q.subj]++; });
   ORDER.forEach(function (s) {
+    if (!cnt[s]) return;
+    var mx = cnt[s] * 2;
     bars.appendChild(el("div", {class: "hbar"},
       el("span", {text: SUBJ[s]}),
-      el("span", {class: "tr", role: "img", "aria-label": per[s] + " trên 10 điểm"}, el("i", {style: "width:" + per[s] * 10 + "%"})),
-      el("b", {text: per[s] + "/10"})));
+      el("span", {class: "tr", role: "img", "aria-label": per[s] + " trên " + mx + " điểm"}, el("i", {style: "width:" + Math.round(per[s] / mx * 100) + "%"})),
+      el("b", {text: per[s] + "/" + mx})));
   });
   var review = run.results.filter(function (r) { return r.pts < 2; });
   var revCard = el("section", {class: "card"}, el("h3", {text: "Các câu cần xem lại (" + review.length + ")"}));
@@ -2488,17 +2830,17 @@ function renderResult(total, per) {
   });
 
   show([
-    el("div", {class: "brand"}, el("h1", {text: "Kết quả hôm nay"}), el("small", {text: GRADES[run.grade].label + " · Lượt " + (todayRec(run.grade).attempts.length) + (run.topicSel ? " · " + run.topicSel.name : "")})),
+    el("div", {class: "brand"}, el("h1", {text: run.review ? "Kết quả ôn tập" : "Kết quả hôm nay"}), el("small", {text: run.review ? "Lớp 5 · " + RV_PART[run.review] : GRADES[run.grade].label + " · Lượt " + (todayRec(run.grade).attempts.length) + (run.topicSel ? " · " + run.topicSel.name : "")})),
     el("section", {class: "card score"},
-      el("div", {class: "big", text: total + "/" + MAX_SCORE}),
-      el("p", {style: "font-weight:600;margin:6px 0 0", text: comment(total)})),
+      el("div", {class: "big", text: total + "/" + maxAll}),
+      el("p", {style: "font-weight:600;margin:6px 0 0", text: comment(Math.round(total / maxAll * MAX_SCORE))})),
     el("section", {class: "card"}, el("h3", {text: "Điểm từng môn"}), bars),
     revCard,
-    run.grade === "5" ? writeCard() : null,
+    run.grade === "5" && !run.review ? writeCard() : null,
     storageOK ? null : el("div", {class: "notice", role: "alert", text: "Lịch sử điểm sẽ mất khi đóng trang vì trình duyệt không cho lưu."}),
     el("div", {class: "row"},
-      el("button", {type: "button", class: "btn primary", text: "Làm thêm đề mới",
-        onclick: function () { startRun(run.grade, run.topicSel); }}),
+      el("button", {type: "button", class: "btn primary", text: run.review ? "Làm lại bộ ôn tập" : "Làm thêm đề mới",
+        onclick: function () { if (run.review) startReview(run.review); else startRun(run.grade, run.topicSel); }}),
       el("button", {type: "button", class: "btn", text: "Về trang chủ", onclick: renderHome}))
   ]);
 }

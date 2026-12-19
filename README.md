@@ -132,3 +132,8 @@ GitHub Pages: tạo repo công khai, tải `index.html` lên, vào Settings > Pa
 ### 7.2 Tab Sudoku
 - Chọn cấp độ khi vào: Rất dễ 4×4, Dễ 6×6, Dễ / Trung bình / Khó / Rất khó 9×9 (khác nhau ở số ô cho sẵn).
 - Mỗi ván được sinh mới, luôn có đúng một nghiệm. Có ghi chú, xóa ô, gợi ý, kiểm tra, tô trùng số, đồng hồ, kỷ lục theo cấp độ (chỉ tính ván không dùng gợi ý), tự lưu ván dở (`luyen-tap-sudoku-v1`).
+
+### 7.3 Bộ ôn tập 100 câu (lớp 5, học kỳ I) – 19/12/2026
+- Thẻ "Bộ ôn tập 100 câu" trên trang chủ lớp 5: chọn Cả 100 câu / Toán 50 câu / Tiếng Việt 50 câu. Điểm lưu riêng (`rev`), không tính vào điểm hằng ngày và chuỗi ngày.
+- Toán 50 câu bám bảng tổng hợp: Số thập phân 13; Đơn vị đo diện tích 12; Tính nhẩm – chuyển dấu phẩy (đủ 12 trường hợp ×/: với 10; 100; 1 000; 0,1; 0,01; 0,001) 12; Công thức hình phẳng (tam giác, hình thang, hình tròn) 13. Số liệu sinh ngẫu nhiên.
+- Tiếng Việt 50 câu: từ loại 8; đồng nghĩa 5; đa nghĩa 6; thành ngữ 6; từ Hán Việt "vô" 3; đại từ 8; kết từ và cặp kết từ 7; dấu gạch ngang 4; điệp từ, điệp ngữ 3. Ngân hàng 63 câu, mỗi lượt bốc theo chỉ tiêu nên đề khác nhau.
