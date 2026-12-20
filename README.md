@@ -142,3 +142,8 @@ GitHub Pages: tạo repo công khai, tải `index.html` lên, vào Settings > Pa
 - Thẻ "Bộ ôn tập Tiếng Anh · 100 câu" trên trang chủ của cả hai lớp: 80 câu từ vựng, ngữ pháp, hỏi đáp (chia đều theo chủ điểm) và 20 câu nghe (chạy bằng giọng đọc của trình duyệt). Không trùng câu trong một lượt; điểm lưu riêng như các bộ ôn tập khác.
 - Chưa có chương trình Tiếng Anh của trường nên nội dung dựa trên chủ đề chung: lớp 5 (từ vựng trường học, nghề nghiệp, thì hiện tại đơn, quá khứ đơn, từ để hỏi, giới từ…), lớp 2 (đồ vật, màu sắc, số 1–20, to be, số nhiều, chào hỏi). Cần chỉnh khi có danh sách unit.
 - Đã sửa vài câu hiện tại đơn có trật tự từ chưa tự nhiên ("every day" đặt cuối câu, bỏ "his/her").
+
+### 7.5 Đề thi thử Hà Nội – Tiếng Việt lớp 5, HK I (20/12/2026)
+- Thẻ "Đề thi thử Hà Nội · Tiếng Việt lớp 5" trên trang chủ lớp 5: bài đọc "Làng mộc Chàng Sơn", 10 câu (trắc nghiệm, Đúng/Sai, nối từ đồng nghĩa, nghĩa gốc – nghĩa chuyển, câu tự luận) và phần Viết (chọn 1 trong 2 đề). Đồng hồ 60 phút (chỉ nhắc, không khóa bài). Bài làm tự lưu, tải lại trang vẫn làm tiếp được.
+- Nộp bài: máy chấm 14 ý có đáp án cố định và giải thích từng ý; câu 5, câu 10 và bài viết hiển thị gợi ý bài làm và tiêu chí tự chấm. Đề không công bố thang điểm nên chỉ đếm số ý đúng.
+- Nội dung chép từ ảnh đề; đoạn 3 của bài đọc bị che một phần trong ảnh (đánh dấu […]) — cần đối chiếu đề giấy.

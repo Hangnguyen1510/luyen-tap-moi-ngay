@@ -125,6 +125,15 @@ input.num{width:100%;min-height:56px;font:600 1.4rem var(--font-d);border-radius
 .pb b{font:700 1.3rem var(--font-d);line-height:1}.pb small{font-size:.65rem;color:var(--muted)}
 .pb:disabled{opacity:.35}
 .sdktools{max-width:440px;margin:0 auto}.sdktools>.btn{flex:1 1 90px;padding:8px}
+.exbar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin-bottom:8px}
+.exbar b{font:700 1.1rem var(--font-d);color:var(--accent)}
+.exrow{margin-bottom:12px}
+.exseg{display:flex;gap:8px}
+.exb{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 .98rem var(--font);cursor:pointer}
+.exb[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.exb.right{border-color:var(--ok);background:var(--ok-soft)}.exb.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.exta{width:100%;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;font:inherit;line-height:1.5;resize:vertical}
+.tag.okt{background:var(--ok-soft);color:var(--ok)}
 </style>
 </head>
 <body>
@@ -2281,6 +2290,7 @@ function loadStore() {
         if (d.hist && typeof d.hist === "object") store.hist = d.hist;
         if (d.seen && typeof d.seen === "object") store.seen = d.seen;
         if (Array.isArray(d.rev)) store.rev = d.rev;
+        if (Array.isArray(d.exams)) store.exams = d.exams;
       }
     }
     localStorage.setItem(STORE_KEY + ".probe", "1");
@@ -2483,6 +2493,7 @@ function renderHome() {
       el("div", {style: "height:12px"}),
       el("button", {type: "button", class: "btn primary big", id: "startbtn", text: "Bắt đầu làm bài",
         onclick: function () { startRun(g, ui.topicIdx >= 0 ? opts[ui.topicIdx] : null); }})),
+    g === "5" ? examCard() : null,
     g === "5" ? reviewCard() : null,
     englishCard(g),
     el("section", {class: "card"}, el("h3", {text: "7 ngày gần nhất"}), chart),
@@ -2493,7 +2504,7 @@ function renderHome() {
       el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
         text: "Đề được sinh ngẫu nhiên từ ngân hàng câu hỏi theo chương trình học kỳ I; thiết bị ghi nhớ các câu đã ra để hạn chế lặp lại. Chọn “Trọng tâm ôn tập” để cả 5 câu của một môn tập trung vào một dạng bài. Điểm lưu trên chính thiết bị và trình duyệt này, không đồng bộ giữa các thiết bị."})),
     el("p", {class: "muted", style: "font-size:.8rem;text-align:center;margin:4px 0 0"},
-      "Phiên bản 20/12/2026 (ngân hàng đề + Sudoku + ôn tập Toán, Việt, Anh) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
+      "Phiên bản 20/12/2026 (+ đề thi thử Hà Nội) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
   ]);
 }
 
@@ -2974,6 +2985,231 @@ document.addEventListener("keydown", function (e) {
   }
 });
 //SUDOKU-END
+
+//EXAM-START
+/* ================= ĐỀ THI THỬ: Tiếng Việt lớp 5 · HK I · Sở GD&ĐT Hà Nội (18/12/2026) ================= */
+var EXAM_KEY = "luyen-tap-de-thi-v1";
+var EXAM_HN = {
+  id: "hn-vi5-hk1-2026",
+  title: "Kiểm tra định kì cuối học kỳ I – Tiếng Việt lớp 5",
+  meta: "Sở GD&ĐT Hà Nội · năm học 2026 – 2027 · ngày kiểm tra 18/12/2026 · 60 phút",
+  minutes: 60,
+  passTitle: "LÀNG MỘC CHÀNG SƠN – NÉT CHẠM CỦA THỜI GIAN",
+  pass: [
+    "Cuối tuần, An được bố đưa đến thăm làng mộc Chàng Sơn. Ngôi làng cách trung tâm Hà Nội khoảng ba mươi ki-lô-mét về phía Tây. Như đã hẹn, bác Giang - một người thợ giỏi của làng - đón bố con An rồi đưa đến thăm xưởng mộc.",
+    "An thấy vô cùng thích thú bởi những tiếng “lách cách” của dùi đục. Cô bé chăm chú nhìn từng đường đục trên gỗ. Mỗi lần dùi gõ vào cán đục cùng đôi bàn tay khéo léo đi theo đường cong từng họa tiết là một hình khối đẹp mắt lại dần hiện lên: khi thì hoa lá mềm mại, khi thì chim muông tung cánh, có lúc lại là cảnh làng quê yên bình,... Bác Giang hào hứng kể:",
+    "- Người Chàng Sơn rất tự hào vì từ nhiều đời nay, họ vẫn giữ được nghề mà cha ông để lại […] cháu ạ!",
+    "Sau khi thăm xưởng mộc, bác Giang lại đưa hai bố con lên thăm chùa Tây Phương, ngôi chùa nổi tiếng xứ Đoài, nơi những hiện vật từ hàng trăm năm trước vẫn còn được bảo tồn. Trong chùa có nhiều pho tượng được chính bàn tay của những nghệ nhân Chàng Sơn xưa tạo tác. Hệ thống tượng Phật chùa Tây Phương là một trong những kiệt tác nghệ thuật điêu khắc cổ Việt Nam, đã được công nhận là bảo vật quốc gia. Những pho tượng này có nét rất đặc biệt, bởi tuy được chế tác từ cách đây hơn ba trăm năm nhưng lại có nét tạo hình chuẩn mực đương thời. Ẩn chứa trong mỗi pho tượng là thần thái, nội tâm hiện ra dưới nét chạm, sinh động từ nếp áo đến dáng điệu.",
+    "Thăm làng nghề, An càng thêm khâm phục tài năng của những người thợ mộc Chàng Sơn và mong ước những nét đẹp truyền thống này được giữ gìn mãi mãi."
+  ],
+  source: "(Theo Phương Bùi, Thành Nguyễn)",
+  items: [
+    {n: 1, type: "mc", q: "An được bố đưa đi thăm những người nghệ nhân làm nghề gì?", opts: ["Làm nghề gốm sứ.", "Làm quạt giấy.", "Làm nghề mộc.", "Làm nghề sơn mài."], ans: 2,
+      why: "Đoạn 1: An được bố đưa đến thăm làng mộc Chàng Sơn và xưởng mộc. Vậy các nghệ nhân làm nghề mộc."},
+    {n: 2, type: "mc", q: "Khi đến xưởng mộc, An thích thú với điều gì?", opts: ["Nghe bác Giang giới thiệu về các sản phẩm gỗ mới nhất.", "Được bác Giang hướng dẫn và tự tay chạm khắc trên gỗ.", "Quan sát các bác thợ vẽ những hoạ tiết lên bề mặt gỗ.", "Nghe tiếng dùi đục “lách cách”, ngắm nhìn các hoạ tiết tinh xảo."], ans: 3,
+      why: "Đoạn 2: “An thấy vô cùng thích thú bởi những tiếng ‘lách cách’ của dùi đục” và chăm chú nhìn từng đường đục, từng họa tiết hiện lên. An không tự tay chạm khắc, cũng không có ai vẽ hoạ tiết (các hoạ tiết được đục, chạm)."},
+    {n: 3, type: "mc", q: "Hệ thống tượng Phật chùa Tây Phương được công nhận là:", opts: ["Bảo vật quốc gia.", "Bảo vật làng Chàng Sơn.", "Bảo vật thế giới.", "Bảo vật địa phương."], ans: 0,
+      why: "Đoạn 4: “…đã được công nhận là bảo vật quốc gia.”"},
+    {n: 4, type: "tf", q: "Đúng ghi Đ, sai ghi S.", rows: [
+      {t: "a. Các pho tượng Phật chùa Tây Phương đều sinh động từ nếp áo đến dáng điệu; thể hiện được thần thái, nội tâm.", ans: true, why: "Đúng: bài đọc viết “Ẩn chứa trong mỗi pho tượng là thần thái, nội tâm hiện ra dưới nét chạm, sinh động từ nếp áo đến dáng điệu”."},
+      {t: "b. Do được chế tác từ các loại gỗ quý hiếm, các pho tượng Phật chùa Tây Phương có nét rất đặc biệt.", ans: false, why: "Sai: bài đọc không nói về gỗ quý hiếm. Các pho tượng đặc biệt “bởi tuy được chế tác từ cách đây hơn ba trăm năm nhưng lại có nét tạo hình chuẩn mực đương thời”."},
+      {t: "c. Hệ thống tượng Phật chùa Tây Phương là một trong những kiệt tác nghệ thuật điêu khắc cổ Việt Nam.", ans: true, why: "Đúng: có nguyên văn trong đoạn 4."}]},
+    {n: 5, type: "open", q: "Qua bài đọc, em có cảm nhận gì về tài năng của những người thợ mộc làng Chàng Sơn?",
+      sample: "Em rất khâm phục (ngưỡng mộ) tài năng của những người thợ mộc làng Chàng Sơn. Đôi bàn tay khéo léo của họ biến những khối gỗ thành hoa lá, chim muông, cảnh làng quê sinh động. Họ còn tạo nên những pho tượng ở chùa Tây Phương – bảo vật quốc gia – vẫn đẹp và chuẩn mực sau hơn ba trăm năm. Em mong nghề truyền thống ấy luôn được giữ gìn.",
+      checks: ["Nêu cảm nhận rõ ràng (khâm phục, tự hào, ngưỡng mộ…).", "Có dẫn chứng từ bài đọc (đôi tay khéo léo, họa tiết sinh động, tượng chùa Tây Phương…).", "Viết thành câu đầy đủ, đúng chính tả, diễn đạt mạch lạc."]},
+    {n: 6, type: "mc", q: "Dấu gạch ngang trong câu “Bác Giang - một người thợ giỏi của làng - đón bố con An rồi đưa đến thăm xưởng mộc.” được dùng để làm gì?", opts: ["Đánh dấu lời nói trực tiếp của nhân vật.", "Đánh dấu bộ phận chú thích, giải thích trong câu.", "Nối các từ ngữ trong một liên danh.", "Đánh dấu các ý liệt kê."], ans: 1,
+      why: "Phần “một người thợ giỏi của làng” giải thích thêm cho “bác Giang”, nằm giữa hai dấu gạch ngang: dấu gạch ngang đánh dấu bộ phận chú thích, giải thích."},
+    {n: 7, type: "match", q: "Nối các từ dưới đây để tạo thành cặp từ đồng nghĩa.", left: ["tài năng", "sinh động", "khâm phục", "gìn giữ"], right: ["ngưỡng mộ", "bảo tồn", "năng khiếu", "sống động"], ans: [2, 3, 0, 1],
+      why: "tài năng – năng khiếu; sinh động – sống động; khâm phục – ngưỡng mộ; gìn giữ – bảo tồn (các cặp từ có nghĩa giống nhau hoặc gần giống nhau)."},
+    {n: 8, type: "mc", q: "Trong câu “Người Chàng Sơn rất tự hào vì từ nhiều đời nay, họ vẫn giữ được nghề mà cha ông để lại.”, từ nào là đại từ?", opts: ["người", "Chàng Sơn", "họ", "cha ông"], ans: 2,
+      why: "“Họ” thay thế cho “Người Chàng Sơn” đã nói ở vế trước, nên “họ” là đại từ (đại từ thay thế/ngôi thứ ba). “Người”, “Chàng Sơn”, “cha ông” là danh từ."},
+    {n: 9, type: "cls", q: "Các từ in đậm trong các câu dưới đây được dùng theo nghĩa gốc hay nghĩa chuyển?", rows: [
+      {t: "a. Những họa tiết sinh động dần hiện lên dưới đôi **tay** của những người thợ mộc tài hoa.", ans: "goc", why: "“Tay” là bộ phận cơ thể người (đôi tay) – nghĩa gốc."},
+      {t: "b. Những nghệ nhân Chàng Sơn có **tay** nghề rất điêu luyện.", ans: "chuyen", why: "“Tay nghề” chỉ trình độ, kĩ năng làm nghề, không phải bộ phận cơ thể – nghĩa chuyển."}]},
+    {n: 10, type: "open", q: "Đặt 1 câu với từ “tay” mang nghĩa chuyển.",
+      sample: "Ví dụ: “Bố em là một tay cờ vua rất giỏi.” (tay = người giỏi một môn) – “Tay ghế được làm bằng gỗ sồi.” (tay = bộ phận của đồ vật) – “Cái tay nắm cửa bị lỏng.”",
+      checks: ["Câu có từ “tay” và là câu đầy đủ (có chủ ngữ, vị ngữ).", "“Tay” không chỉ bộ phận cơ thể (không phải “rửa tay”, “giơ tay”…).", "Nghĩa hợp lí: tay nghề, tay ghế, tay nắm, một tay (người) giỏi…"]}
+  ],
+  write: {
+    q: "B. KIỂM TRA VIẾT – Em hãy chọn 1 trong 2 đề sau:",
+    topics: [
+      "Đề 1: Trong những cuốn sách em đã đọc, có những nhân vật đã để lại trong em tình cảm và ấn tượng sâu sắc. Em hãy viết đoạn văn giới thiệu một nhân vật trong cuốn sách mà em yêu thích.",
+      "Đề 2: Chương trình Tiếng Việt lớp 5 có nhiều câu chuyện hay và bổ ích. Mỗi câu chuyện giống như món quà ý nghĩa mà tác giả gửi đến người đọc. Em hãy viết đoạn văn thể hiện tình cảm, cảm xúc về một câu chuyện em yêu thích nhất."
+    ],
+    outlines: [
+      "Đề 1 – gợi ý: (1) Giới thiệu nhân vật và cuốn sách (tên, tác giả). (2) Tả ngoại hình, tính cách, lời nói, việc làm tiêu biểu của nhân vật. (3) Nêu tình cảm, ấn tượng sâu sắc và bài học em rút ra.",
+      "Đề 2 – gợi ý: (1) Giới thiệu tên câu chuyện, tác giả. (2) Nêu ngắn gọn nội dung và chi tiết em thích nhất. (3) Nói cảm xúc của em (vui, xúc động, khâm phục…) và điều câu chuyện nhắn gửi."
+    ],
+    checks: ["Đúng yêu cầu của đề, có mở đoạn – triển khai – kết đoạn.", "Có chi tiết cụ thể (lời nói, hành động, sự việc) và cảm xúc chân thật.", "Dùng từ ngữ phong phú; có thể dùng so sánh, nhân hóa, từ đồng nghĩa, đại từ để tránh lặp từ.", "Câu đúng ngữ pháp, dấu câu đúng, viết hoa và chính tả đúng, chữ rõ ràng."]
+  }
+};
+
+var exam = null;
+function examNew() { return {ans: {}, start: Date.now(), done: false, result: null}; }
+function examLoad() {
+  try { var d = JSON.parse(localStorage.getItem(EXAM_KEY) || "null"); if (d && d.id === EXAM_HN.id && d.state) return d; } catch (e) {}
+  return null;
+}
+function examSave() { try { localStorage.setItem(EXAM_KEY, JSON.stringify({id: EXAM_HN.id, state: exam, best: examBest()})); } catch (e) {} }
+function examBest() { var d = null; try { d = JSON.parse(localStorage.getItem(EXAM_KEY) || "null"); } catch (e) {} return Math.max((d && d.best) || 0, exam && exam.result ? exam.result.got : 0); }
+function examStart() { exam = examNew(); examSave(); renderExam(); }
+function examResume() { var d = examLoad(); if (!d) return examStart(); exam = d.state; renderExam(); }
+
+function examGrade() {
+  var got = 0, max = 0, per = {};
+  EXAM_HN.items.forEach(function (it) {
+    var a = exam.ans[it.n], ok = [], i;
+    if (it.type === "mc") { max++; ok = [a === it.ans]; }
+    else if (it.type === "tf") it.rows.forEach(function (r, k) { max++; ok.push(a && a[k] === r.ans); });
+    else if (it.type === "match") it.ans.forEach(function (v, k) { max++; ok.push(a && a[k] === v); });
+    else if (it.type === "cls") it.rows.forEach(function (r, k) { max++; ok.push(a && a[k] === r.ans); });
+    else return;
+    ok.forEach(function (x) { if (x) got++; });
+    per[it.n] = ok;
+  });
+  return {got: got, max: max, per: per};
+}
+
+function exList(a) { var u = el("ul", {class: "sol", style: "margin:4px 0 0 18px;padding:0"}); a.forEach(function (c) { u.appendChild(el("li", {text: c})); }); return u; }
+function examMark(ok) { return el("span", {class: "tag " + (ok ? "okt" : "no"), text: ok ? "Đúng" : "Chưa đúng"}); }
+
+function renderExam() {
+  stopTimer(); stopSpeak(); sdkStop();
+  ui.screen = "exam";
+  document.body.setAttribute("data-grade", "5");
+  var E = EXAM_HN, done = exam.done, nodes = [];
+  function save() { examSave(); }
+
+  nodes.push(el("div", {class: "brand"}, el("h1", {text: "Đề thi thử"}), el("small", {text: "Lớp 5 · Tiếng Việt"})));
+  var bar = el("div", {class: "exbar"}, el("button", {type: "button", class: "btn ghost", text: "← Trang chủ", onclick: function () { if (!done) save(); renderHome(); }}),
+    el("b", {id: "extime", text: done ? "Đã nộp" : "60:00"}));
+  nodes.push(bar);
+  nodes.push(el("section", {class: "card"}, el("h2", {text: E.title}), el("p", {class: "muted", style: "margin:0", text: E.meta}),
+    el("p", {class: "muted", style: "font-size:.85rem;margin:8px 0 0", text: "Đây là phần Đọc hiểu và kiến thức Tiếng Việt cùng phần Viết. Phần Đọc thành tiếng (3,0 điểm) do nhà trường tổ chức nên không có ở đây. Chép lại từ ảnh đề: nếu chỗ nào khác với đề giấy, hãy theo đề giấy."})));
+  var pc = el("section", {class: "card"}, el("h3", {text: E.passTitle}));
+  E.pass.forEach(function (p) { pc.appendChild(el("p", {style: "margin:0 0 8px;line-height:1.55", text: p})); });
+  pc.appendChild(el("p", {class: "muted", style: "text-align:right;margin:0;font-style:italic", text: E.source}));
+  nodes.push(pc);
+
+  var res = done ? examGrade() : null;
+  E.items.forEach(function (it) {
+    var card = el("section", {class: "card"}, el("p", {style: "font-weight:600;margin:0 0 10px;white-space:pre-line", text: "Câu " + it.n + ". " + it.q}));
+    var fb = [];
+    if (it.type === "mc") {
+      var g = el("div", {class: "opts"});
+      it.opts.forEach(function (o, idx) {
+        var cls = "opt";
+        if (done) cls += idx === it.ans ? " right" : (exam.ans[it.n] === idx ? " wrong" : "");
+        var b = el("button", {type: "button", class: cls, role: "radio", "aria-checked": String(exam.ans[it.n] === idx), disabled: done ? "disabled" : null,
+          onclick: function () { exam.ans[it.n] = idx; save(); [].forEach.call(g.children, function (c, k) { c.setAttribute("aria-checked", String(k === idx)); }); }},
+          el("span", {class: "k", text: "ABCD".charAt(idx)}), el("span", {text: o}));
+        g.appendChild(b);
+      });
+      card.appendChild(g);
+    } else if (it.type === "tf" || it.type === "cls") {
+      var labels = it.type === "tf" ? [["Đ", true], ["S", false]] : [["Nghĩa gốc", "goc"], ["Nghĩa chuyển", "chuyen"]];
+      it.rows.forEach(function (r, k) {
+        var row = el("div", {class: "exrow"}), seg = el("div", {class: "exseg"});
+        var rp = el("p", {style: "margin:0 0 6px;white-space:pre-line"});
+        r.t.split("**").forEach(function (s, i) { rp.appendChild(i % 2 ? el("b", {text: s}) : document.createTextNode(s)); });
+        row.appendChild(rp);
+        labels.forEach(function (lb) {
+          var cur = exam.ans[it.n] && exam.ans[it.n][k];
+          var cls = "exb";
+          if (done && lb[1] === r.ans) cls += " right"; else if (done && cur === lb[1]) cls += " wrong";
+          seg.appendChild(el("button", {type: "button", class: cls, "aria-pressed": String(cur === lb[1]), disabled: done ? "disabled" : null,
+            text: lb[0], onclick: function () {
+              exam.ans[it.n] = exam.ans[it.n] || []; exam.ans[it.n][k] = lb[1]; save();
+              [].forEach.call(seg.children, function (c, i) { c.setAttribute("aria-pressed", String(labels[i][1] === lb[1])); });
+            }}));
+        });
+        row.appendChild(seg);
+        if (done) row.appendChild(el("p", {class: "sol", style: "font-size:.92rem", text: (res.per[it.n][k] ? "✔ " : "✘ ") + r.why}));
+        card.appendChild(row);
+      });
+    } else if (it.type === "match") {
+      it.left.forEach(function (l, k) {
+        var sel = el("select", {"aria-label": "Từ đồng nghĩa với " + l, disabled: done ? "disabled" : null,
+          onchange: function (e) { exam.ans[it.n] = exam.ans[it.n] || []; exam.ans[it.n][k] = e.target.value === "" ? undefined : Number(e.target.value); save(); }});
+        sel.appendChild(el("option", {value: "", text: "— chọn từ đồng nghĩa —"}));
+        it.right.forEach(function (r, i) { sel.appendChild(el("option", {value: String(i), text: r, selected: exam.ans[it.n] && exam.ans[it.n][k] === i ? "selected" : null})); });
+        card.appendChild(el("div", {class: "exrow"}, el("p", {style: "margin:0 0 4px;font-weight:600", text: l + " ⟷"}), sel,
+          done ? el("p", {class: "sol", style: "font-size:.92rem;margin-top:4px", text: (res.per[it.n][k] ? "✔ " : "✘ ") + l + " – " + it.right[it.ans[k]]}) : null));
+      });
+    } else if (it.type === "open") {
+      var ta = el("textarea", {rows: "4", class: "exta", "aria-label": "Câu trả lời", placeholder: "Em viết câu trả lời ở đây (câu này không chấm tự động)", readonly: done ? "readonly" : null,
+        oninput: function (e) { exam.ans[it.n] = e.target.value; save(); }});
+      ta.value = exam.ans[it.n] || "";
+      card.appendChild(ta);
+    }
+    if (done && it.why && (it.type === "mc" || it.type === "match")) {
+      fb.push(el("p", {class: "sol-h", text: (it.type === "mc" ? (res.per[it.n][0] ? "✔ Đúng. " : "✘ Chưa đúng. ") : "") + "Giải thích:"}), el("p", {class: "sol", text: it.why}));
+    }
+    if (done && it.type === "open") {
+      fb.push(el("p", {class: "sol-h", text: "Gợi ý bài làm (tham khảo, phụ huynh/giáo viên đối chiếu):"}), el("p", {class: "sol", text: it.sample}),
+        el("p", {class: "sol-h", text: "Tiêu chí tự chấm:"}), exList(it.checks));
+    }
+    fb.forEach(function (f) { card.appendChild(f); });
+    nodes.push(card);
+  });
+
+  var W = E.write, wc = el("section", {class: "card"}, el("p", {style: "font-weight:700;margin:0 0 8px", text: W.q}));
+  W.topics.forEach(function (t) { wc.appendChild(el("p", {style: "margin:0 0 8px", text: t})); });
+  var wsel = el("select", {"aria-label": "Chọn đề viết", disabled: done ? "disabled" : null, onchange: function (e) { exam.ans.wsel = Number(e.target.value); examSave(); }},
+    el("option", {value: "0", text: "Em chọn Đề 1", selected: exam.ans.wsel !== 1 ? "selected" : null}), el("option", {value: "1", text: "Em chọn Đề 2", selected: exam.ans.wsel === 1 ? "selected" : null}));
+  var wta = el("textarea", {rows: "12", class: "exta", "aria-label": "Bài viết", placeholder: "Em viết đoạn văn ở đây…", readonly: done ? "readonly" : null,
+    oninput: function (e) { exam.ans.w = e.target.value; examSave(); }});
+  wta.value = exam.ans.w || "";
+  wc.appendChild(wsel); wc.appendChild(el("div", {style: "height:8px"})); wc.appendChild(wta);
+  if (done) {
+    wc.appendChild(el("p", {class: "sol-h", text: "Gợi ý dàn bài:"}));
+    W.outlines.forEach(function (o) { wc.appendChild(el("p", {class: "sol", text: o})); });
+    wc.appendChild(el("p", {class: "sol-h", text: "Tiêu chí tự chấm:"}));
+    wc.appendChild(exList(W.checks));
+  }
+  nodes.push(wc);
+
+  if (done) {
+    nodes.push(el("div", {class: "row"},
+      el("button", {type: "button", class: "btn primary", text: "Làm lại đề này", onclick: examStart}),
+      el("button", {type: "button", class: "btn", text: "Về trang chủ", onclick: renderHome})));
+  } else {
+    nodes.push(el("button", {type: "button", class: "btn primary big", text: "Nộp bài và xem đáp án", onclick: function () {
+      var unans = 0; EXAM_HN.items.forEach(function (it) {
+        var a = exam.ans[it.n];
+        if (it.type === "mc" && a === undefined) unans++;
+        else if (it.type === "tf" || it.type === "cls") { for (var k = 0; k < it.rows.length; k++) if (!a || a[k] === undefined) { unans++; break; } }
+        else if (it.type === "match") { for (var j = 0; j < it.left.length; j++) if (!a || a[j] === undefined) { unans++; break; } }
+      });
+      if (unans && !confirm("Còn " + unans + " câu trắc nghiệm chưa làm xong. Vẫn nộp bài?")) return;
+      var r = examGrade(); exam.done = true; exam.result = {got: r.got, max: r.max, ts: Date.now()}; examSave();
+      if (!store.exams) store.exams = []; store.exams.push({id: EXAM_HN.id, got: r.got, max: r.max, ts: Date.now()}); store.exams = store.exams.slice(-30); saveStore();
+      renderExam();
+    }}));
+  }
+  show(nodes.filter(Boolean));
+  if (done) {   // thẻ điểm ngay đầu trang
+    var r2 = exam.result, sc = el("section", {class: "card score"}, el("div", {class: "big", text: r2.got + "/" + r2.max + " ý"}),
+      el("p", {style: "font-weight:600;margin:6px 0 0", text: "Phần trắc nghiệm, đúng/sai, nối và nghĩa gốc – nghĩa chuyển. Câu 5, câu 10 và bài viết cần phụ huynh hoặc giáo viên đối chiếu gợi ý ở bên dưới. Đề không công bố thang điểm nên máy chỉ đếm số ý đúng."}));
+    root.insertBefore(sc, root.children[2]);
+  } else {
+    ui.timerId = setInterval(function () {
+      var left = Math.max(0, E.minutes * 60 - Math.floor((Date.now() - exam.start) / 1000)), t = document.getElementById("extime");
+      if (t) t.textContent = (left === 0 ? "Hết giờ · " : "Còn ") + fmtTime(left);
+    }, 1000);
+  }
+}
+function examCard() {
+  var saved = examLoad(), inProg = saved && saved.state && !saved.state.done, best = (store.exams || []).filter(function (x) { return x.id === EXAM_HN.id; }).slice(-3).reverse().map(function (x) { return x.got + "/" + x.max; });
+  return el("section", {class: "card"},
+    el("h3", {text: "Đề thi thử Hà Nội · Tiếng Việt lớp 5"}),
+    el("p", {class: "muted", style: "margin:0 0 10px;font-size:.92rem", text: "Kiểm tra định kì cuối học kỳ I, năm học 2026 – 2027, Sở GD&ĐT Hà Nội (ngày 18/12/2026): bài đọc “Làng mộc Chàng Sơn”, 10 câu và phần Viết. Làm trong 60 phút, nộp bài để xem đáp án và giải thích."}),
+    el("div", {class: "row"},
+      inProg ? el("button", {type: "button", class: "btn primary", text: "Làm tiếp bài đang dở", onclick: examResume}) : null,
+      el("button", {type: "button", class: inProg ? "btn" : "btn primary", text: inProg ? "Làm lại từ đầu" : "Làm đề này", onclick: examStart})),
+    best.length ? el("p", {class: "muted", style: "font-size:.85rem;margin:10px 0 0", text: "Gần đây: " + best.join(" · ") + " ý đúng"}) : null);
+}
+//EXAM-END
 
 /* ================= KẾT QUẢ ================= */
 function comment(score) {
