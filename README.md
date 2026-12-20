@@ -137,3 +137,8 @@ GitHub Pages: tạo repo công khai, tải `index.html` lên, vào Settings > Pa
 - Thẻ "Bộ ôn tập" trên trang chủ lớp 5: Cả 200 câu / Toán 100 câu / Tiếng Việt 100 câu. Có nút "Dừng bài và xem kết quả" giữa chừng. Điểm lưu riêng (`rev`), không tính vào điểm hằng ngày và chuỗi ngày.
 - Toán 100 câu bám bảng tổng hợp: Số thập phân 26; Đơn vị đo diện tích 24; Tính nhẩm – chuyển dấu phẩy 24 (mỗi trường hợp ×/: với 10; 100; 1 000; 0,1; 0,01; 0,001 hai lần); Công thức hình phẳng 26. Số liệu sinh ngẫu nhiên.
 - Tiếng Việt 100 câu: từ loại 16; đồng nghĩa 10; đa nghĩa 12; thành ngữ 12; từ Hán Việt "vô" 6; đại từ 16; kết từ và cặp kết từ 14; dấu gạch ngang 8; điệp từ, điệp ngữ 6. Gồm câu soạn sẵn và câu sinh theo mẫu nên mỗi lượt khác nhau.
+
+### 7.4 Bộ ôn tập Tiếng Anh 100 câu – lớp 5 và lớp 2 (20/12/2026)
+- Thẻ "Bộ ôn tập Tiếng Anh · 100 câu" trên trang chủ của cả hai lớp: 80 câu từ vựng, ngữ pháp, hỏi đáp (chia đều theo chủ điểm) và 20 câu nghe (chạy bằng giọng đọc của trình duyệt). Không trùng câu trong một lượt; điểm lưu riêng như các bộ ôn tập khác.
+- Chưa có chương trình Tiếng Anh của trường nên nội dung dựa trên chủ đề chung: lớp 5 (từ vựng trường học, nghề nghiệp, thì hiện tại đơn, quá khứ đơn, từ để hỏi, giới từ…), lớp 2 (đồ vật, màu sắc, số 1–20, to be, số nhiều, chào hỏi). Cần chỉnh khi có danh sách unit.
+- Đã sửa vài câu hiện tại đơn có trật tự từ chưa tự nhiên ("every day" đặt cuối câu, bỏ "his/her").

@@ -1351,8 +1351,8 @@ G("5", "anh", A5_NG, function () {       // quá khứ đơn
 G("5", "anh", A5_NG, function () {       // hiện tại đơn ngôi 3 + trạng từ tần suất
   var V = [["get up","gets up"],["watch","watches"],["go","goes"],["brush","brushes"],["do","does"],["have","has"],["study","studies"],["wash","washes"],["play","plays"],["read","reads"]];
   var v = pick(V), adv = pick(["always","usually","often","sometimes","every day"]), s = pick(["He","She","My brother","Mai","Our teacher"]);
-  var obj = {"get up": "at six", watch: "TV in the evening", go: "to school by bike", brush: "her teeth after meals", "do": "his homework", have: "breakfast at seven", study: "English on Monday", wash: "the dishes", play: "football", read: "a book"}[v[0]];
-  return MC(s + " " + adv + " ____ " + obj + ".", v[1], [v[0], v[0] + "ing", "will " + v[0], "is " + v[0]],
+  var obj = {"get up": "at six", watch: "TV in the evening", go: "to school by bike", brush: "teeth after meals", "do": "homework in the evening", have: "breakfast at seven", study: "English at school", wash: "the dishes", play: "football", read: "a book"}[v[0]];
+  return MC(adv === "every day" ? s + " ____ " + obj + " every day." : s + " " + adv + " ____ " + obj + ".", v[1], [v[0], v[0] + "ing", "will " + v[0], "is " + v[0]],
     "“" + adv + "” diễn tả thói quen, nên dùng thì hiện tại đơn. Chủ ngữ là ngôi thứ ba số ít.",
     "Với He/She/It hoặc một người, động từ thêm -s/-es (một số động từ đặc biệt: have → has).",
     "Thói quen dùng hiện tại đơn; chủ ngữ ngôi thứ ba số ít nên động từ là “" + v[1] + "”. Các đáp án khác sai thì hoặc sai dạng động từ.");
@@ -2232,6 +2232,25 @@ function rvViet() {
   });
   return out;
 }
+// Tiếng Anh: 100 câu (80 câu từ vựng/ngữ pháp/giao tiếp + 20 câu nghe), chia đều theo chủ điểm
+function buildEnglish(g) {
+  var src = buildSources(g).anh, used = {}, out = [];
+  function take(cands, topics, n, listen) {
+    var k = 0, tries = 0;
+    while (n > 0 && tries++ < 600) {
+      var tp = topics[k++ % topics.length], c = cands.filter(function (x) { return x.topic === tp; });
+      if (!c.length) c = cands;
+      var r = drawFrom(c, {}, used);
+      if (!r || used[r.sig] || used[r.q.q + "|" + r.q.ans]) continue;
+      used[r.sig] = 1; used[r.q.q + "|" + r.q.ans] = 1; n--;
+      out.push(Object.assign({subj: "anh"}, r.q, {topic: tp}));
+    }
+  }
+  var nl = src.filter(function (x) { return !x.listen; }), ls = src.filter(function (x) { return x.listen; });
+  take(nl, shuffle(topicList(g, "anh", false)), 80, false);
+  take(ls, shuffle(topicList(g, "anh", true)), 20, true);
+  return out;
+}
 // part: "all" | "toan" | "viet"  → trả về danh sách câu hỏi (mỗi môn gom theo nhóm kiến thức)
 function buildReview(part) {
   var out = [];
@@ -2382,8 +2401,20 @@ function audioBox(qd) {
 function stopTimer() { if (ui.timerId) { clearInterval(ui.timerId); ui.timerId = null; } }
 
 /* ================= MÀN HÌNH CHỦ ================= */
+function englishCard(g) {
+  var last = (store.rev || []).filter(function (r) { return (r.grade || "5") === g && r.part === "anh"; }).slice(-3).reverse().map(function (r) { return r.score + "/" + r.max; });
+  return el("section", {class: "card"},
+    el("h3", {text: "Bộ ôn tập Tiếng Anh · 100 câu"}),
+    el("p", {class: "muted", style: "margin:0 0 10px;font-size:.92rem",
+      text: g === "5"
+        ? "80 câu từ vựng, ngữ pháp (thì hiện tại đơn, quá khứ đơn, từ để hỏi, giới từ…), hỏi đáp và 20 câu nghe. Câu mới mỗi lần; điểm không tính vào điểm hằng ngày."
+        : "80 câu từ vựng, màu sắc, số đếm, mẫu câu chào hỏi và 20 câu nghe. Câu mới mỗi lần; điểm không tính vào điểm hằng ngày."}),
+    el("button", {type: "button", class: "btn primary big", text: "Làm bộ Tiếng Anh 100 câu", onclick: function () { startReview("anh", g); }}),
+    last.length ? el("p", {class: "muted", style: "font-size:.85rem;margin:10px 0 0", text: "Gần đây: " + last.join(" · ")}) : null);
+}
+
 function reviewCard() {
-  var last = (store.rev || []).slice(-3).reverse().map(function (r) { return RV_PART[r.part].split(" (")[0] + ": " + r.score + "/" + r.max; });
+  var last = (store.rev || []).filter(function (r) { return (r.grade || "5") === "5" && r.part !== "anh"; }).slice(-3).reverse().map(function (r) { return RV_PART[r.part].split(" (")[0] + ": " + r.score + "/" + r.max; });
   return el("section", {class: "card"},
     el("h3", {text: "Bộ ôn tập · Học kỳ I (100 câu mỗi môn)"}),
     el("p", {class: "muted", style: "margin:0 0 10px;font-size:.92rem",
@@ -2453,6 +2484,7 @@ function renderHome() {
       el("button", {type: "button", class: "btn primary big", id: "startbtn", text: "Bắt đầu làm bài",
         onclick: function () { startRun(g, ui.topicIdx >= 0 ? opts[ui.topicIdx] : null); }})),
     g === "5" ? reviewCard() : null,
+    englishCard(g),
     el("section", {class: "card"}, el("h3", {text: "7 ngày gần nhất"}), chart),
     el("section", {class: "card"}, el("h3", {text: "Thời gian mỗi câu"}), times,
       el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
@@ -2461,7 +2493,7 @@ function renderHome() {
       el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
         text: "Đề được sinh ngẫu nhiên từ ngân hàng câu hỏi theo chương trình học kỳ I; thiết bị ghi nhớ các câu đã ra để hạn chế lặp lại. Chọn “Trọng tâm ôn tập” để cả 5 câu của một môn tập trung vào một dạng bài. Điểm lưu trên chính thiết bị và trình duyệt này, không đồng bộ giữa các thiết bị."})),
     el("p", {class: "muted", style: "font-size:.8rem;text-align:center;margin:4px 0 0"},
-      "Phiên bản 19/12/2026 (ngân hàng đề + Sudoku + ôn tập 200 câu) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
+      "Phiên bản 20/12/2026 (ngân hàng đề + Sudoku + ôn tập Toán, Việt, Anh) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
   ]);
 }
 
@@ -2475,11 +2507,12 @@ function startRun(g, topicSel) {
   startQuestion();
 }
 
-function startReview(part) {
-  var G = GRADES["5"], list = buildReview(part).map(function (q) {
-    return {subj: q.subj, q: q.q, opts: q.opts ? shuffle(q.opts) : null, ans: q.ans, h1: q.h1, h2: q.h2, sol: q.sol, say: null, topic: q.topic};
+function startReview(part, g) {
+  g = g || "5";
+  var G = GRADES[g], list = (part === "anh" ? buildEnglish(g) : buildReview(part)).map(function (q) {
+    return {subj: q.subj, q: q.q, opts: q.opts ? shuffle(q.opts) : null, ans: q.ans, h1: q.h1, h2: q.h2, sol: q.sol, say: q.say || null, topic: q.topic};
   });
-  run = {grade: "5", review: part, list: list, i: 0, results: [], times: G.times};
+  run = {grade: g, review: part, list: list, i: 0, results: [], times: G.times};
   startQuestion();
 }
 
@@ -2957,7 +2990,7 @@ function finishRun() {
   run.results.forEach(function (r) { per[r.subj] += r.pts; total += r.pts; });
   if (run.review) {          // bộ ôn tập: lưu riêng, không tính vào điểm ngày / chuỗi ngày
     if (!store.rev) store.rev = [];
-    store.rev.push({part: run.review, score: total, max: run.list.length * 2, ts: Date.now()});
+    store.rev.push({grade: run.grade, part: run.review, score: total, max: run.list.length * 2, ts: Date.now()});
     store.rev = store.rev.slice(-30);
     saveStore();
     return renderResult(total, per);
@@ -2972,7 +3005,7 @@ function finishRun() {
   renderResult(total, per);
 }
 
-var RV_PART = {all: "Ôn tập 200 câu (Toán + Tiếng Việt)", toan: "Ôn tập Toán 100 câu", viet: "Ôn tập Tiếng Việt 100 câu"};
+var RV_PART = {all: "Ôn tập 200 câu (Toán + Tiếng Việt)", toan: "Ôn tập Toán 100 câu", viet: "Ôn tập Tiếng Việt 100 câu", anh: "Ôn tập Tiếng Anh 100 câu"};
 
 function writeCard() {
   var w = pick(WRITE5);
@@ -3011,7 +3044,7 @@ function renderResult(total, per) {
   });
 
   show([
-    el("div", {class: "brand"}, el("h1", {text: run.review ? "Kết quả ôn tập" : "Kết quả hôm nay"}), el("small", {text: run.review ? "Lớp 5 · " + RV_PART[run.review] : GRADES[run.grade].label + " · Lượt " + (todayRec(run.grade).attempts.length) + (run.topicSel ? " · " + run.topicSel.name : "")})),
+    el("div", {class: "brand"}, el("h1", {text: run.review ? "Kết quả ôn tập" : "Kết quả hôm nay"}), el("small", {text: run.review ? GRADES[run.grade].label + " · " + RV_PART[run.review] : GRADES[run.grade].label + " · Lượt " + (todayRec(run.grade).attempts.length) + (run.topicSel ? " · " + run.topicSel.name : "")})),
     el("section", {class: "card score"},
       el("div", {class: "big", text: total + "/" + maxAll}),
       el("p", {style: "font-weight:600;margin:6px 0 0", text: comment(Math.round(total / maxAll * MAX_SCORE))})),
@@ -3021,7 +3054,7 @@ function renderResult(total, per) {
     storageOK ? null : el("div", {class: "notice", role: "alert", text: "Lịch sử điểm sẽ mất khi đóng trang vì trình duyệt không cho lưu."}),
     el("div", {class: "row"},
       el("button", {type: "button", class: "btn primary", text: run.review ? "Làm lại bộ ôn tập" : "Làm thêm đề mới",
-        onclick: function () { if (run.review) startReview(run.review); else startRun(run.grade, run.topicSel); }}),
+        onclick: function () { if (run.review) startReview(run.review, run.grade); else startRun(run.grade, run.topicSel); }}),
       el("button", {type: "button", class: "btn", text: "Về trang chủ", onclick: renderHome}))
   ]);
 }
