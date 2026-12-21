@@ -2269,12 +2269,261 @@ function buildReview(part) {
 }
 //REVIEW-END
 
+//DOC-START
+/* ================= ÔN TẬP THEO ĐỀ CƯƠNG LỚP 5 · HỌC KỲ I (Khoa học · Lịch sử – Địa lí · Công nghệ) =================
+   Mỗi mục: [câu hỏi, đáp án đúng, [các đáp án sai], lời giải (tuỳ chọn)]. Câu Đúng/Sai dùng ["Đúng","Sai"]. */
+var DOC = {khoa: [], su: [], cn: []};
+var DOC_LABEL = {khoa: "Khoa học", su: "Lịch sử – Địa lí", cn: "Công nghệ"};
+function D(subj, topic, arr) { arr.forEach(function (x) { DOC[subj].push({topic: topic, q: x[0], ans: x[1], wr: x[2], sol: x[3] || null}); }); }
+var TF = ["Đúng", "Sai"];
+function ts(sentence, isTrue, why) { return ["Đúng hay sai? “" + sentence + "”", isTrue ? "Đúng" : "Sai", [isTrue ? "Sai" : "Đúng"], why]; }
+
+/* ---------- KHOA HỌC ---------- */
+D("khoa", "Đất và cây trồng", [
+["Chất khoáng và mùn trong đất có vai trò chủ yếu gì đối với cây trồng?", "Cung cấp chất dinh dưỡng giúp cây sinh trưởng và phát triển tốt", ["Giúp cây đứng vững trên mặt đất", "Chỉ giúp đất giữ được nước", "Làm cho đất bị bạc màu"]],
+["Đất giúp cây đứng vững và cung cấp cho cây những gì?", "Chất khoáng, mùn, nước và không khí", ["Chỉ có nước", "Chỉ có ánh sáng và nhiệt", "Chất độc và rác thải"]],
+["Vai trò nào dưới đây KHÔNG phải là của đất đối với cây trồng?", "Tạo ra ánh sáng cho cây", ["Giúp cây đứng vững", "Cung cấp nước cho cây", "Cung cấp không khí cho cây"], "Đất giúp cây đứng vững và cung cấp chất khoáng, mùn, nước, không khí. Ánh sáng đến từ Mặt Trời, không phải từ đất."]
+]);
+D("khoa", "Dung dịch", [
+["Trường hợp nào dưới đây tạo thành dung dịch?", "Hòa tan hoàn toàn một thìa muối ăn vào cốc nước lọc", ["Cho cát vào nước lọc rồi khuấy", "Cho dầu ăn vào nước rồi khuấy", "Cho bột đất sét vào nước rồi khuấy"], "Dung dịch là hỗn hợp trong đó chất tan hòa tan hoàn toàn vào nước. Muối ăn tan hoàn toàn; cát, dầu ăn, đất sét không tan."],
+["Trường hợp nào dưới đây KHÔNG tạo thành dung dịch?", "Khuấy cát vào nước lọc", ["Khuấy nước mắm vào nước lọc", "Hòa tan đường vào nước", "Hòa tan muối ăn vào nước lọc"], "Cát không tan trong nước nên không tạo thành dung dịch. Nước mắm, đường, muối ăn tan hoàn toàn vào nước."],
+ts("Đường hòa tan trong nước tạo thành dung dịch.", true, "Đường tan hoàn toàn trong nước nên được dung dịch."),
+ts("Nước mắm khuấy tan hoàn toàn vào nước lọc tạo thành dung dịch.", true, "Nước mắm tan hoàn toàn vào nước nên tạo thành dung dịch.")
+]);
+D("khoa", "Mạch điện và năng lượng", [
+["Trong mạch điện đơn giản dùng pin, bóng đèn sẽ phát sáng khi nào?", "Khi mạch điện được nối liền và khóa K đóng kín", ["Khi khóa K mở", "Khi mạch điện bị hở", "Khi bóng đèn được tháo ra khỏi mạch"]],
+["Khi khóa K mở thì bóng đèn trong mạch điện đơn giản dùng pin thế nào?", "Không sáng vì mạch điện bị hở", ["Sáng mờ", "Sáng hơn bình thường", "Sáng nhấp nháy"]],
+["Nhà máy thủy điện Trị An phát điện hòa vào lưới điện quốc gia nhờ sử dụng năng lượng gì?", "Năng lượng nước chảy", ["Năng lượng gió", "Năng lượng than đá", "Năng lượng khí sinh học"]],
+["Con người sử dụng năng lượng gió để làm gì?", "Làm quay tua-bin máy phát điện gió", ["Làm bánh xe nước quay để giã gạo", "Đun nấu thức ăn", "Làm bóng đèn dầu sáng"]],
+["Con người sử dụng năng lượng nước chảy để làm gì?", "Làm bánh xe nước quay để giã gạo hoặc phát điện", ["Làm quay tua-bin máy phát điện gió", "Đốt cháy nhiên liệu", "Sưởi ấm cho ngôi nhà"]]
+]);
+D("khoa", "Năng lượng chất đốt", [
+ts("Than đá, dầu mỏ và khí tự nhiên là các nguồn năng lượng chất đốt vô tận.", false, "Sai: than đá, dầu mỏ, khí tự nhiên có hạn, dùng nhiều sẽ cạn kiệt."),
+ts("Khí sinh học (bi-ô-ga) là nguồn năng lượng sạch, giúp giảm ô nhiễm môi trường.", true, "Đúng: bi-ô-ga là nguồn năng lượng sạch, tái tạo, giúp giảm ô nhiễm."),
+ts("Đốt than tổ ong để sưởi ấm trong phòng ngủ đóng kín cửa rất an toàn.", false, "Sai: đốt than trong phòng kín sinh ra khí độc, rất nguy hiểm."),
+ts("Điều chỉnh ngọn lửa vừa đáy nồi khi đun nấu giúp tiết kiệm chất đốt.", true, "Đúng: ngọn lửa vừa đáy nồi tận dụng nhiệt, tiết kiệm chất đốt."),
+ts("Đốt cháy nhiều chất đốt như than đá, xăng, dầu sinh ra khói và khí thải làm ô nhiễm không khí, gây hại cho sức khỏe con người.", true, "Đúng: khói và khí thải từ chất đốt làm ô nhiễm không khí."),
+["Than đá, dầu mỏ, khí tự nhiên là các nguồn năng lượng chất đốt như thế nào?", "Có hạn, sẽ cạn kiệt nếu dùng quá nhiều", ["Vô tận, dùng bao nhiêu cũng không cạn", "Mới được tạo ra mỗi ngày", "Luôn là nguồn năng lượng sạch"]],
+["Điền từ: Khi đun nấu bằng bếp củi hoặc bếp than, chúng ta cần thường xuyên ... ngọn lửa.", "trông coi", ["tiết kiệm", "cháy nổ", "tuân thủ"]],
+["Điền từ: Không để các vật dễ bắt lửa như giấy, vải khô ở gần bếp để phòng tránh nguy cơ gây ... .", "cháy nổ", ["trông coi", "tiết kiệm", "tuân thủ"]],
+["Việc làm nào dưới đây là NÊN làm khi sử dụng chất đốt?", "Đặt bếp ở nơi thông thoáng, an toàn, tránh xa các vật dễ cháy", ["Để xăng gần bếp cho thuận tiện khi nấu ăn", "Để bếp cháy mà không cần người trông coi", "Đóng kín cửa khi đốt than tổ ong"]],
+["Việc làm nào dưới đây là KHÔNG nên làm?", "Để xăng gần bếp để thuận tiện khi nấu ăn", ["Tắt bếp, khóa van gas khi nấu xong", "Đặt bếp ở nơi thông thoáng", "Thường xuyên trông coi ngọn lửa"], "Xăng rất dễ cháy nổ, không được để gần bếp."],
+["“Tắt bếp, khóa van gas khi nấu xong” là việc:", "Nên làm", ["Không nên làm", "Chỉ làm khi trời lạnh", "Không cần thiết"]],
+["“Để bếp gas, bếp than hoặc bếp củi cháy không cần người trông coi” là việc:", "Không nên làm", ["Nên làm", "Rất an toàn", "Giúp tiết kiệm chất đốt"], "Phải luôn có người trông coi bếp để tránh cháy nổ."]
+]);
+D("khoa", "An toàn điện", [
+["Điền từ: Để an toàn khi sử dụng điện cần ... theo các biển báo an toàn điện.", "tuân thủ", ["tuyệt đối", "cháy nổ", "trông coi"]],
+["Điền từ: ... không chạm tay vào chỗ hở của đường dây điện, lỗ ở ổ cắm điện.", "Tuyệt đối", ["Tuân thủ", "Tiết kiệm", "Cháy nổ"]],
+["Quy tắc nào dưới đây đúng khi sử dụng thiết bị điện?", "Không chạm tay ướt vào công tắc, phích cắm hoặc thiết bị điện", ["Dùng tay giật dây điện khi rút phích cắm", "Thả diều gần trạm biến áp", "Chạm vào chỗ hở của dây điện để kiểm tra"]],
+["Khi xảy ra sự cố chập cháy hoặc ngập nước, cần làm gì ngay?", "Ngắt ngay cầu dao điện", ["Chạm tay vào dây điện để kiểm tra", "Dùng nước dập lửa ở ổ cắm", "Rút phích cắm bằng cách giật dây"]],
+["Không được chơi đùa, thả diều ở đâu để tránh nguy hiểm về điện?", "Gần đường dây điện cao thế hoặc trạm biến áp", ["Trên sân trường rộng", "Trong công viên không có dây điện", "Trên bãi cỏ trống"]]
+]);
+D("khoa", "Sự nảy mầm và sinh trưởng của cây", [
+["Hạt giống gồm những bộ phận chính nào?", "Vỏ hạt, phôi (mầm cây) và chất dinh dưỡng dự trữ", ["Rễ, thân, lá", "Hoa, quả, hạt", "Nhị, nhụy, cánh hoa"]],
+["Bộ phận nào của hạt sẽ phát triển thành cây con sau khi nảy mầm?", "Phôi (mầm cây)", ["Vỏ hạt", "Chất dinh dưỡng dự trữ", "Cả vỏ hạt và chất dinh dưỡng dự trữ"]],
+ts("Phôi là bộ phận phát triển thành mầm.", true, "Đúng: phôi (mầm cây) sẽ mọc, phát triển thành cây con sau khi nảy mầm."),
+ts("Vỏ hạt sẽ phát triển thành 2 lá mầm.", false, "Sai: phôi (mầm cây) mới phát triển thành cây con; vỏ hạt chỉ bao bọc và bảo vệ hạt."),
+["Khi hạt nảy mầm, điều gì xảy ra?", "Vỏ hạt nứt ra, rễ mầm mọc dài cắm xuống đất và chồi mầm nhô lên mặt đất", ["Cây lớn lên, ra hoa, kết quả và tạo thành hạt mới", "Hoa thụ phấn nhờ côn trùng", "Hạt phát triển thành quả"]],
+["Giai đoạn cây con phát triển thành cây trưởng thành có đặc điểm gì?", "Cây lớn lên, ra hoa, kết quả và tạo thành hạt mới", ["Vỏ hạt nứt ra, rễ mầm mọc dài cắm xuống đất", "Hạt bắt đầu nảy mầm", "Chỉ có phôi trong hạt"]],
+["Nối: “Hạt nảy mầm” tương ứng với đặc điểm nào?", "Vỏ hạt nứt ra, rễ mầm mọc dài cắm xuống đất và chồi mầm nhô lên mặt đất", ["Cây lớn lên, ra hoa, kết quả và tạo thành hạt mới", "Cây tạo ra nhiều hoa mà không có quả", "Cây rụng hết lá"]]
+]);
+D("khoa", "Sinh sản của thực vật có hoa", [
+["Hoa là cơ quan gì của thực vật có hoa?", "Cơ quan sinh sản, giúp cây tạo quả và hạt để duy trì nòi giống", ["Cơ quan hút nước cho cây", "Cơ quan nâng đỡ cây", "Cơ quan thải khí cho cây"]],
+["Cây nào dưới đây có hoa lưỡng tính?", "Cây hoa hồng", ["Cây dưa chuột", "Cây bí ngô", "Cây ngô"], "Theo đề cương, các loài cây có hoa lưỡng tính gồm hoa hồng, cà chua, bưởi, chanh, cam, ổi, cà phê, đậu xanh, đậu đỏ, đậu đen…"],
+["Cây cà chua, bưởi, chanh, cam là những cây có hoa:", "lưỡng tính", ["đơn tính", "không có hoa", "chỉ có nhụy"]],
+["Cơ quan sinh dục đực của hoa là:", "Nhị hoa", ["Nhụy hoa", "Cánh hoa", "Đài hoa"]],
+["Cơ quan sinh dục cái của hoa là:", "Nhụy hoa", ["Nhị hoa", "Cánh hoa", "Đài hoa"]],
+["Nhị hoa mang bao phấn chứa gì?", "Các hạt phấn (tế bào sinh dục đực)", ["Noãn (tế bào sinh dục cái)", "Chất dinh dưỡng dự trữ", "Phôi"]],
+["Nhụy hoa mang bầu nhụy chứa gì?", "Noãn (tế bào sinh dục cái)", ["Các hạt phấn (tế bào sinh dục đực)", "Chất dinh dưỡng dự trữ", "Vỏ hạt"]],
+["Thụ phấn là hiện tượng gì?", "Đầu nhụy nhận được những hạt phấn từ nhị", ["Hạt nảy mầm thành cây con", "Noãn rơi khỏi bầu nhụy", "Hoa rụng hết cánh"]],
+["Hoa thụ phấn nhờ côn trùng thường có đặc điểm gì?", "Màu sắc sặc sỡ hoặc hương thơm, mật ngọt hấp dẫn côn trùng", ["Màu xám nhạt, không có mùi", "Không có nhị và nhụy", "Cánh hoa rất nhỏ và khô"]]
+]);
+D("khoa", "Sinh sản của động vật", [
+["Động vật có hai hình thức sinh sản chính là:", "Đẻ trứng và đẻ con", ["Nảy chồi và đẻ con", "Đẻ trứng và phân đôi", "Ra hoa và kết quả"]],
+["Động vật nào dưới đây đẻ trứng?", "Cá chép", ["Con chó", "Con mèo", "Con bò"]],
+["Động vật nào dưới đây đẻ con?", "Con mèo", ["Con gà", "Con vịt", "Chim bồ câu"]],
+["Ở động vật đẻ con, con non mới sinh ra được nuôi bằng gì?", "Sữa mẹ", ["Trứng", "Thức ăn hạt", "Mật hoa"]],
+["Nhóm nào gồm toàn động vật đẻ trứng?", "Gà, vịt, rùa, rắn", ["Chó, mèo, trâu, bò", "Lợn, voi, cá heo, gà", "Mèo, vịt, rắn, voi"]],
+["Nhóm nào gồm toàn động vật đẻ con?", "Chó, mèo, trâu, bò, lợn, voi, cá heo", ["Gà, vịt, chim, rùa", "Cá, ếch, rắn, chó", "Voi, rắn, rùa, cá heo"]],
+["Gà và mèo khác nhau về hình thức sinh sản như thế nào?", "Gà đẻ trứng (trứng nở thành gà con); mèo đẻ con (mèo con được nuôi bằng sữa mẹ)", ["Gà đẻ con; mèo đẻ trứng", "Cả hai đều đẻ trứng", "Cả hai đều đẻ con"]],
+["Cá heo sống dưới nước. Cá heo là động vật đẻ trứng hay đẻ con?", "Đẻ con", ["Đẻ trứng", "Vừa đẻ trứng vừa đẻ con", "Sinh sản bằng cách nảy chồi"], "Theo đề cương, cá heo thuộc nhóm động vật đẻ con (con non được nuôi bằng sữa mẹ)."]
+]);
+D("khoa", "Bảo vệ môi trường đất", [
+["Rác thải nhựa ảnh hưởng thế nào đến đất?", "Khó phân hủy, tồn tại lâu trong đất, làm đất kém tơi xốp", ["Làm đất màu mỡ hơn", "Phân hủy rất nhanh trong đất", "Giúp đất giữ nước tốt hơn"]],
+["Rác thải nhựa khiến cây sinh trưởng kém, chậm lớn vì:", "Rễ cây khó phát triển, hạn chế khả năng hấp thụ nước và chất dinh dưỡng", ["Rác nhựa là thức ăn của cây", "Rác nhựa giúp rễ lan rộng hơn", "Rác nhựa làm đất tơi xốp hơn"]],
+["Việc làm nào dưới đây góp phần giảm thiểu rác thải nhựa?", "Hạn chế đồ nhựa dùng một lần, mang túi vải khi đi mua sắm", ["Vứt túi ni-lông xuống đất", "Đốt rác nhựa ngoài vườn", "Dùng túi ni-lông mới mỗi lần mua"]],
+["Nguyên nhân làm đất bị ô nhiễm nghiêm trọng ở nhiều nơi là:", "Lạm dụng phân bón hóa học, thuốc trừ sâu và vứt rác thải nhựa bừa bãi", ["Trồng nhiều cây xanh", "Dùng phân bón hữu cơ", "Bỏ rác đúng nơi quy định"]],
+["Tác hại của ô nhiễm đất là:", "Đất bạc màu, cây trồng kém phát triển hoặc chết; chất độc ngấm vào nguồn nước và cây trồng, gây bệnh cho người và động vật", ["Đất trở nên màu mỡ hơn", "Cây trồng lớn nhanh hơn", "Nguồn nước sạch hơn"]],
+["Việc làm nào giúp bảo vệ môi trường đất?", "Bỏ rác đúng nơi quy định, phân loại rác thải, hạn chế dùng túi ni-lông", ["Xả rác bừa bãi ra đất", "Lạm dụng thuốc trừ sâu", "Chặt cây để lấy chỗ trồng"]],
+["Vì sao trồng cây gây rừng là biện pháp hiệu quả để chống xói mòn đất?", "Rễ cây bám sâu giữ đất chắc chắn; tán cây che phủ mặt đất, giảm tác động của mưa và dòng chảy", ["Cây làm đất bị rửa trôi nhanh hơn", "Cây làm đất bị sạt lở", "Cây không liên quan đến đất"]],
+["Tích cực trồng và chăm sóc cây xanh, không chặt phá cây cối là việc làm để:", "Góp phần bảo vệ môi trường đất", ["Làm đất bạc màu", "Làm ô nhiễm nguồn nước", "Gây xói mòn đất"]]
+]);
+
+/* ---------- LỊCH SỬ – ĐỊA LÍ ---------- */
+D("su", "Nhà nước Văn Lang, Âu Lạc", [
+["Kinh đô của Nhà nước Âu Lạc được đặt ở đâu?", "Cổ Loa (Đông Anh, Hà Nội)", ["Phong Châu (Phú Thọ)", "Thăng Long (Hà Nội)", "Hoa Lư (Ninh Bình)"]],
+ts("Nhà nước Âu Lạc ra đời trên cơ sở phát triển tiếp nối của nhà nước Văn Lang.", true, "Đúng: Nhà nước Âu Lạc tiếp nối và phát triển từ nhà nước Văn Lang."),
+["Nhà nước Văn Lang, Âu Lạc ra đời vào khoảng:", "Thế kỉ VII trước Công nguyên", ["Thế kỉ X sau Công nguyên", "Thế kỉ III sau Công nguyên", "Thế kỉ I sau Công nguyên"]]
+]);
+D("su", "Quốc kì, Quốc huy và các dân tộc", [
+["Trong Quốc kì của nước CHXHCN Việt Nam, ngôi sao vàng năm cánh trên nền cờ đỏ mang ý nghĩa gì?", "Tượng trưng cho sự đoàn kết của năm tầng lớp: trí thức, nông dân, công nhân, thương nhân, binh sĩ trong đại gia đình các dân tộc Việt Nam", ["Tượng trưng cho năm châu lục trên thế giới", "Tượng trưng cho năm dân tộc anh em", "Tượng trưng cho năm nhiệm vụ của học sinh"]],
+["Quốc kì của nước Cộng hòa xã hội chủ nghĩa Việt Nam có đặc điểm nào?", "Nền đỏ, ở giữa có ngôi sao vàng năm cánh", ["Nền xanh, ở giữa có ngôi sao trắng sáu cánh", "Nền vàng, ở giữa có ngôi sao đỏ năm cánh", "Nền đỏ, ở giữa có búa liềm"]],
+["Quốc huy của nước CHXHCN Việt Nam có đặc điểm nào?", "Hình tròn, nền đỏ, ở giữa có ngôi sao vàng năm cánh, bao quanh bởi bông lúa vàng, bánh xe răng cưa và dòng chữ Cộng hòa xã hội chủ nghĩa Việt Nam", ["Hình vuông, nền xanh, ở giữa có ngôi sao bạc sáu cánh", "Hình tròn, nền vàng, ở giữa có hình con rồng", "Hình chữ nhật, nền đỏ, ở giữa có búa liềm"]],
+["Nước ta có bao nhiêu dân tộc cùng sinh sống?", "54 dân tộc", ["64 dân tộc", "45 dân tộc", "63 dân tộc"]],
+["Dân tộc nào có số dân đông nhất ở nước ta?", "Dân tộc Kinh", ["Dân tộc Tày", "Dân tộc Thái", "Dân tộc Mông"]]
+]);
+D("su", "Biển Đông và chủ quyền biển đảo", [
+["Điền từ: Vùng biển Việt Nam là một phần của ... .", "Biển Đông", ["Ấn Độ Dương", "Đại Tây Dương", "Biển Đen"]],
+["Quần đảo Hoàng Sa thuộc thành phố nào?", "Đà Nẵng", ["Khánh Hòa", "Quảng Ngãi", "Huế"]],
+["Quần đảo Trường Sa thuộc tỉnh nào?", "Khánh Hòa", ["Đà Nẵng", "Quảng Nam", "Bình Định"]],
+["Hai quần đảo lớn nhất của nước ta trên Biển Đông là:", "Hoàng Sa và Trường Sa", ["Cát Bà và Cô Tô", "Phú Quốc và Côn Đảo", "Lý Sơn và Cù Lao Chàm"]],
+["Điền từ: Vùng biển nước ta rất giàu ... thiên nhiên như dầu mỏ, hải sản.", "tài nguyên", ["quần đảo", "dân cư", "di sản"]],
+["Quần đảo Hoàng Sa và Trường Sa là gì đối với Tổ quốc?", "Bộ phận lãnh thổ thiêng liêng không thể tách rời", ["Vùng đất tạm thời", "Vùng đất của nước khác", "Chỉ là những rạn đá ngầm"]],
+["Thời kì chúa Nguyễn, việc nào gắn với bảo vệ chủ quyền trên Biển Đông?", "Lập đội Hoàng Sa, đội Bắc Hải để thu lượm sản vật, đánh bắt hải sản và thực thi chủ quyền trên quần đảo Hoàng Sa, Trường Sa", ["Dựng bia chủ quyền, lập đơn vị hành chính", "Từ bỏ chủ quyền ở Hoàng Sa, Trường Sa", "Nhường quần đảo cho nước khác"]],
+["Thời kì Pháp thuộc, việc nào gắn với bảo vệ chủ quyền ở Hoàng Sa, Trường Sa (theo đề cương)?", "Dựng bia chủ quyền, lập đơn vị hành chính ở quần đảo Hoàng Sa, Trường Sa", ["Lập đội Hoàng Sa, đội Bắc Hải", "Tiếp tục bảo vệ chủ quyền, các quyền và lợi ích hợp pháp ở Biển Đông", "Bỏ hoàn toàn các hoạt động thực thi chủ quyền"]],
+["Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam làm gì đối với Biển Đông?", "Tiếp tục bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông", ["Lập đội Hoàng Sa, đội Bắc Hải", "Từ bỏ chủ quyền ở Biển Đông", "Chỉ dựng bia chủ quyền"]]
+]);
+D("su", "Triều Nguyễn", [
+["Vua Gia Long ban hành bộ ... nhằm củng cố trật tự xã hội.", "Hoàng Việt luật lệ", ["Quốc triều hình luật", "Luật Hồng Đức", "Hình thư"], "Dưới thời vua Gia Long, bộ luật được ban hành là Hoàng Việt luật lệ (không phải Quốc triều hình luật)."],
+["Năm 1831 – 1832, vua Minh Mạng tiến hành cải cách hành chính, chia cả nước thành:", "30 tỉnh và 1 phủ", ["63 tỉnh thành", "10 đạo và 1 phủ", "54 tỉnh"]],
+["Năm 1802, Nguyễn Ánh lên ngôi hoàng đế, lấy niên hiệu và định đô ở đâu?", "Niên hiệu Gia Long, định đô ở Phú Xuân (Huế)", ["Niên hiệu Minh Mạng, định đô ở Hà Nội", "Niên hiệu Gia Long, định đô ở Thăng Long", "Niên hiệu Thiệu Trị, định đô ở Hoa Lư"]],
+ts("Triều Nguyễn được thành lập vào năm 1802.", true, "Đúng: năm 1802 Nguyễn Ánh lên ngôi, lập ra triều Nguyễn."),
+["Kinh đô của triều Nguyễn được đặt tại đâu?", "Phú Xuân (Huế)", ["Hà Nội", "Hoa Lư", "Cổ Loa"]],
+ts("Triều Nguyễn bãi bỏ hoàn toàn các hoạt động thực thi chủ quyền ở quần đảo Hoàng Sa và Trường Sa.", false, "Sai: triều Nguyễn vẫn tiếp tục thực thi chủ quyền ở Hoàng Sa, Trường Sa."),
+ts("Dưới thời vua Minh Mạng, cả nước được cải cách hành chính và chia thành 30 tỉnh và 1 phủ.", true, "Đúng: năm 1831 – 1832 vua Minh Mạng chia cả nước thành 30 tỉnh và 1 phủ.")
+]);
+D("su", "Triều Lý và việc định đô Thăng Long", [
+["Triều Lý được thành lập năm nào?", "Năm 1009", ["Năm 1010", "Năm 938", "Năm 1288"]],
+["Tên gọi của vua Lý Công Uẩn là gì?", "Lý Thái Tổ", ["Lý Thái Tông", "Lý Nhân Tông", "Lý Thánh Tông"]],
+["Vua Lý Thái Tổ dời đô vào năm nào?", "Năm 1010", ["Năm 1009", "Năm 1075", "Năm 1288"]],
+["Tên gọi kinh đô mới sau khi Lý Thái Tổ dời đô là gì?", "Thăng Long", ["Hoa Lư", "Phú Xuân", "Cổ Loa"]],
+["Vua Lý Thái Tổ quyết định dời đô từ đâu về đâu?", "Từ Hoa Lư về Đại La, đổi tên là Thăng Long (năm 1010)", ["Từ Thăng Long về Hoa Lư", "Từ Cổ Loa về Phú Xuân", "Từ Phú Xuân về Hà Nội"]],
+["Chiếu dời đô thể hiện điều gì?", "Tầm nhìn sáng suốt của nhà vua, khẳng định Thăng Long là nơi hội tụ để đất nước phát triển thịnh vượng", ["Nhà vua muốn bỏ kinh đô cũ vì sợ giặc", "Nhà vua muốn nhường ngôi", "Nhà vua muốn chia đất nước"]],
+["Nguyên phi Ỷ Lan được nhớ đến vì:", "Là người phụ nữ có nhiều công lao giúp vua trị nước, chăm lo đời sống nhân dân", ["Lãnh đạo cuộc kháng chiến chống quân Tống ở sông Như Nguyệt", "Quyết định dời đô về Thăng Long", "Bóp nát quả cam tại hội nghị Bình Than"]],
+["Ai lãnh đạo cuộc kháng chiến chống quân Tống, cho lập phòng tuyến trên sông Như Nguyệt?", "Lý Thường Kiệt", ["Nguyên phi Ỷ Lan", "Lý Thái Tổ", "Trần Quốc Toản"]],
+ts("Thời nhà Lý, Phật giáo phát triển thịnh đạt.", true, "Đúng: các vua nhà Lý đều theo đạo Phật, Phật giáo phát triển thịnh đạt."),
+ts("Các vua triều Lý đều theo đạo Thiên chúa giáo.", false, "Sai: các vua triều Lý theo đạo Phật."),
+ts("Năm 1075 – 1077, triều Lý lãnh đạo nhân dân kháng chiến chống quân Nguyên giành thắng lợi.", false, "Sai: đó là cuộc kháng chiến chống quân Tống."),
+ts("Lý Thường Kiệt có đóng góp quan trọng trong cuộc kháng chiến chống quân Tống.", true, "Đúng: Lý Thường Kiệt lãnh đạo cuộc kháng chiến chống quân Tống, lập phòng tuyến sông Như Nguyệt.")
+]);
+D("su", "Bắc thuộc, nhà Trần và khởi nghĩa Lam Sơn", [
+["Quân và dân nhà Trần đã mấy lần đánh tan quân xâm lược Mông – Nguyên?", "3 lần (vào các năm 1258, 1285 và 1287 – 1288)", ["2 lần", "4 lần", "5 lần"]],
+["Chiến thắng nào trên sông đã kết thúc thắng lợi cuộc kháng chiến chống Mông – Nguyên lần thứ ba (năm 1288)?", "Chiến thắng Bạch Đằng năm 1288", ["Chiến thắng Như Nguyệt", "Chiến thắng Chi Lăng", "Chiến thắng Đống Đa"]],
+["Chiến thắng Bạch Đằng năm 938 do ai lãnh đạo?", "Ngô Quyền", ["Lê Lợi", "Trần Hưng Đạo", "Lý Thường Kiệt"]],
+["Chiến thắng Bạch Đằng năm 938 đã đánh tan quân xâm lược nào?", "Quân Nam Hán", ["Quân Tống", "Quân Nguyên", "Quân Minh"]],
+["Chiến thắng Bạch Đằng năm 938 đã chấm dứt hơn bao nhiêu năm đô hộ của phong kiến phương Bắc?", "Hơn 1000 năm", ["Hơn 100 năm", "Hơn 500 năm", "Hơn 2000 năm"]],
+["Ý nghĩa lịch sử của chiến thắng Bạch Đằng năm 938 là:", "Đè bẹp ý chí xâm lược của quân Nam Hán, chấm dứt hơn 1000 năm ách đô hộ của phong kiến phương Bắc, mở ra thời kì độc lập, tự chủ lâu dài", ["Mở đầu thời kì Bắc thuộc lần thứ nhất", "Dời đô về Thăng Long", "Thành lập triều Nguyễn"]],
+["Nhân vật tiêu biểu bóp nát quả cam vì không được dự bàn việc nước tại hội nghị Bình Than là ai?", "Trần Quốc Toản", ["Trần Hưng Đạo", "Trần Thủ Độ", "Lê Lai"]],
+["Hội nghị Bình Than diễn ra vào năm nào?", "Năm 1282", ["Năm 1258", "Năm 1285", "Năm 1288"]],
+["Triều Trần đã làm gì để bảo vệ đất nước trước quân Mông – Nguyên?", "Đánh bại quân Mông – Nguyên; bảo vệ độc lập, giữ vững chủ quyền cho đất nước", ["Cầu hòa và cắt đất cho giặc", "Dời đô vào phía Nam", "Nhường ngôi cho giặc"]],
+["Ý nghĩa lịch sử của chiến thắng Chi Lăng (năm 1427) trong khởi nghĩa Lam Sơn là:", "Khởi nghĩa thắng lợi, ách thống trị tàn bạo của nhà Minh bị lật đổ, mở ra thời kì độc lập của quốc gia Đại Việt", ["Mở đầu cuộc kháng chiến chống quân Tống", "Triều Trần được thành lập", "Quân Nam Hán thất bại ở sông Bạch Đằng"]],
+["Khởi nghĩa Lam Sơn thắng lợi và sự ra đời của triều Hậu Lê có ý nghĩa gì?", "Chấm dứt ách đô hộ của quân Minh, mở ra thời kì phát triển thịnh vượng của đất nước dưới triều Hậu Lê", ["Mở đầu thời kì Bắc thuộc", "Thành lập nhà nước Văn Lang", "Kết thúc cuộc kháng chiến chống quân Mông – Nguyên"]],
+["Trong thời kì Bắc thuộc, em có thể thể hiện tinh thần yêu nước như thế nào?", "Cùng xóm làng giữ gìn tiếng nói, phong tục dân tộc, tiết kiệm và tích trữ lương thực, che chở nghĩa quân, đồng lòng chờ ngày giành độc lập", ["Theo giặc để được yên thân", "Bỏ quê hương đi nơi khác", "Quên tiếng nói và phong tục của dân tộc"]],
+["Bài học rút ra từ các cuộc đấu tranh giành độc lập thời Bắc thuộc là:", "Biết yêu quê hương, đất nước; tự hào về truyền thống đấu tranh bất khuất; đoàn kết, chăm chỉ học tập và rèn luyện để xây dựng đất nước", ["Chỉ cần chờ người khác lo việc nước", "Không cần giữ gìn bản sắc dân tộc", "Chỉ lo việc riêng của mình"]],
+["Từ chiến thắng Bạch Đằng năm 938, bài học của bản thân em là:", "Tự hào, biết ơn sự hi sinh anh dũng của cha ông; quyết tâm chăm ngoan, học giỏi, rèn luyện đạo đức để xây dựng và bảo vệ Tổ quốc", ["Không cần quan tâm đến lịch sử", "Chỉ cần chơi giỏi là đủ", "Quên đi công lao của cha ông"]]
+]);
+D("su", "Địa lí: thiên tai và bảo vệ tài nguyên", [
+["Vì sao nước ta hay xảy ra bão mạnh, mưa lớn?", "Nước ta nằm trong khu vực khí hậu nhiệt đới gió mùa, thường chịu ảnh hưởng của bão và áp thấp nhiệt đới", ["Nước ta nằm ở vùng khí hậu khô hạn quanh năm", "Nước ta không có biển", "Nước ta nằm ở vùng băng giá"]],
+["Vì sao mưa lớn dễ gây lũ lụt và sạt lở đất ở nước ta?", "Địa hình đồi núi nhiều, dốc, sông ngòi ngắn và dày nên khi mưa lớn nước chảy nhanh", ["Địa hình bằng phẳng, rộng lớn", "Nước ta có rất ít sông ngòi", "Nước ta ít khi có mưa"]],
+["Việc làm nào phù hợp với học sinh để góp phần phòng, chống thiên tai, bảo vệ tài nguyên thiên nhiên ở địa phương?", "Tích cực trồng và chăm sóc cây xanh; tiết kiệm điện, nước; không xả rác bừa bãi làm nghẽn cống rãnh", ["Chặt phá cây để lấy gỗ", "Xả rác xuống sông, hồ", "Dùng nước thật nhiều"]],
+["Việc nào em nên làm để bảo vệ sông, hồ?", "Dùng nước tiết kiệm, không vứt rác xuống sông hồ, nhắc người thân và bạn bè giữ gìn vệ sinh nguồn nước", ["Xả rác thải ra sông, hồ", "Xả nước thải chưa xử lí xuống hồ", "Dùng nước thật nhiều không cần tiết kiệm"]]
+]);
+D("su", "Nối nhân vật – sự kiện", [
+["Nhân vật hoặc sự kiện nào gắn với việc quyết định dời đô từ Hoa Lư về Đại La và đổi tên thành Thăng Long (năm 1010)?", "Vua Lý Thái Tổ", ["Chiếu dời đô", "Nguyên phi Ỷ Lan", "Lý Thường Kiệt"]],
+["Văn kiện nào thể hiện tầm nhìn sáng suốt của nhà vua, khẳng định Thăng Long là nơi hội tụ để đất nước phát triển thịnh vượng?", "Chiếu dời đô", ["Vua Lý Thái Tổ", "Nguyên phi Ỷ Lan", "Lý Thường Kiệt"]],
+["Nhân vật nào là người phụ nữ có nhiều công lao giúp vua trị nước, chăm lo đời sống nhân dân?", "Nguyên phi Ỷ Lan", ["Lý Thường Kiệt", "Vua Lý Thái Tổ", "Chiếu dời đô"]],
+["Nhân vật nào lãnh đạo cuộc kháng chiến chống quân Tống, cho lập phòng tuyến trên sông Như Nguyệt?", "Lý Thường Kiệt", ["Nguyên phi Ỷ Lan", "Vua Lý Thái Tổ", "Chiếu dời đô"]]
+]);
+
+/* ---------- CÔNG NGHỆ ---------- */
+D("cn", "Thiết kế sản phẩm", [
+["Khi thiết kế sản phẩm, công việc cần thực hiện đầu tiên là gì?", "Tìm hiểu nhu cầu sử dụng sản phẩm", ["Làm sản phẩm mẫu", "Vẽ phác thảo", "Đánh giá sản phẩm"]],
+["Hoạt động thiết kế sản phẩm có vai trò gì?", "Tạo ra sản phẩm mới đáp ứng tốt hơn nhu cầu sử dụng, mang lại tiện ích, tính thẩm mĩ và nâng cao chất lượng đời sống", ["Làm sản phẩm khó sử dụng hơn", "Làm tăng rác thải", "Không có vai trò gì"]],
+["Quy trình thiết kế một sản phẩm công nghệ gồm mấy bước chính?", "4 bước", ["3 bước", "5 bước", "6 bước"]],
+["Bước thứ nhất của quy trình thiết kế sản phẩm là:", "Hình thành ý tưởng về sản phẩm", ["Vẽ phác thảo", "Làm sản phẩm mẫu", "Đánh giá và hoàn thiện sản phẩm"]],
+["Bước thứ hai của quy trình thiết kế sản phẩm là:", "Vẽ phác thảo (và chọn vật liệu, dụng cụ)", ["Hình thành ý tưởng", "Làm sản phẩm mẫu", "Đánh giá và hoàn thiện sản phẩm"]],
+["Bước thứ ba của quy trình thiết kế sản phẩm là:", "Làm sản phẩm mẫu", ["Hình thành ý tưởng", "Vẽ phác thảo", "Đánh giá và hoàn thiện sản phẩm"]],
+["Bước cuối cùng của quy trình thiết kế sản phẩm là:", "Đánh giá và hoàn thiện sản phẩm", ["Hình thành ý tưởng", "Vẽ phác thảo", "Làm sản phẩm mẫu"]],
+["Thứ tự đúng của quy trình thiết kế sản phẩm là:", "Hình thành ý tưởng → Vẽ phác thảo → Làm sản phẩm mẫu → Đánh giá và hoàn thiện", ["Vẽ phác thảo → Hình thành ý tưởng → Làm sản phẩm mẫu → Đánh giá và hoàn thiện", "Làm sản phẩm mẫu → Vẽ phác thảo → Hình thành ý tưởng → Đánh giá và hoàn thiện", "Hình thành ý tưởng → Làm sản phẩm mẫu → Vẽ phác thảo → Đánh giá và hoàn thiện"]]
+]);
+D("cn", "Sáng chế và nhà sáng chế", [
+["Sáng chế có vai trò gì?", "Tạo ra sản phẩm mới, cải tiến sản phẩm, thúc đẩy công nghệ phát triển, nâng cao chất lượng cuộc sống và năng suất lao động", ["Làm công nghệ chậm phát triển", "Làm giảm năng suất lao động", "Chỉ để trang trí"]],
+["Để trở thành nhà sáng chế, con người cần có những phẩm chất nào?", "Chăm chỉ học tập, ham tìm tòi, có óc quan sát, tò mò khoa học, sáng tạo, kiên trì và nhẫn nại", ["Lười suy nghĩ, ngại khó", "Chỉ cần may mắn", "Không cần học tập"]],
+["Nhà sáng chế Giêm Oát (James Watt) đã sáng chế ra gì?", "Động cơ hơi nước (máy hơi nước), năm 1784", ["Điện thoại, năm 1876", "Bóng đèn điện sợi đốt, năm 1879", "Máy bay, năm 1903"]],
+["Nhà sáng chế A-lếch-xan-đơ Gra-ham Beo (Alexander Graham Bell) đã phát minh ra gì?", "Chiếc điện thoại liên lạc đầu tiên, năm 1876", ["Động cơ hơi nước, năm 1784", "Bóng đèn điện sợi đốt, năm 1879", "Xe ô tô đầu tiên"]],
+["Nhà sáng chế Các Ben (Karl Benz) đã chế tạo ra gì?", "Chiếc xe ô tô đầu tiên trên thế giới", ["Chiếc máy bay đầu tiên", "Chiếc điện thoại đầu tiên", "Chiếc tủ lạnh đầu tiên"]],
+["Nhà sáng chế Tô-mát Ê-đi-xơn (Thomas Edison) đã tạo ra gì?", "Bóng đèn điện sợi đốt tiêu biểu trong lịch sử, năm 1879", ["Động cơ hơi nước, năm 1784", "Điện thoại, năm 1876", "Máy tính điện tử, năm 1946"]],
+["Hai anh em nhà Rai (Wright) đã sáng chế và thử nghiệm thành công gì vào năm 1903?", "Chiếc máy bay đầu tiên", ["Chiếc xe ô tô đầu tiên", "Bóng đèn điện sợi đốt", "Chiếc điện thoại đầu tiên"]],
+["Chiếc máy tính điện tử đầu tiên ENIAC được hoàn thành vào năm nào, ở đâu?", "Năm 1946 tại Hoa Kỳ", ["Năm 1876 tại Anh", "Năm 1903 tại Pháp", "Năm 1784 tại Đức"]],
+["Phát minh nào gắn với năm 1876?", "Điện thoại", ["Động cơ hơi nước", "Bóng đèn điện sợi đốt", "Máy bay"]],
+["Phát minh nào gắn với năm 1879?", "Bóng đèn điện sợi đốt", ["Điện thoại", "Máy bay", "Động cơ hơi nước"]],
+["Phát minh nào gắn với năm 1784?", "Động cơ hơi nước (máy hơi nước)", ["Điện thoại", "Máy bay", "Bóng đèn điện sợi đốt"]],
+["Ai là người đã phát minh ra chiếc điện thoại liên lạc đầu tiên?", "Gra-ham Beo", ["Giêm Oát", "Ê-đi-xơn", "Các Ben"]],
+ts("Giêm Oát là người đã phát minh ra chiếc điện thoại liên lạc đầu tiên vào năm 1876.", false, "Sai: Giêm Oát sáng chế động cơ hơi nước (1784); người phát minh điện thoại là Gra-ham Beo (1876)."),
+ts("Tô-mát Ê-đi-xơn là nhà sáng chế nổi tiếng đã tạo ra bóng đèn sợi đốt tiêu biểu trong lịch sử.", true, "Đúng: Ê-đi-xơn tạo ra bóng đèn điện sợi đốt tiêu biểu vào năm 1879."),
+ts("Hai anh em nhà Rai là những người đã sáng chế và thử nghiệm thành công chiếc máy bay đầu tiên.", true, "Đúng: năm 1903 hai anh em nhà Rai thử nghiệm thành công chiếc máy bay đầu tiên."),
+ts("Chiếc máy tính điện tử đầu tiên ENIAC được hoàn thành vào năm 1946 tại Hoa Kỳ.", true, "Đúng: ENIAC hoàn thành năm 1946 tại Hoa Kỳ.")
+]);
+D("cn", "Sản phẩm công nghệ trong đời sống", [
+["Tủ lạnh là sản phẩm công nghệ có vai trò gì?", "Bảo quản thực phẩm ở nhiệt độ thấp, giúp kéo dài thời gian sử dụng", ["Giặt quần áo", "Chiếu sáng", "Gọi điện thoại"]],
+["Máy tính điện tử là sản phẩm công nghệ có vai trò gì?", "Hỗ trợ việc học tập, làm việc và tìm kiếm thông tin", ["Bảo quản thực phẩm", "Làm nóng thức ăn", "Giặt quần áo"]],
+["Nhóm nào gồm toàn sản phẩm công nghệ phục vụ sinh hoạt hằng ngày trong gia đình?", "Tủ lạnh, máy giặt, lò vi sóng, đèn học", ["Quạt giấy, cái cuốc, cây chổi tre, giỏ mây", "Bàn ghế gỗ, cái cuốc, quạt giấy, giỏ mây", "Cái cuốc, cây chổi tre, bàn ghế gỗ, quạt giấy"]],
+["Sản phẩm nào dưới đây KHÔNG phải là thiết bị điện tử hiện đại chạy bằng điện?", "Quạt giấy", ["Tủ lạnh", "Máy giặt", "Lò vi sóng"]],
+["Nhóm nào gồm các đồ dùng thủ công truyền thống, không phải thiết bị điện tử hiện đại chạy bằng điện?", "Quạt giấy, bàn ghế gỗ, cái cuốc, cây chổi tre, giỏ mây đan", ["Tủ lạnh, máy giặt, lò vi sóng, đèn học", "Máy tính, điện thoại, tủ lạnh", "Máy giặt, quạt điện, lò vi sóng"]],
+ts("Quạt giấy và bàn ghế gỗ là các thiết bị điện tử hiện đại để chế biến thực phẩm.", false, "Sai: quạt giấy và bàn ghế gỗ là đồ dùng thủ công truyền thống, không chạy bằng điện."),
+ts("Việc sử dụng sản phẩm công nghệ hợp lí giúp giảm sức lao động và tiết kiệm thời gian.", true, "Đúng: dùng công nghệ hợp lí giúp giảm sức lao động, tiết kiệm thời gian."),
+ts("Tủ lạnh, máy giặt, lò vi sóng, đèn học là những sản phẩm công nghệ phục vụ sinh hoạt hằng ngày trong gia đình.", true, "Đúng: đây là các sản phẩm công nghệ quen thuộc trong gia đình."),
+ts("Cái cuốc, cây chổi tre, giỏ mây đan thủ công truyền thống là các đồ dùng công nghệ hiện đại chạy bằng điện.", false, "Sai: đây là đồ dùng thủ công truyền thống, không chạy bằng điện.")
+]);
+D("cn", "Sử dụng công nghệ an toàn, lành mạnh", [
+["Lợi ích của điện thoại đối với đời sống con người là:", "Liên lạc nhanh chóng, thuận tiện với người thân, bạn bè; hỗ trợ học tập, tra cứu thông tin và giải trí lành mạnh", ["Làm mỏi mắt, cận thị", "Gây nghiện, xao nhãng học tập", "Làm hạn chế giao tiếp trực tiếp"]],
+["Tác hại của việc sử dụng điện thoại liên tục trong thời gian dài hoặc không đúng cách là:", "Mỏi mắt, cận thị, đau mỏi cổ vai gáy, cong vẹo cột sống, mất ngủ, dễ nghiện, xao nhãng học tập", ["Giúp mắt sáng hơn", "Giúp ngủ ngon hơn", "Giúp tăng khả năng tập trung"]],
+["Vì sao công nghệ giúp nâng cao năng suất lao động?", "Nhờ máy móc, thiết bị hiện đại giúp con người làm việc nhanh chóng, chính xác và tiết kiệm sức lực", ["Vì công nghệ làm việc chậm hơn", "Vì công nghệ khiến con người tốn sức hơn", "Vì công nghệ không giúp được gì"]],
+["Ví dụ thực tế cho việc công nghệ nâng cao năng suất lao động là:", "Máy gặt đập liên hợp giúp thu hoạch lúa nhanh gấp hàng chục lần gặt thủ công", ["Chơi game nhiều giờ liên tục", "Xem video đến khuya", "Để điện thoại sát mắt"]],
+["Công nghệ có vai trò gì trong việc học tập?", "Giúp em tìm kiếm tài liệu, học trực tuyến, làm bài tập sinh động và tiết kiệm thời gian hơn", ["Làm em xao nhãng việc học", "Khiến em không cần học nữa", "Chỉ dùng để giải trí"]],
+["Hành vi nào là sử dụng công nghệ ĐÚNG cách?", "Tắt máy tính, đèn, quạt sau khi dùng xong", ["Vừa sạc pin vừa sử dụng điện thoại", "Chơi game hoặc xem video quá nhiều giờ liên tục", "Sử dụng thiết bị điện khi tay đang ướt"]],
+["Hành vi nào là sử dụng công nghệ CHƯA đúng cách?", "Vừa sạc pin vừa sử dụng điện thoại", ["Ngồi học đúng tư thế, đủ ánh sáng", "Giữ khoảng cách mắt hợp lí", "Tra cứu tài liệu học tập"]],
+["Hành vi nào là sử dụng công nghệ ĐÚNG cách?", "Ngồi học đúng tư thế, đủ ánh sáng, giữ khoảng cách mắt hợp lí", ["Để máy tính hoặc điện thoại sát mắt", "Chơi game liên tục nhiều giờ", "Phụ thuộc vào máy tính mà lười tính toán"]],
+["Mặt trái của việc lạm dụng công nghệ là:", "Lệ thuộc vào công nghệ, giảm tư duy sáng tạo, ảnh hưởng sức khỏe, hạn chế giao tiếp trực tiếp, mất an toàn thông tin cá nhân, gây ô nhiễm do rác thải điện tử", ["Giúp con người sáng tạo hơn", "Giúp gắn kết gia đình hơn", "Giúp bảo vệ môi trường tốt hơn"]],
+["Lứa tuổi học sinh nên sử dụng thiết bị công nghệ khoảng bao lâu mỗi ngày?", "Dưới 1 – 2 giờ mỗi ngày, ưu tiên việc học tập và vận động thể chất", ["Trên 5 giờ mỗi ngày", "Cả ngày", "Không cần giới hạn"]]
+]);
+D("cn", "Số điện thoại khẩn cấp", [
+["Khi ở nhà một mình, em phát hiện khói lửa bùng lên nguy hiểm ở bếp. Em gọi số khẩn cấp nào?", "114 (Cảnh sát Phòng cháy chữa cháy)", ["113", "115", "112"]],
+["Số điện thoại cấp cứu y tế là:", "115", ["113", "114", "111"]],
+["Số điện thoại của lực lượng cứu hỏa khẩn cấp là:", "114", ["113", "115", "116"]],
+["Khi gọi 114 báo cháy, em cần nói gì?", "Giữ bình tĩnh, báo rõ họ tên, địa chỉ nhà chính xác và tình hình đám cháy", ["Cúp máy ngay", "Chạy vào dập lửa một mình", "Chỉ nói “cứu tôi” rồi cúp máy"]],
+["Khi bà đột ngột bị choáng, ngất xỉu, em cần gọi ngay đến số nào để nhờ cứu trợ y tế?", "115", ["113", "114", "119"]],
+["Khi gọi 115, em cần cung cấp những thông tin nào?", "Xưng tên, đọc chính xác địa chỉ nhà (số nhà, đường, phường/xã), mô tả ngắn gọn tình trạng bà bị ngất xỉu, bất tỉnh", ["Chỉ nói “cứu tôi”", "Không cần nói địa chỉ", "Gọi rồi cúp máy ngay"]],
+["Sau khi gọi 115 cho bà bị ngất, em nên làm gì tiếp theo?", "Lập tức gọi điện cho ba mẹ hoặc người thân báo sự việc, hoặc gọi hàng xóm sang hỗ trợ chăm sóc bà trong lúc chờ xe cấp cứu", ["Bỏ đi chơi", "Chờ một mình mà không báo ai", "Tự ý cho bà uống thuốc lạ"]],
+["Em thấy khói, lửa bốc lên từ nhà hàng xóm. Sau khi báo 114, việc cần làm tiếp để đảm bảo an toàn là:", "Báo cho người thân và hô hoán để hàng xóm biết cùng hỗ trợ; di chuyển đến nơi an toàn, thoáng khí, tuyệt đối không tự ý chạy vào khu vực đang cháy", ["Tự chạy vào dập lửa", "Trốn trong phòng và đóng kín cửa", "Đứng xem gần đám cháy"]]
+]);
+
+var DOC_PARTS = {khoa: ["khoa"], su: ["su"], cn: ["cn"], doc: ["khoa", "su", "cn"]};
+function buildDoc(part) {
+  var out = [];
+  DOC_PARTS[part].forEach(function (sj) {
+    var pool = shuffle(DOC[sj]).slice(0, 50);
+    pool.forEach(function (x) {
+      var isTF = x.ans === "Đúng" || x.ans === "Sai";
+      var words = x.ans.split(" ").slice(0, 3).join(" ");
+      out.push({subj: sj, topic: x.topic, q: x.q, opts: isTF ? TF.slice() : [x.ans].concat(x.wr), ans: x.ans,
+        h1: "Nhớ lại phần “" + x.topic + "” trong đề cương ôn tập.",
+        h2: isTF ? "Đối chiếu từng chi tiết của câu với nội dung trong đề cương." : "Đáp án bắt đầu bằng: “" + words + "…”",
+        sol: x.sol || "Đáp án đúng: “" + x.ans + "”. Đây là kiến thức trong đề cương ôn tập, phần “" + x.topic + "”.", say: null});
+    });
+  });
+  return out;
+}
+//DOC-END
+
+
 
 
 
 /* ================= ỨNG DỤNG ================= */
 var STORE_KEY = "luyen-tap-moi-ngay-v1";
-var SUBJ = {toan: "Toán", viet: "Tiếng Việt", anh: "Tiếng Anh"};
+var SUBJ = {toan: "Toán", viet: "Tiếng Việt", anh: "Tiếng Anh", khoa: "Khoa học", su: "Lịch sử – Địa lí", cn: "Công nghệ"};
+var ALLSUBJ = ["toan", "viet", "anh", "khoa", "su", "cn"];
 var ORDER = ["toan", "viet", "anh"];
 var PER_SUBJ = 5, MAX_SCORE = 30, LISTEN_EXTRA = 15;
 var storageOK = true;
@@ -2423,8 +2672,23 @@ function englishCard(g) {
     last.length ? el("p", {class: "muted", style: "font-size:.85rem;margin:10px 0 0", text: "Gần đây: " + last.join(" · ")}) : null);
 }
 
+function docCard() {
+  var last = (store.rev || []).filter(function (r) { return DOC_PARTS[r.part]; }).slice(-3).reverse().map(function (r) { return RV_PART[r.part].split(" ").slice(2, -2).join(" ") + " " + r.score + "/" + r.max; });
+  return el("section", {class: "card"},
+    el("h3", {text: "Ôn tập theo đề cương học kỳ I · Lớp 5"}),
+    el("p", {class: "muted", style: "margin:0 0 10px;font-size:.92rem",
+      text: "Bám tờ đề cương của lớp: Khoa học, Lịch sử – Địa lí, Công nghệ. Mỗi bộ 50 câu bốc ngẫu nhiên từ ngân hàng hơn 50 câu mỗi môn (có câu Đúng/Sai, điền từ, nối nhân vật – sự kiện). Có giải thích sau mỗi câu."}),
+    el("div", {class: "row"},
+      el("button", {type: "button", class: "btn primary", text: "Khoa học 50 câu", onclick: function () { startReview("khoa", "5"); }}),
+      el("button", {type: "button", class: "btn primary", text: "Lịch sử – Địa lí 50 câu", onclick: function () { startReview("su", "5"); }}),
+      el("button", {type: "button", class: "btn primary", text: "Công nghệ 50 câu", onclick: function () { startReview("cn", "5"); }})),
+    el("div", {style: "height:8px"}),
+    el("button", {type: "button", class: "btn", style: "width:100%", text: "Cả 3 môn (150 câu)", onclick: function () { startReview("doc", "5"); }}),
+    last.length ? el("p", {class: "muted", style: "font-size:.85rem;margin:10px 0 0", text: "Gần đây: " + last.join(" · ")}) : null);
+}
+
 function reviewCard() {
-  var last = (store.rev || []).filter(function (r) { return (r.grade || "5") === "5" && r.part !== "anh"; }).slice(-3).reverse().map(function (r) { return RV_PART[r.part].split(" (")[0] + ": " + r.score + "/" + r.max; });
+  var last = (store.rev || []).filter(function (r) { return (r.grade || "5") === "5" && ["all", "toan", "viet"].indexOf(r.part) >= 0; }).slice(-3).reverse().map(function (r) { return RV_PART[r.part].split(" (")[0] + ": " + r.score + "/" + r.max; });
   return el("section", {class: "card"},
     el("h3", {text: "Bộ ôn tập · Học kỳ I (100 câu mỗi môn)"}),
     el("p", {class: "muted", style: "margin:0 0 10px;font-size:.92rem",
@@ -2493,6 +2757,7 @@ function renderHome() {
       el("div", {style: "height:12px"}),
       el("button", {type: "button", class: "btn primary big", id: "startbtn", text: "Bắt đầu làm bài",
         onclick: function () { startRun(g, ui.topicIdx >= 0 ? opts[ui.topicIdx] : null); }})),
+    g === "5" ? docCard() : null,
     g === "5" ? examCard() : null,
     g === "5" ? reviewCard() : null,
     englishCard(g),
@@ -2504,7 +2769,7 @@ function renderHome() {
       el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
         text: "Đề được sinh ngẫu nhiên từ ngân hàng câu hỏi theo chương trình học kỳ I; thiết bị ghi nhớ các câu đã ra để hạn chế lặp lại. Chọn “Trọng tâm ôn tập” để cả 5 câu của một môn tập trung vào một dạng bài. Điểm lưu trên chính thiết bị và trình duyệt này, không đồng bộ giữa các thiết bị."})),
     el("p", {class: "muted", style: "font-size:.8rem;text-align:center;margin:4px 0 0"},
-      "Phiên bản 20/12/2026 (+ đề thi thử Hà Nội) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
+      "Phiên bản 21/12/2026 (+ ôn tập Khoa học, Sử – Địa, Công nghệ) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
   ]);
 }
 
@@ -2520,10 +2785,10 @@ function startRun(g, topicSel) {
 
 function startReview(part, g) {
   g = g || "5";
-  var G = GRADES[g], list = (part === "anh" ? buildEnglish(g) : buildReview(part)).map(function (q) {
+  var G = GRADES[g], isDoc = !!DOC_PARTS[part], list = (isDoc ? buildDoc(part) : part === "anh" ? buildEnglish(g) : buildReview(part)).map(function (q) {
     return {subj: q.subj, q: q.q, opts: q.opts ? shuffle(q.opts) : null, ans: q.ans, h1: q.h1, h2: q.h2, sol: q.sol, say: q.say || null, topic: q.topic};
   });
-  run = {grade: g, review: part, list: list, i: 0, results: [], times: G.times};
+  run = {grade: g, review: part, list: list, i: 0, results: [], times: isDoc ? {khoa: 60, su: 60, cn: 60} : G.times};
   startQuestion();
 }
 
@@ -3222,7 +3487,7 @@ function comment(score) {
 
 function finishRun() {
   stopTimer(); stopSpeak();
-  var per = {toan: 0, viet: 0, anh: 0}, total = 0;
+  var per = {toan: 0, viet: 0, anh: 0, khoa: 0, su: 0, cn: 0}, total = 0;
   run.results.forEach(function (r) { per[r.subj] += r.pts; total += r.pts; });
   if (run.review) {          // bộ ôn tập: lưu riêng, không tính vào điểm ngày / chuỗi ngày
     if (!store.rev) store.rev = [];
@@ -3241,7 +3506,7 @@ function finishRun() {
   renderResult(total, per);
 }
 
-var RV_PART = {all: "Ôn tập 200 câu (Toán + Tiếng Việt)", toan: "Ôn tập Toán 100 câu", viet: "Ôn tập Tiếng Việt 100 câu", anh: "Ôn tập Tiếng Anh 100 câu"};
+var RV_PART = {all: "Ôn tập 200 câu (Toán + Tiếng Việt)", toan: "Ôn tập Toán 100 câu", viet: "Ôn tập Tiếng Việt 100 câu", anh: "Ôn tập Tiếng Anh 100 câu", khoa: "Ôn tập Khoa học 50 câu", su: "Ôn tập Lịch sử – Địa lí 50 câu", cn: "Ôn tập Công nghệ 50 câu", doc: "Ôn tập đề cương 150 câu"};
 
 function writeCard() {
   var w = pick(WRITE5);
@@ -3253,9 +3518,9 @@ function writeCard() {
 function renderResult(total, per) {
   ui.screen = "result";
   document.body.setAttribute("data-grade", run.grade);
-  var bars = el("div"), maxAll = run.list.length * 2, cnt = {toan: 0, viet: 0, anh: 0};
+  var bars = el("div"), maxAll = run.list.length * 2, cnt = {toan: 0, viet: 0, anh: 0, khoa: 0, su: 0, cn: 0};
   run.list.forEach(function (q) { cnt[q.subj]++; });
-  ORDER.forEach(function (s) {
+  ALLSUBJ.forEach(function (s) {
     if (!cnt[s]) return;
     var mx = cnt[s] * 2;
     bars.appendChild(el("div", {class: "hbar"},

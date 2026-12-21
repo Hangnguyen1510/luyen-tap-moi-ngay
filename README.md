@@ -147,3 +147,8 @@ GitHub Pages: tạo repo công khai, tải `index.html` lên, vào Settings > Pa
 - Thẻ "Đề thi thử Hà Nội · Tiếng Việt lớp 5" trên trang chủ lớp 5: bài đọc "Làng mộc Chàng Sơn", 10 câu (trắc nghiệm, Đúng/Sai, nối từ đồng nghĩa, nghĩa gốc – nghĩa chuyển, câu tự luận) và phần Viết (chọn 1 trong 2 đề). Đồng hồ 60 phút (chỉ nhắc, không khóa bài). Bài làm tự lưu, tải lại trang vẫn làm tiếp được.
 - Nộp bài: máy chấm 14 ý có đáp án cố định và giải thích từng ý; câu 5, câu 10 và bài viết hiển thị gợi ý bài làm và tiêu chí tự chấm. Đề không công bố thang điểm nên chỉ đếm số ý đúng.
 - Nội dung chép từ ảnh đề; đoạn 3 của bài đọc bị che một phần trong ảnh (đánh dấu […]) — cần đối chiếu đề giấy.
+
+### 7.6 Ôn tập theo đề cương lớp 5 – Khoa học, Lịch sử – Địa lí, Công nghệ (21/12/2026)
+- Thẻ "Ôn tập theo đề cương học kỳ I" trên trang chủ lớp 5: mỗi môn 50 câu (bốc ngẫu nhiên từ ngân hàng 61 câu Khoa học, 58 câu Lịch sử – Địa lí, 51 câu Công nghệ) và nút "Cả 3 môn (150 câu)". Điểm lưu riêng, không tính vào điểm hằng ngày.
+- Nội dung chép và chuyển thành câu hỏi trắc nghiệm / Đúng–Sai / điền từ / nối từ tờ đề cương (đáp án theo phần trả lời trong đề cương, không theo nét bút làm bài của học sinh). Mỗi câu có gợi ý và giải thích.
+- Mục "thời kì Pháp thuộc – dựng bia chủ quyền, lập đơn vị hành chính" (đề cương câu 12 môn Sử – Địa) suy ra từ ngữ cảnh, cần giáo viên xác nhận.
