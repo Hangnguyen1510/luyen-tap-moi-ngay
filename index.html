@@ -2999,7 +2999,7 @@ function renderHome() {
       el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
         text: "Đề được sinh ngẫu nhiên từ ngân hàng câu hỏi theo chương trình học kỳ I; thiết bị ghi nhớ các câu đã ra để hạn chế lặp lại. Chọn “Trọng tâm ôn tập” để cả 5 câu của một môn tập trung vào một dạng bài. Điểm lưu trên chính thiết bị và trình duyệt này, không đồng bộ giữa các thiết bị."})),
     el("p", {class: "muted", style: "font-size:.8rem;text-align:center;margin:4px 0 0"},
-      "Phiên bản 22/12/2026 (+ câu trả lời ngắn Khoa học, Sử – Địa, Công nghệ) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
+      "Phiên bản 22/12/2026 (+ câu trả lời ngắn, Sudoku đề in Câu 086) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
   ]);
 }
 
@@ -3247,7 +3247,18 @@ var SDK_LEVELS = [
   {id: "h9",  name: "Khó · 9×9",          n: 9, br: 3, bc: 3, clues: 28, note: "Ít gợi ý, cần tập trung"},
   {id: "x9",  name: "Rất khó · 9×9",      n: 9, br: 3, bc: 3, clues: 24, note: "Dành cho cao thủ"}
 ];
-function sdkLevel(id) { for (var i = 0; i < SDK_LEVELS.length; i++) if (SDK_LEVELS[i].id === id) return SDK_LEVELS[i]; return SDK_LEVELS[0]; }
+/* Đề in sẵn (chép từ phiếu giấy). puz: 81 ký tự, 0 = ô trống; hand: các ô bé đã viết tay (vị trí → số) */
+var SDK_PRINTED = [
+  {id: "c086", name: "Câu 086 · Level 3 – Trung bình", n: 9, br: 3, bc: 3, clues: 30, note: "Đề in · 30 số gợi ý · kỹ thuật ô khóa / bộ đôi",
+   puz: "073098002800120700600000000960500034050000000384010000005007040000960005406050300",
+   hand: {0: 5, 10: 4, 11: 9, 32: 2, 63: 7, 65: 8, 68: 4, 77: 1}}
+];
+function sdkLevel(id) {
+  var i;
+  for (i = 0; i < SDK_LEVELS.length; i++) if (SDK_LEVELS[i].id === id) return SDK_LEVELS[i];
+  for (i = 0; i < SDK_PRINTED.length; i++) if (SDK_PRINTED[i].id === id) return SDK_PRINTED[i];
+  return SDK_LEVELS[0];
+}
 
 function sdkCands(L, grid, i) {          // trả về mảng số có thể điền vào ô i
   var n = L.n, r = (i / n) | 0, c = i % n, used = {}, k, out = [];
@@ -3336,13 +3347,33 @@ function renderSudokuMenu() {
       el("h3", {text: "Ván đang chơi dở"}),
       el("p", {class: "muted", text: sdkLevel(g.level).name + " · đã chơi " + sdkFmt(g.secs)}),
       el("button", {type: "button", class: "btn primary big", text: "Chơi tiếp", onclick: function () { sdkResume(); }})) : null,
+    el("section", {class: "card"}, el("h3", {text: "Đề in sẵn"}),
+      el("p", {class: "muted", style: "margin:0 0 8px;font-size:.9rem", text: "Đề chép từ phiếu giấy của bé, luôn có đúng một đáp án."}),
+      SDK_PRINTED.map ? (function () {
+        var box = el("div");
+        SDK_PRINTED.forEach(function (P) {
+          var b = sdkStore.best[P.id];
+          box.appendChild(el("p", {style: "margin:6px 0;font-weight:600", text: P.name}));
+          box.appendChild(el("p", {class: "muted", style: "margin:0 0 8px;font-size:.88rem", text: P.note + (b ? " · kỷ lục " + sdkFmt(b) : "")}));
+          box.appendChild(el("div", {class: "row"},
+            el("button", {type: "button", class: "btn primary", id: "pr-" + P.id + "-fresh", text: "Làm từ đầu", onclick: function () { sdkStart(P.id, false); }}),
+            el("button", {type: "button", class: "btn", id: "pr-" + P.id + "-hand", text: "Tiếp tục phần bé đã viết", onclick: function () { sdkStart(P.id, true); }})));
+        });
+        return box;
+      })() : null),
     el("section", {class: "card"}, el("h3", {text: "Chọn cấp độ để bắt đầu ván mới"}), list,
       el("p", {class: "muted", style: "font-size:.85rem;margin-bottom:0",
         text: "Mỗi ván là một đề mới, luôn có đúng một đáp án. Cấp độ càng cao thì càng ít ô được cho sẵn."}))
   ]);
 }
-function sdkStart(levelId) {
-  var L = sdkLevel(levelId), gen = sdkGenerate(levelId), N = L.n * L.n, cur = gen.puz.slice(), notes = [];
+function sdkStart(levelId, withHand) {
+  var L = sdkLevel(levelId), N = L.n * L.n, gen, cur, notes = [];
+  if (L.puz) {            // đề in sẵn
+    var pz = L.puz.split("").map(Number);
+    gen = {puz: pz, sol: sdkSolve(L, pz.slice(), 1, false).grid};
+    cur = pz.slice();
+    if (withHand) Object.keys(L.hand || {}).forEach(function (k) { cur[+k] = L.hand[k]; });
+  } else { gen = sdkGenerate(levelId); cur = gen.puz.slice(); }
   for (var i = 0; i < N; i++) notes.push([]);
   sdk = {level: levelId, puz: gen.puz, sol: gen.sol, cur: cur, notes: notes, secs: 0, hints: 0, done: false,
          sel: -1, noteMode: false, checked: false, tid: null};
@@ -3834,6 +3865,7 @@ function renderResult(total, per) {
 
 /* ================= KHỞI ĐỘNG ================= */
 loadStore();
+sdkLoad();
 renderHome();
 </script>
 </body>

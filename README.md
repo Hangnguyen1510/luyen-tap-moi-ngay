@@ -159,3 +159,7 @@ GitHub Pages: tạo repo công khai, tải `index.html` lên, vào Settings > Pa
 - Máy chỉ **gợi ý** mức điểm theo nhóm từ khóa (không dấu, so khớp theo từ); câu mở (không có từ khóa) để bé tự đối chiếu.
 - Đáp án mẫu bám nội dung đề cương; điểm lưu riêng trong `store.rev`.
 - Bổ sung Khoa học tự luận 50 câu và nút "Cả 3 môn tự luận (150 câu)".
+
+### 7.8 Sudoku đề in sẵn
+- Mục "Đề in sẵn" trong tab Sudoku (`SDK_PRINTED`): Câu 086 – Level 3 Trung bình (30 số gợi ý, nghiệm duy nhất). Có 2 nút: "Làm từ đầu" và "Tiếp tục phần bé đã viết" (8 ô bé đã điền tay, đều đúng).
+- Sửa lỗi: ván đang chơi dở và kỷ lục Sudoku nay được nạp lại khi mở lại trang (`sdkLoad()` trước đây chưa được gọi).
