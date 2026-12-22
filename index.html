@@ -2519,7 +2519,7 @@ function buildDoc(part) {
 //SHORT-START
 /* ===== CÂU TRẢ LỜI NGẮN (tự luận ngắn) · Lịch sử – Địa lí & Công nghệ · lớp 5 HK I =====
    Mỗi mục: [câu hỏi, đáp án mẫu, [nhóm từ khóa]]. Máy chỉ GỢI Ý điểm theo từ khóa; bé/phụ huynh tự xác nhận. */
-var SHORT = {su: [], cn: []};
+var SHORT = {khoa: [], su: [], cn: []};
 function T(subj, topic, arr) { arr.forEach(function (x) { SHORT[subj].push({topic: topic, q: x[0], ans: x[1], kw: x[2] || [], sol: x[3] || null}); }); }
 
 T("su", "Nhà nước Văn Lang, Âu Lạc", [
@@ -2652,7 +2652,76 @@ T("cn", "Số điện thoại khẩn cấp", [
 ["Vì sao em cần thuộc các số điện thoại khẩn cấp?", "Để kịp thời gọi cứu giúp khi có cháy hoặc người bị nạn, giảm thiệt hại về người và tài sản.", [["kip thoi", "nhanh", "cuu"], ["thiet hai", "an toan", "tinh mang", "tai san"]]]
 ]);
 
-var SHORT_PARTS = {su_tl: ["su"], cn_tl: ["cn"], tl: ["su", "cn"]};
+T("khoa", "Đất và cây trồng", [
+["Đất có vai trò gì đối với cây trồng?", "Giúp cây đứng vững và cung cấp cho cây chất khoáng, mùn, nước và không khí.", [["dung vung"], ["khoang", "mun", "dinh duong"], ["nuoc"], ["khong khi"]]],
+["Chất khoáng và mùn trong đất có vai trò gì?", "Cung cấp chất dinh dưỡng giúp cây sinh trưởng và phát triển tốt.", [["dinh duong", "nuoi"], ["sinh truong", "phat trien", "lon"]]],
+["Đất gồm những thành phần chính nào?", "Gồm chất khoáng, mùn, nước và không khí.", [["khoang"], ["mun"], ["nuoc"], ["khong khi"]]],
+["Vì sao đất tơi xốp giúp cây phát triển tốt?", "Vì rễ dễ cắm sâu và lan rộng, đất thoáng khí và giữ được nước cho cây.", [["re"], ["thoang", "khong khi"], ["nuoc"]]],
+["Vì sao cây trồng ở đất cằn cỗi thường kém phát triển?", "Vì đất thiếu chất khoáng và mùn nên cây không đủ dinh dưỡng, chậm lớn, còi cọc.", [["thieu", "ngheo", "can coi"], ["khoang", "mun", "dinh duong"], ["cham lon", "coi coc", "kem"]]],
+["Nhà nông làm gì để đất thêm màu mỡ?", "Bón phân (phân chuồng, phân hữu cơ), trồng cây che phủ, làm đất tơi xốp và không chặt phá cây cối.", [["bon phan", "phan"], ["trong cay", "tơi xop", "xoi dat", "cay che phu"]]],
+["Vì sao phải bón phân cho đất trồng?", "Vì cây lấy chất dinh dưỡng trong đất; bón phân để bổ sung lại chất dinh dưỡng cho đất và cây.", [["dinh duong", "chat khoang"], ["bo sung", "bu", "bon"]]]
+]);
+T("khoa", "Dung dịch", [
+["Dung dịch là gì?", "Là hỗn hợp trong đó chất được hòa tan hoàn toàn vào nước (hay chất lỏng khác), trộn đều và không còn nhìn thấy riêng từng chất.", [["hoa tan", "tan"], ["hoan toan", "deu", "khong con"]]],
+["Nêu hai ví dụ về dung dịch.", "Nước muối, nước đường, nước mắm pha loãng.", [["nuoc muoi", "nuoc duong", "nuoc mam", "duong", "muoi"]]],
+["Vì sao khuấy cát vào nước lọc không tạo thành dung dịch?", "Vì cát không tan trong nước, để yên một lúc cát sẽ lắng xuống đáy cốc.", [["khong tan"], ["lang", "day coc", "cat"]]],
+["Nêu cách pha một cốc nước đường.", "Cho đường vào cốc nước lọc, dùng thìa khuấy đều cho đến khi đường tan hết.", [["duong", "cho"], ["khuay"], ["tan"]]],
+["Làm sao biết một hỗn hợp có phải dung dịch hay không?", "Khuấy đều rồi để yên: nếu chất đó tan hoàn toàn, không lắng cặn, hỗn hợp đồng đều thì là dung dịch.", [["khuay"], ["tan hoan toan", "tan"], ["lang", "can", "dong deu", "khong"]]]
+]);
+T("khoa", "Mạch điện và năng lượng", [
+["Kể tên các bộ phận của một mạch điện đơn giản dùng pin.", "Gồm pin, bóng đèn, khóa K (công tắc) và dây dẫn.", [["pin"], ["bong den", "den"], ["khoa", "cong tac"], ["day"]]],
+["Khi nào bóng đèn trong mạch điện đơn giản sáng?", "Khi mạch điện được nối kín và khóa K đóng.", [["noi kin", "kin", "khep kin"], ["khoa", "dong"]]],
+["Vì sao khi mở khóa K thì bóng đèn không sáng?", "Vì mạch điện bị hở nên dòng điện không chạy qua bóng đèn.", [["mach", "ho"], ["dong dien", "khong chay"]]],
+["Nhà máy thủy điện phát điện nhờ năng lượng gì?", "Nhờ năng lượng của nước chảy làm quay tua-bin của máy phát điện.", [["nuoc chay", "nuoc"], ["tua bin", "quay"]]],
+["Con người dùng năng lượng gió để làm gì?", "Làm quay tua-bin máy phát điện gió, đẩy thuyền buồm, quay cối xay gió.", [["tua bin", "phat dien", "thuyen", "cuoi xay"]]],
+["Hãy nêu hai nguồn năng lượng sạch mà em biết.", "Năng lượng gió, năng lượng nước chảy, năng lượng mặt trời (không thải khói bụi, không bao giờ cạn).", [["gio"], ["nuoc", "mat troi"]]]
+]);
+T("khoa", "Năng lượng chất đốt", [
+["Kể tên ba loại chất đốt thường dùng.", "Than đá, dầu mỏ, khí tự nhiên (ngoài ra còn củi, gas).", [["than"], ["dau", "xang"], ["khi", "gas", "cui"]]],
+["Vì sao phải sử dụng tiết kiệm chất đốt?", "Vì than đá, dầu mỏ, khí tự nhiên có hạn, sẽ cạn kiệt nếu dùng quá nhiều và gây ô nhiễm khi đốt.", [["co han", "can kiet", "het"], ["o nhiem", "khoi"]]],
+["Nêu hai cách tiết kiệm chất đốt khi đun nấu.", "Điều chỉnh ngọn lửa vừa đáy nồi, đậy vung khi nấu, tắt bếp ngay khi xong.", [["ngon lua", "lua vua"], ["day vung", "tat bep", "vung"]]],
+["Khí sinh học (bi-ô-ga) có lợi ích gì?", "Là nguồn năng lượng sạch, dùng đun nấu, thắp sáng và giúp giảm ô nhiễm môi trường.", [["sach"], ["o nhiem", "dun nau", "moi truong"]]],
+["Vì sao không nên đốt than sưởi ấm trong phòng đóng kín cửa?", "Vì đốt than trong phòng kín sinh ra khí độc, có thể gây ngạt, nguy hiểm đến tính mạng.", [["khi doc", "doc"], ["ngat", "nguy hiem", "tinh mang"]]],
+["Khi dùng bếp gas cần chú ý những gì để an toàn?", "Đặt bếp nơi thông thoáng, tránh xa vật dễ cháy, nấu xong tắt bếp và khóa van gas.", [["thong thoang", "thoang"], ["xa", "de chay"], ["tat bep", "khoa van"]]],
+["Đốt nhiều chất đốt gây hại gì cho môi trường và sức khỏe?", "Sinh ra nhiều khói, bụi và khí thải làm ô nhiễm không khí, gây hại cho sức khỏe.", [["khoi", "bui", "khi thai"], ["o nhiem"], ["suc khoe"]]]
+]);
+T("khoa", "An toàn điện", [
+["Nêu ba quy tắc an toàn khi sử dụng điện.", "Không chạm tay ướt vào ổ cắm, phích cắm; không chạm vào chỗ hở của dây điện; tuân thủ biển báo an toàn điện.", [["tay uot"], ["ho", "day dien", "o cam"], ["bien bao", "tuan thu"]]],
+["Vì sao không được chạm tay ướt vào ổ cắm, công tắc?", "Vì nước dẫn điện nên dễ bị điện giật rất nguy hiểm.", [["nuoc", "uot"], ["dan dien", "giat"]]],
+["Khi xảy ra chập cháy hoặc ngập nước ở nhà, em nên làm gì?", "Báo ngay cho người lớn, ngắt cầu dao điện và nếu cháy thì gọi 114; không tự chạm vào dây điện.", [["nguoi lon", "ba me", "bao"], ["cau dao", "ngat"]]],
+["Vì sao không được thả diều gần đường dây điện cao thế?", "Vì dây diều có thể vướng vào dây điện, dòng điện truyền xuống gây điện giật rất nguy hiểm.", [["day dieu", "vuong", "gan"], ["dien giat", "nguy hiem"]]],
+["Vì sao không nên cắm quá nhiều thiết bị vào một ổ cắm?", "Vì ổ cắm bị quá tải, nóng lên và dễ chập cháy.", [["qua tai", "nhieu"], ["nong", "chap", "chay"]]],
+["Em làm gì khi thấy dây điện bị hở?", "Không chạm vào, tránh xa và báo ngay cho người lớn để sửa chữa.", [["khong cham", "tranh xa"], ["nguoi lon", "ba me", "bao"]]]
+]);
+T("khoa", "Sự nảy mầm và sinh trưởng của cây", [
+["Hạt giống gồm những bộ phận chính nào? Bộ phận nào phát triển thành cây con?", "Gồm vỏ hạt, phôi (mầm cây) và chất dinh dưỡng dự trữ; phôi phát triển thành cây con.", [["vo"], ["phoi", "mam"], ["dinh duong"]]],
+["Hãy mô tả quá trình hạt nảy mầm.", "Hạt hút nước, vỏ hạt nứt ra, rễ mầm mọc dài cắm xuống đất và chồi mầm nhô lên mặt đất.", [["vo", "nut"], ["re"], ["choi", "mam", "nho len"]]],
+["Hạt cần những điều kiện nào để nảy mầm?", "Cần có nước, không khí và nhiệt độ thích hợp.", [["nuoc"], ["khong khi"], ["nhiet do", "am"]]],
+["Chất dinh dưỡng dự trữ trong hạt có vai trò gì?", "Nuôi mầm cây con trong những ngày đầu khi chưa có rễ và lá để tự kiếm thức ăn.", [["nuoi"], ["mam", "cay con", "dau"]]],
+["Vỏ hạt có vai trò gì?", "Bao bọc và bảo vệ phôi cùng chất dinh dưỡng bên trong hạt.", [["bao boc", "bao ve"], ["phoi", "ben trong"]]],
+["Sau khi cây con lớn lên thành cây trưởng thành thì điều gì xảy ra tiếp theo?", "Cây ra hoa, kết quả và tạo ra hạt mới để duy trì nòi giống.", [["hoa"], ["qua"], ["hat"]]]
+]);
+T("khoa", "Sinh sản của thực vật có hoa", [
+["Hoa có vai trò gì đối với thực vật có hoa?", "Là cơ quan sinh sản, giúp cây tạo quả và hạt để duy trì nòi giống.", [["sinh san"], ["qua", "hat", "noi giong"]]],
+["Cơ quan sinh dục đực và cái của hoa là gì? Mỗi cơ quan chứa gì?", "Nhị là cơ quan đực, bao phấn chứa hạt phấn; nhụy là cơ quan cái, bầu nhụy chứa noãn.", [["nhi", "duc"], ["phan"], ["nhuy", "cai"], ["noan"]]],
+["Thụ phấn là gì?", "Là hiện tượng đầu nhụy nhận được hạt phấn từ nhị.", [["dau nhuy"], ["hat phan", "phan"]]],
+["Hoa lưỡng tính là gì? Nêu một ví dụ.", "Là hoa có cả nhị và nhụy trên cùng một hoa, ví dụ hoa hồng, cà chua, bưởi, chanh, cam.", [["nhi", "nhuy", "ca"], ["hong", "ca chua", "buoi", "chanh", "cam"]]],
+["Hoa thụ phấn nhờ côn trùng thường có đặc điểm gì?", "Có màu sắc sặc sỡ hoặc hương thơm, có mật ngọt để hấp dẫn côn trùng.", [["sac so", "mau"], ["huong", "thom", "mat"]]],
+["Sau khi thụ phấn, hoa thay đổi như thế nào?", "Noãn phát triển thành hạt, bầu nhụy lớn lên thành quả.", [["noan", "hat"], ["bau nhuy", "qua"]]]
+]);
+T("khoa", "Sinh sản của động vật", [
+["Động vật có những hình thức sinh sản nào? Mỗi loại cho một ví dụ.", "Đẻ trứng (gà, vịt, cá) và đẻ con (chó, mèo, trâu, bò).", [["de trung"], ["de con"], ["ga", "vit", "ca", "rua", "ran"], ["cho", "meo", "trau", "bo", "lon", "voi"]]],
+["Con non của động vật đẻ con được nuôi bằng gì?", "Được nuôi bằng sữa mẹ.", [["sua"]]],
+["Cá heo sống dưới nước, vậy cá heo đẻ trứng hay đẻ con? Vì sao?", "Cá heo đẻ con vì con non mới sinh ra được nuôi bằng sữa mẹ.", [["de con"], ["sua"]]],
+["Hãy so sánh cách sinh sản của gà và mèo.", "Gà đẻ trứng, trứng nở thành gà con; mèo đẻ con, mèo con được nuôi bằng sữa mẹ.", [["ga", "trung"], ["meo", "de con"], ["sua"]]],
+["Kể tên ba động vật đẻ trứng.", "Gà, vịt, rùa, rắn (cá, chim…).", [["ga", "vit", "rua", "ran", "chim", "ca"]]]
+]);
+T("khoa", "Bảo vệ môi trường đất", [
+["Rác thải nhựa gây hại gì cho đất và cây trồng?", "Rác nhựa khó phân hủy, tồn tại lâu trong đất làm đất kém tơi xốp, rễ cây khó phát triển nên cây chậm lớn.", [["kho phan huy", "lau"], ["toi xop", "re", "cham lon", "kem"]]],
+["Nêu hai việc làm để bảo vệ môi trường đất.", "Bỏ rác đúng nơi quy định, phân loại rác, hạn chế túi ni-lông, trồng và chăm sóc cây xanh.", [["rac", "ni long", "nhua"], ["trong cay", "phan loai", "dung noi", "han che"]]]
+]);
+
+var SHORT_PARTS = {khoa_tl: ["khoa"], su_tl: ["su"], cn_tl: ["cn"], tl: ["su", "cn"], tl3: ["khoa", "su", "cn"]};
 function buildShort(part) {
   var out = [];
   SHORT_PARTS[part].forEach(function (sj) {
@@ -2839,12 +2908,13 @@ function docCard() {
     el("button", {type: "button", class: "btn", style: "width:100%", text: "Cả 3 môn (150 câu)", onclick: function () { startReview("doc", "5"); }}),
     last.length ? el("p", {class: "muted", style: "font-size:.85rem;margin:10px 0 0", text: "Gần đây: " + last.join(" · ")}) : null,
     el("h3", {style: "margin:16px 0 6px", text: "Câu trả lời ngắn (tự luận)"}),
-    el("p", {class: "muted", style: "margin:0 0 10px;font-size:.92rem", text: "50 câu mỗi môn: con tự viết 1–2 câu, rồi so với đáp án mẫu và tự chấm (Đúng ý 2 điểm, một phần 1 điểm). Máy chỉ gợi ý theo từ khóa."}),
+    el("p", {class: "muted", style: "margin:0 0 10px;font-size:.92rem", text: "Khoa học, Sử – Địa, Công nghệ, 50 câu mỗi môn: con tự viết 1–2 câu, rồi so với đáp án mẫu và tự chấm (Đúng ý 2 điểm, một phần 1 điểm). Máy chỉ gợi ý theo từ khóa."}),
     el("div", {class: "row"},
+      el("button", {type: "button", class: "btn primary", text: "Khoa học tự luận 50 câu", onclick: function () { startReview("khoa_tl", "5"); }}),
       el("button", {type: "button", class: "btn primary", text: "Sử – Địa tự luận 50 câu", onclick: function () { startReview("su_tl", "5"); }}),
       el("button", {type: "button", class: "btn primary", text: "Công nghệ tự luận 50 câu", onclick: function () { startReview("cn_tl", "5"); }})),
     el("div", {style: "height:8px"}),
-    el("button", {type: "button", class: "btn", style: "width:100%", text: "Cả hai môn tự luận (100 câu)", onclick: function () { startReview("tl", "5"); }}));
+    el("button", {type: "button", class: "btn", style: "width:100%", text: "Cả 3 môn tự luận (150 câu)", onclick: function () { startReview("tl3", "5"); }}));
 }
 
 function reviewCard() {
@@ -2929,7 +2999,7 @@ function renderHome() {
       el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
         text: "Đề được sinh ngẫu nhiên từ ngân hàng câu hỏi theo chương trình học kỳ I; thiết bị ghi nhớ các câu đã ra để hạn chế lặp lại. Chọn “Trọng tâm ôn tập” để cả 5 câu của một môn tập trung vào một dạng bài. Điểm lưu trên chính thiết bị và trình duyệt này, không đồng bộ giữa các thiết bị."})),
     el("p", {class: "muted", style: "font-size:.8rem;text-align:center;margin:4px 0 0"},
-      "Phiên bản 22/12/2026 (+ câu trả lời ngắn Sử – Địa, Công nghệ) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
+      "Phiên bản 22/12/2026 (+ câu trả lời ngắn Khoa học, Sử – Địa, Công nghệ) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
   ]);
 }
 
@@ -2948,7 +3018,7 @@ function startReview(part, g) {
   var G = GRADES[g], isShort = !!SHORT_PARTS[part], isDoc = !!DOC_PARTS[part] || isShort, list = (isShort ? buildShort(part) : isDoc ? buildDoc(part) : part === "anh" ? buildEnglish(g) : buildReview(part)).map(function (q) {
     return {subj: q.subj, kind: q.kind || null, kw: q.kw || null, q: q.q, opts: q.opts ? shuffle(q.opts) : null, ans: q.ans, h1: q.h1, h2: q.h2, sol: q.sol, say: q.say || null, topic: q.topic};
   });
-  run = {grade: g, review: part, list: list, i: 0, results: [], times: isShort ? {su: 120, cn: 120} : isDoc ? {khoa: 60, su: 60, cn: 60} : G.times};
+  run = {grade: g, review: part, list: list, i: 0, results: [], times: isShort ? {khoa: 120, su: 120, cn: 120} : isDoc ? {khoa: 60, su: 60, cn: 60} : G.times};
   startQuestion();
 }
 
@@ -3707,7 +3777,7 @@ function finishRun() {
   renderResult(total, per);
 }
 
-var RV_PART = {all: "Ôn tập 200 câu (Toán + Tiếng Việt)", toan: "Ôn tập Toán 100 câu", viet: "Ôn tập Tiếng Việt 100 câu", anh: "Ôn tập Tiếng Anh 100 câu", khoa: "Ôn tập Khoa học 50 câu", su: "Ôn tập Lịch sử – Địa lí 50 câu", cn: "Ôn tập Công nghệ 50 câu", doc: "Ôn tập đề cương 150 câu", su_tl: "Câu trả lời ngắn Lịch sử – Địa lí 50 câu", cn_tl: "Câu trả lời ngắn Công nghệ 50 câu", tl: "Câu trả lời ngắn Sử – Địa + Công nghệ 100 câu"};
+var RV_PART = {all: "Ôn tập 200 câu (Toán + Tiếng Việt)", toan: "Ôn tập Toán 100 câu", viet: "Ôn tập Tiếng Việt 100 câu", anh: "Ôn tập Tiếng Anh 100 câu", khoa: "Ôn tập Khoa học 50 câu", su: "Ôn tập Lịch sử – Địa lí 50 câu", cn: "Ôn tập Công nghệ 50 câu", doc: "Ôn tập đề cương 150 câu", khoa_tl: "Câu trả lời ngắn Khoa học 50 câu", tl3: "Câu trả lời ngắn 3 môn 150 câu", su_tl: "Câu trả lời ngắn Lịch sử – Địa lí 50 câu", cn_tl: "Câu trả lời ngắn Công nghệ 50 câu", tl: "Câu trả lời ngắn Sử – Địa + Công nghệ 100 câu"};
 
 function writeCard() {
   var w = pick(WRITE5);

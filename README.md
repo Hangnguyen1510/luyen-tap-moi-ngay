@@ -153,8 +153,9 @@ GitHub Pages: tạo repo công khai, tải `index.html` lên, vào Settings > Pa
 - Nội dung chép và chuyển thành câu hỏi trắc nghiệm / Đúng–Sai / điền từ / nối từ tờ đề cương (đáp án theo phần trả lời trong đề cương, không theo nét bút làm bài của học sinh). Mỗi câu có gợi ý và giải thích.
 - Mục "thời kì Pháp thuộc – dựng bia chủ quyền, lập đơn vị hành chính" (đề cương câu 12 môn Sử – Địa) suy ra từ ngữ cảnh, cần giáo viên xác nhận.
 
-### 7.7 Câu trả lời ngắn (tự luận) — Lịch sử – Địa lí, Công nghệ (lớp 5)
+### 7.7 Câu trả lời ngắn (tự luận) — Khoa học, Lịch sử – Địa lí, Công nghệ (lớp 5)
 - 50 câu mỗi môn (`SHORT`), nút "Sử – Địa tự luận 50 câu", "Công nghệ tự luận 50 câu", "Cả hai môn (100 câu)" trong thẻ đề cương.
 - Bé gõ 1–2 câu → hiện đáp án mẫu → bé/phụ huynh tự chấm: Đúng ý (2đ), Đúng một phần (1đ), Chưa đúng (0đ). Dùng gợi ý thì "Đúng ý" còn 1đ.
 - Máy chỉ **gợi ý** mức điểm theo nhóm từ khóa (không dấu, so khớp theo từ); câu mở (không có từ khóa) để bé tự đối chiếu.
 - Đáp án mẫu bám nội dung đề cương; điểm lưu riêng trong `store.rev`.
+- Bổ sung Khoa học tự luận 50 câu và nút "Cả 3 môn tự luận (150 câu)".
