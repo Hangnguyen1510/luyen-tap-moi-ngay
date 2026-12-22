@@ -2516,6 +2516,159 @@ function buildDoc(part) {
 }
 //DOC-END
 
+//SHORT-START
+/* ===== CÂU TRẢ LỜI NGẮN (tự luận ngắn) · Lịch sử – Địa lí & Công nghệ · lớp 5 HK I =====
+   Mỗi mục: [câu hỏi, đáp án mẫu, [nhóm từ khóa]]. Máy chỉ GỢI Ý điểm theo từ khóa; bé/phụ huynh tự xác nhận. */
+var SHORT = {su: [], cn: []};
+function T(subj, topic, arr) { arr.forEach(function (x) { SHORT[subj].push({topic: topic, q: x[0], ans: x[1], kw: x[2] || [], sol: x[3] || null}); }); }
+
+T("su", "Nhà nước Văn Lang, Âu Lạc", [
+["Nhà nước Văn Lang do ai đứng đầu và đóng đô ở đâu?", "Đứng đầu là vua Hùng; kinh đô đặt ở Phong Châu (vùng Phú Thọ ngày nay).", [["hung"], ["phong chau", "phu tho"]]],
+["Nhà nước Âu Lạc do ai thành lập? Kinh đô đặt ở đâu?", "Do An Dương Vương (Thục Phán) thành lập; kinh đô ở Cổ Loa (Đông Anh, Hà Nội).", [["an duong vuong", "thuc phan"], ["co loa"]]],
+["Thành Cổ Loa có đặc điểm gì nổi bật?", "Thành xây nhiều vòng thành xoắn ốc, có hào nước bao quanh, rất kiên cố để chống giặc.", [["vong", "xoan oc", "nhieu lop"], ["hao", "kien co", "chong giac"]]],
+["Hiện vật nào tiêu biểu cho nền văn hóa Đông Sơn? Hiện vật đó có gì đặc biệt?", "Trống đồng Đông Sơn: bằng đồng, có hoa văn tinh xảo (chim Lạc, hình người, hình thuyền…), thể hiện đời sống người Việt cổ.", [["trong dong"], ["hoa van", "chim lac", "tinh xao", "doi song"]]],
+["Nêu hai nét trong đời sống của cư dân Văn Lang.", "Trồng lúa nước, chăn nuôi, làm đồ gốm và đúc đồng; ở nhà sàn; có các lễ hội, ca múa nhạc.", [["lua", "nong nghiep", "chan nuoi"], ["nha san", "dong", "gom", "le hoi", "ca mua"]]],
+["Ngày giỗ Tổ Hùng Vương là ngày nào và diễn ra ở đâu? Ngày này thể hiện điều gì?", "Ngày mùng 10 tháng 3 âm lịch, tại Đền Hùng (Phú Thọ); thể hiện lòng biết ơn tổ tiên: “Uống nước nhớ nguồn”.", [["mung 10", "10 thang 3"], ["den hung", "phu tho"], ["biet on", "uong nuoc", "to tien"]]]
+]);
+T("su", "Quốc kì, Quốc huy và các dân tộc", [
+["Hãy mô tả Quốc kì Việt Nam.", "Quốc kì hình chữ nhật, nền đỏ, ở giữa có ngôi sao vàng năm cánh.", [["nen do"], ["sao vang"], ["nam canh"]]],
+["Màu đỏ và ngôi sao vàng năm cánh trên Quốc kì tượng trưng cho điều gì?", "Nền đỏ tượng trưng cho cách mạng, máu đổ của các anh hùng; ngôi sao vàng năm cánh tượng trưng cho sự đoàn kết các tầng lớp nhân dân.", [["cach mang", "mau"], ["doan ket"]]],
+["Quốc huy Việt Nam gồm những hình ảnh nào?", "Ngôi sao vàng năm cánh trên nền đỏ, bông lúa bao quanh, bánh xe răng cưa ở dưới và dải lụa đỏ ghi “Cộng hòa xã hội chủ nghĩa Việt Nam”.", [["sao"], ["lua"], ["banh xe", "rang cua"]]],
+["Nước ta có bao nhiêu dân tộc? Dân tộc nào đông nhất?", "Nước ta có 54 dân tộc anh em; dân tộc Kinh có số dân đông nhất.", [["54"], ["kinh"]]],
+["Vì sao nói các dân tộc Việt Nam là anh em một nhà?", "Vì các dân tộc cùng sống trên đất nước Việt Nam, cùng đoàn kết, chung sức dựng nước và giữ nước.", [["cung", "chung"], ["doan ket"], ["dung nuoc", "giu nuoc", "dat nuoc"]]],
+["Khi chào cờ, em cần có thái độ như thế nào?", "Đứng nghiêm trang, bỏ mũ nón, mắt nhìn Quốc kì, hát Quốc ca với lòng tôn kính.", [["nghiem"], ["quoc ky", "quoc ca", "nhin co"]]],
+["Em cần làm gì để thể hiện tình đoàn kết với các bạn thuộc dân tộc khác?", "Tôn trọng, giúp đỡ, chơi và học cùng nhau, không phân biệt dân tộc; tìm hiểu phong tục của các dân tộc.", [["ton trong", "giup do"], ["khong phan biet", "cung nhau", "tim hieu"]]]
+]);
+T("su", "Biển Đông và chủ quyền biển đảo", [
+["Kể tên hai quần đảo của Việt Nam trên Biển Đông.", "Quần đảo Hoàng Sa và quần đảo Trường Sa.", [["hoang sa"], ["truong sa"]]],
+["Nêu hai vai trò của Biển Đông đối với nước ta.", "Biển Đông cho nhiều hải sản, dầu mỏ, khí đốt; là đường giao thông biển quan trọng; có nhiều bãi biển đẹp để phát triển du lịch.", [["hai san", "ca", "tom"], ["dau", "khi dot", "khoang san"], ["giao thong", "du lich", "bai bien"]]],
+["Vì sao chúng ta phải bảo vệ chủ quyền biển đảo?", "Vì biển đảo là một phần lãnh thổ thiêng liêng của Tổ quốc, có nhiều tài nguyên quý và vị trí quan trọng với quốc phòng, đời sống.", [["lanh tho", "to quoc", "thieng lieng"], ["tai nguyen", "quoc phong", "doi song"]]],
+["Em có thể làm gì để góp phần bảo vệ chủ quyền biển đảo?", "Tìm hiểu và kể cho mọi người về biển đảo, ủng hộ các chiến sĩ hải đảo, bảo vệ môi trường biển, dùng bản đồ đúng của Việt Nam.", [["tim hieu", "tuyen truyen", "ke cho"], ["chien si", "ung ho", "moi truong", "ban do"]]],
+["Đội Hoàng Sa, đội Bắc Hải được lập ra để làm gì?", "Do các chúa Nguyễn lập, ra các đảo để khai thác hải sản, thu nhặt vật phẩm, đo đạc, thể hiện chủ quyền của nước ta.", [["chua nguyen", "nguyen"], ["khai thac", "do dac", "chu quyen"]]],
+["Thời Pháp thuộc, nước ta đã có những hoạt động nào khẳng định chủ quyền ở Hoàng Sa, Trường Sa?", "Dựng bia chủ quyền trên các đảo và lập đơn vị hành chính quản lí quần đảo.", [["bia", "chu quyen"], ["hanh chinh", "don vi", "quan ly"]]],
+["Hiện nay, Nhà nước Việt Nam làm gì để bảo vệ chủ quyền biển đảo?", "Tiếp tục khẳng định chủ quyền, cử lực lượng hải quân, cảnh sát biển canh giữ; xây dựng, phát triển đời sống ở các đảo.", [["khang dinh", "chu quyen", "bao ve"], ["hai quan", "canh sat bien", "bo doi", "chien si", "xay dung"]]]
+]);
+T("su", "Triều Nguyễn", [
+["Triều Nguyễn do ai thành lập, vào năm nào và đóng đô ở đâu?", "Do Nguyễn Ánh (vua Gia Long) thành lập năm 1802, đóng đô ở Phú Xuân (Huế).", [["nguyen anh", "gia long"], ["1802"], ["hue", "phu xuan"]]],
+["Nêu tên một công trình tiêu biểu thời Nguyễn.", "Kinh thành Huế (cùng Hoàng thành, lăng tẩm các vua Nguyễn).", [["kinh thanh", "hue", "hoang thanh", "lang"]]],
+["Quần thể di tích cố đô Huế được UNESCO công nhận là gì và vào năm nào?", "Được UNESCO công nhận là Di sản văn hóa thế giới năm 1993.", [["di san van hoa", "di san"], ["1993"]]],
+["Triều Nguyễn kết thúc vào năm nào? Vị vua cuối cùng là ai?", "Kết thúc năm 1945, vua cuối cùng là Bảo Đại thoái vị, chấm dứt chế độ quân chủ ở nước ta.", [["1945"], ["bao dai"]]],
+["Vì sao cần giữ gìn và bảo tồn di tích cố đô Huế?", "Vì đây là di sản quý giá, chứa đựng lịch sử, văn hóa của dân tộc; giữ gìn để thế hệ sau hiểu về cha ông và phát triển du lịch.", [["di san", "quy gia", "lich su", "van hoa"], ["the he", "du lich", "cha ong", "tu hao"]]]
+]);
+T("su", "Triều Lý và việc định đô Thăng Long", [
+["Ai là người sáng lập nhà Lý? Vào năm nào?", "Lý Công Uẩn (Lý Thái Tổ) sáng lập nhà Lý năm 1009.", [["ly cong uan", "ly thai to"], ["1009"]]],
+["Năm 1010, vua Lý Thái Tổ có quyết định quan trọng gì?", "Dời đô từ Hoa Lư ra thành Đại La và đổi tên thành Thăng Long.", [["doi do", "doi kinh"], ["hoa lu"], ["dai la", "thang long"]]],
+["Vì sao vua Lý Thái Tổ chọn Đại La làm kinh đô?", "Vì đây là vùng đất trung tâm, rộng rãi, bằng phẳng, cao ráo, thoáng, không bị ngập lụt, thuận lợi để phát triển đất nước lâu dài.", [["trung tam"], ["rong", "bang phang", "cao rao", "thoang"], ["lau dai", "phat trien", "thuan loi"]]],
+["Tên “Thăng Long” có nghĩa là gì?", "Nghĩa là “rồng bay lên”, tượng trưng cho điềm lành và khát vọng đất nước hưng thịnh.", [["rong"], ["bay len", "hung thinh", "diem lanh"]]],
+["Văn Miếu – Quốc Tử Giám là nơi như thế nào?", "Là trường đại học đầu tiên của nước ta, thờ Khổng Tử và dạy học; có các bia đá ghi tên tiến sĩ.", [["truong dai hoc", "dau tien", "day hoc"], ["bia", "tien si", "khong tu"]]],
+["Năm 2010, Hà Nội tổ chức kỉ niệm sự kiện lớn nào?", "Kỉ niệm 1000 năm Thăng Long – Hà Nội.", [["1000", "nghin"], ["thang long"]]],
+["Em hãy nêu tên một bài thơ gắn với chiến thắng quân Tống thời Lý và ý nghĩa của nó.", "Bài “Nam quốc sơn hà”, được coi là bản tuyên ngôn độc lập đầu tiên, khẳng định nước Nam là của người Nam.", [["nam quoc son ha"], ["tuyen ngon", "doc lap", "khang dinh"]]]
+]);
+T("su", "Bắc thuộc, nhà Trần và khởi nghĩa Lam Sơn", [
+["Hai Bà Trưng khởi nghĩa vào năm nào? Chống lại ai?", "Năm 40, chống lại ách đô hộ của nhà Hán (quân Đông Hán).", [["40"], ["han", "do ho", "xam luoc"]]],
+["Chiến thắng Bạch Đằng năm 938 do ai lãnh đạo? Ông dùng cách đánh nào?", "Do Ngô Quyền lãnh đạo; ông cho cắm cọc gỗ đầu bịt sắt dưới lòng sông, lợi dụng thủy triều lên xuống để đánh tan quân Nam Hán.", [["ngo quyen"], ["coc"], ["thuy trieu", "nuoc len", "nuoc xuong"]]],
+["Chiến thắng Bạch Đằng năm 938 có ý nghĩa gì?", "Chấm dứt hơn 1000 năm Bắc thuộc, mở ra thời kì độc lập lâu dài cho dân tộc.", [["1000", "bac thuoc"], ["doc lap"]]],
+["Nhà Trần ba lần đánh thắng quân xâm lược nào? Vị tướng nổi tiếng là ai?", "Ba lần đánh thắng quân Mông – Nguyên; vị tướng nổi tiếng là Trần Hưng Đạo (Trần Quốc Tuấn).", [["mong", "nguyen"], ["tran hung dao", "tran quoc tuan"]]],
+["Hội nghị Diên Hồng do nhà Trần tổ chức để làm gì?", "Vua Trần mời các bô lão về họp để hỏi nên hòa hay đánh giặc; tất cả đồng thanh hô “Đánh!”, thể hiện quyết tâm chống giặc.", [["bo lao"], ["danh"], ["quyet tam", "chong giac", "hoa hay danh"]]],
+["Khởi nghĩa Lam Sơn do ai lãnh đạo và chống quân xâm lược nào?", "Do Lê Lợi lãnh đạo, chống quân Minh xâm lược.", [["le loi"], ["minh"]]],
+["Nguyễn Trãi có đóng góp gì cho cuộc khởi nghĩa Lam Sơn?", "Ông là quân sư của Lê Lợi, bày mưu kế đánh giặc và viết “Bình Ngô đại cáo” tuyên bố chiến thắng.", [["quan su", "muu", "ke"], ["binh ngo"]]],
+["Từ các cuộc kháng chiến chống ngoại xâm, em rút ra bài học gì?", "Khi nhân dân đoàn kết một lòng, yêu nước và có lãnh đạo tài giỏi thì sẽ chiến thắng kẻ thù mạnh hơn.", [["doan ket"], ["yeu nuoc", "chien thang", "lanh dao"]]]
+]);
+T("su", "Địa lí: thiên tai và bảo vệ tài nguyên", [
+["Nêu hai tác hại của bão.", "Gió mạnh làm đổ nhà cửa, cây cối, mưa lớn gây ngập lụt, sạt lở; gây thiệt hại về người và tài sản.", [["gio", "mua"], ["do", "ngap", "sat lo", "thiet hai"]]],
+["Trước khi bão đến, gia đình em cần chuẩn bị những gì?", "Chằng chống nhà cửa, dự trữ nước uống, lương thực, đèn pin, thuốc; theo dõi bản tin thời tiết và nghe theo hướng dẫn của chính quyền.", [["chang chong", "gia co", "nha cua"], ["du tru", "luong thuc", "nuoc", "den pin"], ["ban tin", "theo doi", "huong dan"]]],
+["Lũ quét và sạt lở đất thường xảy ra ở vùng nào? Vì sao?", "Thường xảy ra ở vùng đồi núi, nơi có mưa lớn, độ dốc cao và rừng bị chặt phá nên đất không giữ được nước.", [["doi", "nui", "mien nui"], ["mua", "doc", "rung", "chat pha"]]],
+["Rừng có vai trò gì trong việc phòng chống thiên tai?", "Rừng giữ đất, giữ nước, giảm lũ quét và sạt lở, chắn gió bão, điều hòa khí hậu.", [["giu dat", "giu nuoc", "giam lu"], ["chan gio", "sat lo", "khi hau"]]],
+["Nêu hai việc làm để bảo vệ sông, hồ.", "Không xả rác và nước thải xuống sông hồ, vớt rác, trồng cây ven bờ, tuyên truyền mọi người cùng giữ gìn.", [["khong xa", "khong vut", "khong do", "rac"], ["trong cay", "vot", "tuyen truyen", "nuoc thai"]]],
+["Nguồn nước bị ô nhiễm gây ra tác hại gì?", "Làm cá, thủy sinh vật chết, gây bệnh cho người, thiếu nước sạch để sinh hoạt và sản xuất.", [["ca", "thuy sinh", "chet"], ["benh", "nuoc sach"]]],
+["Vì sao phải sử dụng nước tiết kiệm?", "Vì nước sạch không phải vô tận; tiết kiệm nước giúp bảo vệ nguồn nước cho hôm nay và mai sau.", [["khong phai vo tan", "han che", "can kiet", "it"], ["tiet kiem"], ["mai sau", "the he", "bao ve"]]]
+]);
+T("su", "Bảo vệ di sản và Quốc khánh", [
+["Ai chỉ huy cuộc kháng chiến chống quân Tống thời Lý?", "Lý Thường Kiệt chỉ huy, đánh bại quân Tống trên phòng tuyến sông Như Nguyệt năm 1077.", [["ly thuong kiet"], ["tong"]]],
+["Em hãy nêu một di tích lịch sử hoặc văn hóa mà em biết và nói vì sao cần giữ gìn nó.", "Ví dụ: Văn Miếu – Quốc Tử Giám (Hà Nội) lưu giữ truyền thống hiếu học; cần giữ gìn để thế hệ sau hiểu lịch sử và tự hào về dân tộc.", []],
+["Ngày Quốc khánh của nước ta là ngày nào? Sự kiện nào diễn ra vào ngày đó?", "Ngày 2 tháng 9 năm 1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại quảng trường Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa.", [["2 thang 9", "2 9", "1945"], ["ho chi minh", "bac ho"], ["tuyen ngon", "ba dinh", "doc lap"]]]
+]);
+
+T("cn", "Thiết kế sản phẩm", [
+["Hãy nêu 4 bước của quy trình thiết kế một sản phẩm công nghệ.", "Hình thành ý tưởng → Vẽ phác thảo → Làm sản phẩm mẫu → Đánh giá và hoàn thiện sản phẩm.", [["y tuong"], ["phac thao"], ["san pham mau", "lam mau"], ["danh gia", "hoan thien"]]],
+["Nêu vai trò của việc thiết kế sản phẩm.", "Tạo ra sản phẩm mới đáp ứng tốt nhu cầu sử dụng, mang lại tiện ích, đẹp mắt và nâng cao chất lượng cuộc sống.", [["nhu cau", "moi"], ["tien ich", "dep", "tham my", "chat luong"]]],
+["Khi thiết kế sản phẩm, việc đầu tiên em cần làm là gì?", "Tìm hiểu nhu cầu sử dụng sản phẩm (ai dùng, dùng để làm gì) rồi nảy ra ý tưởng.", [["nhu cau"], ["y tuong", "ai dung", "dung de"]]],
+["Ở bước vẽ phác thảo, em cần làm những việc gì?", "Vẽ hình dạng, kích thước sản phẩm; ghi rõ các bộ phận; lựa chọn vật liệu và dụng cụ cần dùng.", [["ve", "hinh dang", "kich thuoc"], ["vat lieu", "dung cu"]]],
+["Vì sao cần làm sản phẩm mẫu trước khi làm sản phẩm thật?", "Để kiểm tra thử, phát hiện chỗ chưa hợp lí và sửa trước, tránh tốn vật liệu và thời gian.", [["kiem tra", "thu"], ["sua", "chua hop li", "phat hien"], ["tiet kiem", "ton", "thoi gian", "vat lieu"]]],
+["Ở bước đánh giá và hoàn thiện, em xem xét những điều gì?", "Sản phẩm có đáp ứng nhu cầu, bền chắc, an toàn, đẹp, dễ sử dụng không; nếu chưa tốt thì chỉnh sửa, cải tiến.", [["nhu cau", "dap ung"], ["ben", "an toan", "dep", "de su dung"], ["chinh sua", "cai tien", "hoan thien"]]],
+["Nêu ít nhất 3 yêu cầu của một sản phẩm được thiết kế tốt.", "Tiện dụng, bền chắc, an toàn, đẹp mắt (thẩm mĩ), tiết kiệm vật liệu.", [["tien dung", "de su dung", "tien ich"], ["ben"], ["an toan"], ["dep", "tham my"], ["tiet kiem"]]],
+["Em muốn thiết kế một hộp đựng bút. Hãy nêu ý tưởng và vật liệu em chọn.", "Hộp có nhiều ngăn để đựng bút, thước, tẩy; làm bằng bìa cứng, giấy màu và keo dán để chắc chắn và đẹp.", [["ngan", "dung but", "dung"], ["bia", "giay", "go", "nhua", "keo"]]],
+["Sau khi đánh giá thấy sản phẩm còn chưa hoàn hảo, em nên làm gì?", "Tìm ra điểm chưa tốt, chỉnh sửa và cải tiến lại sản phẩm cho đến khi đáp ứng được yêu cầu.", [["chinh sua", "sua", "cai tien"], ["yeu cau", "hoan thien", "tot hon", "dap ung"]]]
+]);
+T("cn", "Sáng chế và nhà sáng chế", [
+["Sáng chế có vai trò gì?", "Tạo ra sản phẩm mới, cải tiến sản phẩm, thúc đẩy công nghệ phát triển, nâng cao năng suất lao động và chất lượng cuộc sống.", [["san pham moi", "cai tien", "moi"], ["cong nghe", "nang suat", "cuoc song", "phat trien"]]],
+["Nêu những phẩm chất cần có của một nhà sáng chế.", "Chăm chỉ học tập, ham tìm tòi, có óc quan sát, sáng tạo, kiên trì, nhẫn nại.", [["cham chi", "ham", "tim toi", "to mo"], ["quan sat", "sang tao"], ["kien tri", "nhan nai"]]],
+["Giêm Oát (James Watt) đã sáng chế ra gì?", "Động cơ hơi nước (máy hơi nước) vào năm 1784.", [["hoi nuoc"], ["1784"]]],
+["Gra-ham Beo (Graham Bell) đã phát minh ra gì? Vào năm nào?", "Chiếc điện thoại liên lạc đầu tiên, năm 1876.", [["dien thoai"], ["1876"]]],
+["Tô-mát Ê-đi-xơn (Thomas Edison) tạo ra phát minh nổi tiếng nào?", "Bóng đèn điện sợi đốt tiêu biểu trong lịch sử, năm 1879.", [["bong den", "den dien"], ["1879"]]],
+["Các Ben (Karl Benz) đã chế tạo ra gì?", "Chiếc xe ô tô đầu tiên trên thế giới.", [["o to", "xe hoi"], ["dau tien"]]],
+["Hai anh em nhà Rai (Wright) đã thành công với phát minh nào vào năm 1903?", "Chiếc máy bay đầu tiên bay thử nghiệm thành công.", [["may bay"], ["1903", "dau tien"]]],
+["Máy tính điện tử ENIAC được hoàn thành năm nào, ở đâu?", "Năm 1946 tại Hoa Kỳ; đây là chiếc máy tính điện tử đầu tiên.", [["1946"], ["hoa ky", "my"]]],
+["Hãy sắp xếp theo thời gian các phát minh: bóng đèn, máy bay, động cơ hơi nước, điện thoại.", "Động cơ hơi nước (1784) → điện thoại (1876) → bóng đèn (1879) → máy bay (1903).", [["hoi nuoc"], ["dien thoai"], ["bong den"], ["may bay"]]],
+["Phát minh bóng đèn điện đã thay đổi cuộc sống con người như thế nào?", "Con người có ánh sáng ban đêm để học tập, làm việc, an toàn và sáng hơn đèn dầu, nến.", [["anh sang"], ["ban dem", "hoc", "lam viec", "an toan"]]],
+["Điện thoại giúp ích gì cho con người?", "Giúp liên lạc, trò chuyện nhanh chóng với người ở xa; ngày nay còn hỗ trợ học tập, tra cứu thông tin.", [["lien lac", "tro chuyen", "goi"], ["xa", "nhanh", "tra cuu", "hoc"]]],
+["Máy bay và ô tô giúp ích gì cho việc đi lại, vận chuyển?", "Giúp con người và hàng hóa di chuyển nhanh hơn, xa hơn, thuận tiện hơn.", [["di chuyen", "di lai", "van chuyen"], ["nhanh", "xa", "hang hoa", "thuan tien"]]],
+["Em có thể rèn luyện những thói quen nào để sau này trở thành nhà sáng chế?", "Chăm học, hay quan sát và đặt câu hỏi “vì sao”, thích tìm tòi thử nghiệm, kiên trì không bỏ cuộc khi gặp khó.", [["cham hoc", "hoc"], ["quan sat", "cau hoi", "vi sao"], ["tim toi", "thu nghiem", "kien tri"]]]
+]);
+T("cn", "Sản phẩm công nghệ trong đời sống", [
+["Tủ lạnh có vai trò gì trong gia đình?", "Bảo quản thực phẩm ở nhiệt độ thấp, giúp thức ăn tươi lâu và kéo dài thời gian sử dụng.", [["bao quan"], ["lanh", "nhiet do thap", "tuoi", "lau"]]],
+["Máy giặt giúp ích gì cho con người?", "Giặt quần áo nhanh, sạch, giảm sức lao động và tiết kiệm thời gian cho gia đình.", [["giat"], ["tiet kiem", "giam suc", "thoi gian", "nhanh"]]],
+["Máy tính điện tử có vai trò gì?", "Hỗ trợ học tập, làm việc, tìm kiếm thông tin và giải trí lành mạnh.", [["hoc tap", "lam viec"], ["tim kiem", "thong tin", "giai tri"]]],
+["Kể tên ba sản phẩm công nghệ có trong gia đình em và nêu công dụng của chúng.", "Ví dụ: tủ lạnh bảo quản thức ăn; máy giặt giặt quần áo; tivi để xem tin tức, giải trí.", [["tu lanh", "may giat", "tivi", "quat", "noi com", "den", "may tinh", "dien thoai", "lo vi song"]]],
+["Hãy kể tên một số đồ dùng thủ công truyền thống không chạy bằng điện.", "Quạt giấy, cái cuốc, cây chổi tre, giỏ mây đan, bàn ghế gỗ.", [["quat giay", "cuoc", "choi tre", "gio may", "ban ghe go", "gio"]]],
+["Em hãy phân biệt một thiết bị công nghệ hiện đại với một đồ dùng thủ công truyền thống.", "Thiết bị hiện đại thường chạy bằng điện, nhiều tính năng (ví dụ tủ lạnh); đồ thủ công làm bằng tay, vật liệu tự nhiên, không dùng điện (ví dụ giỏ mây đan).", [["dien", "hien dai"], ["thu cong", "tay", "tu nhien", "truyen thong"]]],
+["Công nghệ nâng cao năng suất lao động như thế nào? Cho một ví dụ.", "Máy móc, thiết bị hiện đại giúp làm việc nhanh, chính xác, tiết kiệm sức; ví dụ máy gặt đập liên hợp thu hoạch lúa nhanh hơn gặt tay rất nhiều.", [["may moc", "thiet bi", "cong nghe"], ["nhanh", "chinh xac", "tiet kiem", "nang suat"], ["may gat", "vi du", "lua"]]],
+["Công nghệ giúp ích gì cho việc học tập của em?", "Giúp em tìm tài liệu, học trực tuyến, làm bài tập sinh động và tiết kiệm thời gian.", [["tim", "tai lieu", "tra cuu"], ["truc tuyen", "sinh dong", "tiet kiem", "hoc"]]],
+["Sử dụng công nghệ hợp lí mang lại lợi ích gì?", "Giảm sức lao động, tiết kiệm thời gian, nâng cao chất lượng cuộc sống.", [["giam suc", "tiet kiem"], ["thoi gian", "chat luong", "cuoc song"]]]
+]);
+T("cn", "Sử dụng công nghệ an toàn, lành mạnh", [
+["Nêu hai lợi ích của điện thoại đối với đời sống.", "Liên lạc nhanh với người thân, bạn bè; hỗ trợ học tập, tra cứu thông tin và giải trí lành mạnh.", [["lien lac", "goi", "nhan tin"], ["hoc", "tra cuu", "thong tin", "giai tri"]]],
+["Dùng điện thoại quá lâu hoặc sai cách có thể gây hại gì?", "Mỏi mắt, cận thị, đau cổ vai gáy, cong vẹo cột sống, mất ngủ, dễ nghiện và xao nhãng học tập.", [["mat", "can thi"], ["lung", "co", "cot song", "mat ngu", "nghien", "xao nhang"]]],
+["Em cần giữ tư thế và thói quen như thế nào khi dùng máy tính, điện thoại?", "Ngồi thẳng lưng, đủ ánh sáng, giữ khoảng cách mắt hợp lí, nghỉ giải lao sau mỗi lần dùng.", [["ngoi thang", "tu the"], ["anh sang", "khoang cach"], ["nghi", "giai lao"]]],
+["Học sinh nên sử dụng thiết bị công nghệ bao lâu mỗi ngày?", "Dưới 1 – 2 giờ mỗi ngày, ưu tiên việc học tập và vận động thể chất.", [["1", "2", "mot", "hai"], ["gio"]]],
+["Vì sao không nên vừa sạc pin vừa sử dụng điện thoại?", "Vì pin nóng lên, dễ hỏng pin, có thể gây cháy nổ hoặc giật điện, rất nguy hiểm.", [["nong", "chay", "no"], ["giat dien", "nguy hiem", "hong"]]],
+["Vì sao cần tắt đèn, quạt, máy tính khi dùng xong?", "Để tiết kiệm điện, giữ thiết bị bền hơn và đảm bảo an toàn, tránh cháy chập điện.", [["tiet kiem dien", "tiet kiem"], ["an toan", "ben", "chay", "chap"]]],
+["Nêu hai mặt trái của việc lạm dụng công nghệ.", "Lệ thuộc vào công nghệ, giảm tư duy sáng tạo, ảnh hưởng sức khỏe, ít giao tiếp trực tiếp, lộ thông tin cá nhân.", [["le thuoc", "nghien", "lam dung"], ["suc khoe", "sang tao", "giao tiep", "thong tin"]]],
+["Khi dùng Internet, em cần làm gì để bảo vệ thông tin cá nhân?", "Không cho người lạ biết tên, địa chỉ, mật khẩu; không bấm vào đường link lạ; hỏi ba mẹ khi chưa chắc chắn.", [["khong", "nguoi la"], ["ten", "dia chi", "mat khau", "thong tin", "link"], ["ba me", "nguoi lon", "hoi"]]],
+["Rác thải điện tử (pin, điện thoại hỏng…) cần xử lí như thế nào?", "Thu gom vào nơi quy định hoặc điểm thu hồi, không vứt bừa bãi vì chứa chất độc hại gây ô nhiễm.", [["thu gom", "noi quy dinh", "thu hoi"], ["khong vut", "o nhiem", "doc hai"]]],
+["Em hãy nêu hai cách dùng công nghệ để học tốt hơn.", "Tra cứu tài liệu, từ điển trên mạng; học trực tuyến, xem video bài giảng, luyện tập các bài tập trên máy tính.", [["tra cuu", "tai lieu", "tu dien"], ["truc tuyen", "video", "bai giang", "luyen tap"]]]
+]);
+T("cn", "Ý tưởng cải tiến sản phẩm", [
+["Em hãy nêu một sản phẩm em muốn cải tiến và ý tưởng của em.", "Ví dụ: cặp sách thêm ngăn chống nước và đệm vai êm để bảo vệ sách vở và đỡ đau vai cho học sinh.", []]
+]);
+T("cn", "Số điện thoại khẩn cấp", [
+["Số điện thoại khẩn cấp nào được dùng để báo cháy?", "Số 114 (Cảnh sát Phòng cháy chữa cháy và cứu nạn cứu hộ).", [["114"]]],
+["Số điện thoại cấp cứu y tế là số nào?", "Số 115.", [["115"]]],
+["Khi gọi 114 báo cháy, em cần nói những gì?", "Giữ bình tĩnh, nói rõ họ tên, địa chỉ chính xác của nơi cháy và tình hình đám cháy.", [["binh tinh"], ["ten", "ho ten"], ["dia chi"], ["dam chay", "tinh hinh"]]],
+["Khi gọi 115 cấp cứu cho người bị ngất, em cần cung cấp thông tin gì?", "Xưng tên, đọc chính xác địa chỉ (số nhà, đường, phường/xã), mô tả ngắn gọn tình trạng người bệnh.", [["ten"], ["dia chi"], ["tinh trang", "mo ta", "ngat", "benh"]]],
+["Khi phát hiện cháy ở nhà, em nên làm những việc gì?", "Kêu to báo người lớn, gọi 114, nhanh chóng ra nơi an toàn, không quay lại lấy đồ và không tự dập lửa lớn.", [["bao", "keu", "nguoi lon"], ["114"], ["an toan", "thoat"]]],
+["Vì sao em không được tự ý chạy vào khu vực đang cháy?", "Vì rất nguy hiểm: khói độc dễ gây ngạt, lửa gây bỏng, có thể bị thương nặng.", [["nguy hiem"], ["khoi", "ngat", "bong"]]],
+["Khi ở nhà thấy bà bị ngất, em sẽ làm gì?", "Giữ bình tĩnh, gọi 115, báo ngay cho ba mẹ, nhờ hàng xóm giúp; không tự cho bà uống thuốc.", [["binh tinh"], ["115"], ["ba me", "hang xom", "nguoi lon"]]],
+["Vì sao em cần thuộc các số điện thoại khẩn cấp?", "Để kịp thời gọi cứu giúp khi có cháy hoặc người bị nạn, giảm thiệt hại về người và tài sản.", [["kip thoi", "nhanh", "cuu"], ["thiet hai", "an toan", "tinh mang", "tai san"]]]
+]);
+
+var SHORT_PARTS = {su_tl: ["su"], cn_tl: ["cn"], tl: ["su", "cn"]};
+function buildShort(part) {
+  var out = [];
+  SHORT_PARTS[part].forEach(function (sj) {
+    shuffle(SHORT[sj]).slice(0, 50).forEach(function (x) {
+      var words = x.ans.split(" ").slice(0, 4).join(" ");
+      out.push({subj: sj, kind: "short", topic: x.topic, q: x.q, opts: null, ans: x.ans, kw: x.kw,
+        h1: "Nhớ lại phần “" + x.topic + "” trong đề cương. Trả lời ngắn gọn bằng 1–2 câu có đủ ý chính.",
+        h2: "Câu trả lời mẫu mở đầu bằng: “" + words + "…”" + (x.kw.length > 1 ? " Cần có khoảng " + x.kw.length + " ý chính." : ""),
+        sol: x.sol || "Đối chiếu câu của con với đáp án mẫu (phần “" + x.topic + "” trong đề cương); bổ sung ý còn thiếu.", say: null});
+    });
+  });
+  return out;
+}
+//SHORT-END
+
+
 
 
 
@@ -2684,7 +2837,14 @@ function docCard() {
       el("button", {type: "button", class: "btn primary", text: "Công nghệ 50 câu", onclick: function () { startReview("cn", "5"); }})),
     el("div", {style: "height:8px"}),
     el("button", {type: "button", class: "btn", style: "width:100%", text: "Cả 3 môn (150 câu)", onclick: function () { startReview("doc", "5"); }}),
-    last.length ? el("p", {class: "muted", style: "font-size:.85rem;margin:10px 0 0", text: "Gần đây: " + last.join(" · ")}) : null);
+    last.length ? el("p", {class: "muted", style: "font-size:.85rem;margin:10px 0 0", text: "Gần đây: " + last.join(" · ")}) : null,
+    el("h3", {style: "margin:16px 0 6px", text: "Câu trả lời ngắn (tự luận)"}),
+    el("p", {class: "muted", style: "margin:0 0 10px;font-size:.92rem", text: "50 câu mỗi môn: con tự viết 1–2 câu, rồi so với đáp án mẫu và tự chấm (Đúng ý 2 điểm, một phần 1 điểm). Máy chỉ gợi ý theo từ khóa."}),
+    el("div", {class: "row"},
+      el("button", {type: "button", class: "btn primary", text: "Sử – Địa tự luận 50 câu", onclick: function () { startReview("su_tl", "5"); }}),
+      el("button", {type: "button", class: "btn primary", text: "Công nghệ tự luận 50 câu", onclick: function () { startReview("cn_tl", "5"); }})),
+    el("div", {style: "height:8px"}),
+    el("button", {type: "button", class: "btn", style: "width:100%", text: "Cả hai môn tự luận (100 câu)", onclick: function () { startReview("tl", "5"); }}));
 }
 
 function reviewCard() {
@@ -2769,7 +2929,7 @@ function renderHome() {
       el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
         text: "Đề được sinh ngẫu nhiên từ ngân hàng câu hỏi theo chương trình học kỳ I; thiết bị ghi nhớ các câu đã ra để hạn chế lặp lại. Chọn “Trọng tâm ôn tập” để cả 5 câu của một môn tập trung vào một dạng bài. Điểm lưu trên chính thiết bị và trình duyệt này, không đồng bộ giữa các thiết bị."})),
     el("p", {class: "muted", style: "font-size:.8rem;text-align:center;margin:4px 0 0"},
-      "Phiên bản 21/12/2026 (+ ôn tập Khoa học, Sử – Địa, Công nghệ) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
+      "Phiên bản 22/12/2026 (+ câu trả lời ngắn Sử – Địa, Công nghệ) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
   ]);
 }
 
@@ -2785,10 +2945,10 @@ function startRun(g, topicSel) {
 
 function startReview(part, g) {
   g = g || "5";
-  var G = GRADES[g], isDoc = !!DOC_PARTS[part], list = (isDoc ? buildDoc(part) : part === "anh" ? buildEnglish(g) : buildReview(part)).map(function (q) {
-    return {subj: q.subj, q: q.q, opts: q.opts ? shuffle(q.opts) : null, ans: q.ans, h1: q.h1, h2: q.h2, sol: q.sol, say: q.say || null, topic: q.topic};
+  var G = GRADES[g], isShort = !!SHORT_PARTS[part], isDoc = !!DOC_PARTS[part] || isShort, list = (isShort ? buildShort(part) : isDoc ? buildDoc(part) : part === "anh" ? buildEnglish(g) : buildReview(part)).map(function (q) {
+    return {subj: q.subj, kind: q.kind || null, kw: q.kw || null, q: q.q, opts: q.opts ? shuffle(q.opts) : null, ans: q.ans, h1: q.h1, h2: q.h2, sol: q.sol, say: q.say || null, topic: q.topic};
   });
-  run = {grade: g, review: part, list: list, i: 0, results: [], times: isDoc ? {khoa: 60, su: 60, cn: 60} : G.times};
+  run = {grade: g, review: part, list: list, i: 0, results: [], times: isShort ? {su: 120, cn: 120} : isDoc ? {khoa: 60, su: 60, cn: 60} : G.times};
   startQuestion();
 }
 
@@ -2825,6 +2985,9 @@ function renderQuestion() {
         onclick: function () { selectOpt(o); }},
         el("span", {class: "k", text: "ABCD".charAt(idx)}), el("span", {text: o})));
     });
+  } else if (qd.kind === "short") {
+    inputWrap = el("textarea", {class: "num", id: "shortin", rows: "4", autocomplete: "off", "aria-label": "Viết câu trả lời ngắn",
+      placeholder: "Viết câu trả lời của con (1–2 câu)…", style: "width:100%;font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line,#ccc);resize:vertical;min-height:96px"});
   } else {
     inputWrap = el("input", {type: "text", class: "num", id: "numin", inputmode: "decimal", autocomplete: "off",
       "aria-label": "Nhập đáp án là một số", placeholder: "Nhập số",
@@ -2852,7 +3015,7 @@ function renderQuestion() {
       el("div", {id: "fb"})),
     run.review ? el("button", {type: "button", class: "btn ghost", style: "width:100%", text: "Dừng bài và xem kết quả", onclick: stopReview}) : null
   ]);
-  var inp = document.getElementById("numin");
+  var inp = document.getElementById("numin") || document.getElementById("shortin");
   if (inp) inp.focus();
 }
 
@@ -2903,12 +3066,13 @@ function parseNum(s) {
   return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : null;
 }
 
-function answerText(qd) { return qd.opts ? qd.ans : fmtNum(qd.ans[0]); }
+function answerText(qd) { return qd.kind === "short" ? qd.ans : qd.opts ? qd.ans : fmtNum(qd.ans[0]); }
 
 function submitAnswer() {
   var c = run.cur, qd = run.list[run.i];
   if (c.answered) return;
   var msg = document.getElementById("msg"), user, ok;
+  if (qd.kind === "short") return submitShort(qd);
   if (qd.opts) {
     if (c.sel === null) { msg.textContent = "Hãy chọn một đáp án nhé."; return; }
     user = c.sel; ok = user === qd.ans;
@@ -2921,13 +3085,48 @@ function submitAnswer() {
   finishQuestion(ok ? "right" : "wrong", user);
 }
 
+function normVN(t) {
+  return " " + String(t).toLowerCase().replace(/đ/g, "d").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+}
+function shortSuggest(qd, text) {
+  if (!qd.kw || !qd.kw.length) return null;
+  var t = normVN(text), hit = 0;
+  qd.kw.forEach(function (grp) {
+    if (grp.some(function (k) { return t.indexOf(normVN(k)) >= 0; })) hit++;
+  });
+  var r = hit / qd.kw.length;
+  return {hit: hit, total: qd.kw.length, st: r >= 0.67 ? "right" : r >= 0.34 ? "partial" : "wrong"};
+}
+function submitShort(qd) {
+  var c = run.cur, ta = document.getElementById("shortin"), text = ta.value.trim(), msg = document.getElementById("msg");
+  if (text.length < 2) { msg.textContent = "Hãy viết câu trả lời của con trước nhé (hoặc bấm “xem lời giải”)."; return; }
+  stopTimer();
+  c.grading = true;
+  ta.disabled = true;
+  ["okbtn", "hintbtn", "skipbtn"].forEach(function (id) { var b = document.getElementById(id); if (b) b.style.display = "none"; });
+  msg.textContent = "";
+  var sg = shortSuggest(qd, text), lab = {right: "Đúng ý", partial: "Đúng một phần", wrong: "Chưa đúng"};
+  function btn(st, label) {
+    return el("button", {type: "button", class: "btn" + (sg && sg.st === st ? " primary" : ""), id: "self-" + st, text: label, onclick: function () { finishQuestion(st, text); }});
+  }
+  document.getElementById("fb").replaceChildren(
+    el("div", {class: "fb skip"},
+      el("h3", {text: "Con so với đáp án mẫu nhé"}),
+      el("p", {style: "margin:4px 0"}, el("b", {text: "Con viết: "}), text),
+      el("p", {style: "margin:4px 0"}, el("b", {text: "Đáp án mẫu: "}), qd.ans),
+      sg ? el("p", {class: "muted", style: "margin:6px 0", text: "Máy tìm thấy " + sg.hit + "/" + sg.total + " ý chính trong câu của con → gợi ý: “" + lab[sg.st] + "”. Con (hoặc ba mẹ) tự quyết định nhé."})
+         : el("p", {class: "muted", style: "margin:6px 0", text: "Câu mở: không có đáp án cố định, con tự đối chiếu với ví dụ mẫu."}),
+      el("p", {class: "sol-h", text: "Con tự chấm câu trả lời của mình:"})),
+    el("div", {class: "row"}, btn("right", "Đúng ý"), btn("partial", "Đúng một phần"), btn("wrong", "Chưa đúng")));
+}
+
 function skipQuestion() { if (!run.cur.answered) finishQuestion("skip", null); }
 
 function finishQuestion(status, user) {
   var c = run.cur, qd = run.list[run.i];
   c.answered = true;
   stopTimer();
-  var hinted = c.hint > 0, pts = status === "right" ? (hinted ? 1 : 2) : 0;
+  var hinted = c.hint > 0, pts = status === "right" ? (hinted ? 1 : 2) : status === "partial" ? 1 : 0;
   run.results.push({subj: qd.subj, q: qd.q, status: status, user: user, ans: answerText(qd), sol: qd.sol, hinted: hinted, pts: pts});
 
   document.querySelectorAll(".opt").forEach(function (b) {
@@ -2936,23 +3135,25 @@ function finishQuestion(status, user) {
     if (v === qd.ans) b.classList.add("right");
     else if (v === user) b.classList.add("wrong");
   });
-  var inp = document.getElementById("numin");
+  var inp = document.getElementById("numin") || document.getElementById("shortin");
   if (inp) inp.disabled = true;
   ["okbtn", "hintbtn", "skipbtn"].forEach(function (id) { var b = document.getElementById(id); if (b) b.disabled = true; });
   document.getElementById("msg").textContent = "";
   document.getElementById("pts").textContent = "Câu " + (run.i + 1) + "/" + run.list.length + " · " + curPts() + " điểm";
 
+  var isShort = qd.kind === "short";
   var cls = status === "right" ? "ok" : status === "wrong" ? "no" : "skip";
   var title = status === "right"
     ? (hinted ? "Đúng rồi! +1 điểm (có dùng gợi ý)" : "Chính xác! +2 điểm")
+    : status === "partial" ? "Được một phần rồi! +1 điểm"
     : status === "wrong" ? "Chưa đúng rồi, không sao đâu!" : "Con xem lời giải nhé!";
   var last = run.i + 1 >= run.list.length;
   var fb = document.getElementById("fb");
   fb.replaceChildren(
     el("div", {class: "fb " + cls},
       el("h3", {text: title}),
-      status === "wrong" ? el("p", {style: "margin:4px 0"}, el("b", {text: "Con trả lời: "}), user) : null,
-      status === "right" ? null : el("p", {style: "margin:4px 0"}, el("b", {text: "Đáp án đúng: "}), answerText(qd)),
+      (status === "wrong" || status === "partial") && user ? el("p", {style: "margin:4px 0"}, el("b", {text: "Con trả lời: "}), user) : null,
+      status === "right" && !isShort ? null : el("p", {style: "margin:4px 0"}, el("b", {text: isShort ? "Đáp án mẫu: " : "Đáp án đúng: "}), answerText(qd)),
       el("p", {class: "sol-h", text: "Cách làm và giải thích:"}),
       el("p", {class: "sol", text: qd.sol})),
     el("button", {type: "button", class: "btn primary big", id: "nextbtn", text: last ? "Xem kết quả" : "Câu tiếp theo",
@@ -3506,7 +3707,7 @@ function finishRun() {
   renderResult(total, per);
 }
 
-var RV_PART = {all: "Ôn tập 200 câu (Toán + Tiếng Việt)", toan: "Ôn tập Toán 100 câu", viet: "Ôn tập Tiếng Việt 100 câu", anh: "Ôn tập Tiếng Anh 100 câu", khoa: "Ôn tập Khoa học 50 câu", su: "Ôn tập Lịch sử – Địa lí 50 câu", cn: "Ôn tập Công nghệ 50 câu", doc: "Ôn tập đề cương 150 câu"};
+var RV_PART = {all: "Ôn tập 200 câu (Toán + Tiếng Việt)", toan: "Ôn tập Toán 100 câu", viet: "Ôn tập Tiếng Việt 100 câu", anh: "Ôn tập Tiếng Anh 100 câu", khoa: "Ôn tập Khoa học 50 câu", su: "Ôn tập Lịch sử – Địa lí 50 câu", cn: "Ôn tập Công nghệ 50 câu", doc: "Ôn tập đề cương 150 câu", su_tl: "Câu trả lời ngắn Lịch sử – Địa lí 50 câu", cn_tl: "Câu trả lời ngắn Công nghệ 50 câu", tl: "Câu trả lời ngắn Sử – Địa + Công nghệ 100 câu"};
 
 function writeCard() {
   var w = pick(WRITE5);
@@ -3532,13 +3733,14 @@ function renderResult(total, per) {
   var revCard = el("section", {class: "card"}, el("h3", {text: "Các câu cần xem lại (" + review.length + ")"}));
   if (!review.length) revCard.appendChild(el("p", {text: "Tuyệt vời! Con đã trả lời đúng tất cả các câu mà không cần gợi ý."}));
   review.forEach(function (r) {
-    var tag = r.status === "wrong" ? el("span", {class: "tag no", text: "Sai"})
+    var tag = r.status === "partial" ? el("span", {class: "tag hint", text: "Đúng một phần"})
+      : r.status === "wrong" ? el("span", {class: "tag no", text: "Sai"})
       : r.status === "skip" ? el("span", {class: "tag skip", text: "Bỏ qua"})
       : el("span", {class: "tag hint", text: "Đúng nhờ gợi ý"});
     revCard.appendChild(el("div", {class: "rv"},
       el("p", null, tag, el("span", {class: "muted", text: SUBJ[r.subj]})),
       el("p", {style: "white-space:pre-line;font-weight:500", text: r.q}),
-      r.status === "wrong" ? el("p", null, el("b", {text: "Con trả lời: "}), r.user) : null,
+      (r.status === "wrong" || r.status === "partial") && r.user ? el("p", null, el("b", {text: "Con trả lời: "}), r.user) : null,
       el("p", null, el("b", {text: "Đáp án: "}), r.ans),
       el("p", {class: "sol-h", text: "Cách làm và giải thích:"}),
       el("p", {class: "sol", text: r.sol})));
