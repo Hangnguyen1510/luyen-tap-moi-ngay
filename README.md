@@ -164,3 +164,4 @@ GitHub Pages: tạo repo công khai, tải `index.html` lên, vào Settings > Pa
 - Mục "Đề in sẵn" trong tab Sudoku (`SDK_PRINTED`): Câu 086 – Level 3 Trung bình (30 số gợi ý, nghiệm duy nhất). Có 2 nút: "Làm từ đầu" và "Tiếp tục phần bé đã viết" (8 ô bé đã điền tay, đều đúng).
 - Sửa lỗi: ván đang chơi dở và kỷ lục Sudoku nay được nạp lại khi mở lại trang (`sdkLoad()` trước đây chưa được gọi).
 - Đề in thứ hai (`c2`, 25 số gợi ý, nghiệm duy nhất; 3 ô viết tay của bé đều đúng). Trang chủ hiển thị mọi đề trong `SDK_PRINTED`.
+- Liên kết mở thẳng đề: `…/luyen-tap-moi-ngay/?sudoku=c2` (hoặc `?sudoku=c086`); nếu đang có ván dở cùng đề thì chơi tiếp.

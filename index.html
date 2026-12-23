@@ -3881,6 +3881,14 @@ function renderResult(total, per) {
 loadStore();
 sdkLoad();
 renderHome();
+(function () {          // liên kết mở thẳng đề Sudoku: ?sudoku=c2 (hoặc c086)
+  var m = /[?&]sudoku=([A-Za-z0-9]+)/.exec(location.search || "");
+  if (!m) return;
+  var ok = SDK_PRINTED.some(function (P) { return P.id === m[1]; });
+  if (!ok) return;
+  var g = sdkStore.game;
+  if (g && g.level === m[1] && !g.done) sdkResume(); else sdkStart(m[1], true);
+})();
 </script>
 </body>
 </html>
