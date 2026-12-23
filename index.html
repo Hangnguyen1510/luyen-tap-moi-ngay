@@ -2987,11 +2987,17 @@ function renderHome() {
       el("div", {style: "height:12px"}),
       el("button", {type: "button", class: "btn primary big", id: "startbtn", text: "Bắt đầu làm bài",
         onclick: function () { startRun(g, ui.topicIdx >= 0 ? opts[ui.topicIdx] : null); }})),
-    el("section", {class: "card"}, el("h3", {text: "🧩 Sudoku Câu 086 (đề in)"}),
-      el("p", {class: "muted", style: "margin:0 0 10px;font-size:.92rem", text: "Đề chép từ phiếu giấy của bé (Level 3 – Trung bình). Bấm để làm ngay."}),
-      el("div", {class: "row"},
-        el("button", {type: "button", class: "btn primary", id: "home-c086-hand", text: "Làm tiếp phần bé đã viết", onclick: function () { sdkStart("c086", true); }}),
-        el("button", {type: "button", class: "btn", id: "home-c086-fresh", text: "Làm từ đầu", onclick: function () { sdkStart("c086", false); }}))),
+    el("section", {class: "card"}, el("h3", {text: "🧩 Sudoku đề in (chép từ phiếu giấy)"}),
+      (function () {
+        var box = el("div");
+        SDK_PRINTED.forEach(function (P) {
+          box.appendChild(el("p", {style: "margin:8px 0 6px;font-weight:600", text: P.name}));
+          box.appendChild(el("div", {class: "row"},
+            el("button", {type: "button", class: "btn primary", id: "home-" + P.id + "-hand", text: "Làm tiếp phần bé đã viết", onclick: function () { sdkStart(P.id, true); }}),
+            el("button", {type: "button", class: "btn", id: "home-" + P.id + "-fresh", text: "Làm từ đầu", onclick: function () { sdkStart(P.id, false); }})));
+        });
+        return box;
+      })()),
     g === "5" ? docCard() : null,
     g === "5" ? examCard() : null,
     g === "5" ? reviewCard() : null,
@@ -3004,7 +3010,7 @@ function renderHome() {
       el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
         text: "Đề được sinh ngẫu nhiên từ ngân hàng câu hỏi theo chương trình học kỳ I; thiết bị ghi nhớ các câu đã ra để hạn chế lặp lại. Chọn “Trọng tâm ôn tập” để cả 5 câu của một môn tập trung vào một dạng bài. Điểm lưu trên chính thiết bị và trình duyệt này, không đồng bộ giữa các thiết bị."})),
     el("p", {class: "muted", style: "font-size:.8rem;text-align:center;margin:4px 0 0"},
-      "Phiên bản 22/12/2026 (+ câu trả lời ngắn, Sudoku đề in Câu 086) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
+      "Phiên bản 22/12/2026 (+ câu trả lời ngắn, Sudoku đề in) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
   ]);
 }
 
@@ -3256,7 +3262,10 @@ var SDK_LEVELS = [
 var SDK_PRINTED = [
   {id: "c086", name: "Câu 086 · Level 3 – Trung bình", n: 9, br: 3, bc: 3, clues: 30, note: "Đề in · 30 số gợi ý · kỹ thuật ô khóa / bộ đôi",
    puz: "073098002800120700600000000960500034050000000384010000005007040000960005406050300",
-   hand: {0: 5, 10: 4, 11: 9, 32: 2, 63: 7, 65: 8, 68: 4, 77: 1}}
+   hand: {0: 5, 10: 4, 11: 9, 32: 2, 63: 7, 65: 8, 68: 4, 77: 1}},
+  {id: "c2", name: "Đề in thứ hai (25 số gợi ý)", n: 9, br: 3, bc: 3, clues: 25, note: "Đề in · 25 số gợi ý · khó hơn Câu 086",
+   puz: "007000009800200000010390060070001005040050000300080400080020091001007600402000000",
+   hand: {36: 1, 52: 1, 54: 7}}
 ];
 function sdkLevel(id) {
   var i;
