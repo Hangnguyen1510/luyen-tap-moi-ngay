@@ -165,3 +165,4 @@ GitHub Pages: tạo repo công khai, tải `index.html` lên, vào Settings > Pa
 - Sửa lỗi: ván đang chơi dở và kỷ lục Sudoku nay được nạp lại khi mở lại trang (`sdkLoad()` trước đây chưa được gọi).
 - Đề in thứ hai (`c2`, 25 số gợi ý, nghiệm duy nhất; 3 ô viết tay của bé đều đúng). Trang chủ hiển thị mọi đề trong `SDK_PRINTED`.
 - Liên kết mở thẳng đề: `…/luyen-tap-moi-ngay/?sudoku=c2` (hoặc `?sudoku=c086`); nếu đang có ván dở cùng đề thì chơi tiếp.
+- Gợi ý Sudoku nay có 2 kiểu để chọn: "🧭 Cách làm tiếp" (chỉ ra bước suy luận kế tiếp – ô duy nhất, số duy nhất trong hàng/cột/khối, bộ đôi – tô ô đích màu xanh, không điền số) và "🔢 Cho biết số" (điền luôn ô). Cả hai đều tính là 1 lần dùng gợi ý; nếu đang có ô sai thì yêu cầu sửa trước.

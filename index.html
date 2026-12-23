@@ -114,6 +114,12 @@ input.num{width:100%;min-height:56px;font:600 1.4rem var(--font-d);border-radius
 .sdk .cell.rel{background:var(--accent-soft)}.sdk .cell.given.rel{background:var(--line)}
 .sdk .cell.same{background:var(--warn-soft)}
 .sdk .cell.sel{background:var(--accent);color:var(--accent-ink)}
+.sdk .cell.tg{box-shadow:inset 0 0 0 4px var(--good,#1a9d5b);background:var(--good-soft,#d9f4e5)}
+.sdk .cell.hl{background:var(--warn-soft)}
+.hintbox{border:2px solid var(--accent);border-radius:12px;padding:10px;margin:0 0 10px;background:var(--accent-soft)}
+.hintbox p{margin:0 0 8px;font-size:.92rem}
+.hintbox .row .btn{flex:1 1 140px}
+.sdkexp{margin:8px 0 0;padding:10px;border-radius:10px;background:var(--card);border:2px solid var(--good,#1a9d5b);font-size:.95rem;line-height:1.45}
 .sdk .cell.bad{color:var(--bad);background:var(--bad-soft)}
 .sdk .cell.br{border-right:2px solid var(--ink)}.sdk .cell.bb{border-bottom:2px solid var(--ink)}
 .sdk .nt{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font:500 .55rem var(--font);color:var(--muted)}
@@ -3443,6 +3449,8 @@ function sdkRender(keep) {
       if (sr === r || sc === c || (sr - sr % L.br === r - r % L.br && sc - sc % L.bc === c - c % L.bc)) cls += " rel";
     }
     if (v && v === sv && i !== sdk.sel) cls += " same";
+    if (sdk.hl && sdk.hl.cells.indexOf(i) >= 0 && i !== sdk.hl.target) cls += " hl";
+    if (sdk.hl && sdk.hl.target === i) cls += " tg";
     if (c % L.bc === L.bc - 1 && c !== n - 1) cls += " br";
     if (r % L.br === L.br - 1 && r !== n - 1) cls += " bb";
     if (!given && v && (sdkConflict(L, i) || (sdk.checked && v !== sdk.sol[i]))) cls += " bad";
@@ -3487,8 +3495,15 @@ function sdkRender(keep) {
         el("button", {type: "button", class: "btn" + (sdk.noteMode ? " primary" : ""), "aria-pressed": String(sdk.noteMode),
           text: "✏️ Ghi chú: " + (sdk.noteMode ? "Bật" : "Tắt"), onclick: function () { sdk.noteMode = !sdk.noteMode; sdkRender(true); }}),
         el("button", {type: "button", class: "btn", text: "⌫ Xóa ô", onclick: function () { sdkInput(0); }}),
-        el("button", {type: "button", class: "btn", text: "💡 Gợi ý ô", onclick: sdkHint}),
+        el("button", {type: "button", class: "btn" + (sdk.hintOpen ? " primary" : ""), id: "sdk-hint", text: "💡 Gợi ý", "aria-expanded": String(!!sdk.hintOpen),
+          onclick: function () { sdk.hintOpen = !sdk.hintOpen; sdkRender(true); }}),
         el("button", {type: "button", class: "btn", text: "✔ Kiểm tra", onclick: sdkCheck})),
+      sdk.hintOpen ? el("div", {class: "hintbox"},
+        el("p", {text: "Con muốn được gợi ý kiểu nào? (cả hai đều tính là 1 lần dùng gợi ý)"}),
+        el("div", {class: "row"},
+          el("button", {type: "button", class: "btn primary", id: "hint-method", text: "🧭 Cách làm tiếp", onclick: sdkHintMethod}),
+          el("button", {type: "button", class: "btn", id: "hint-number", text: "🔢 Cho biết số", onclick: sdkHint}))) : null,
+      sdk.expl ? el("div", {class: "sdkexp", id: "sdkexp", role: "status", text: sdk.expl}) : null,
       el("p", {id: "sdkmsg", class: "muted", role: "status", style: "min-height:1.4em;margin:8px 0 0"}),
       el("div", {class: "row"},
         el("button", {type: "button", class: "btn ghost", text: "Đổi cấp độ", onclick: function () { sdkPersist(); renderSudokuMenu(); }}),
@@ -3500,7 +3515,7 @@ function sdkInput(d) {
   if (sdk.done) return;
   var i = sdk.sel; if (i < 0) { sdkMsg("Hãy chạm vào một ô trống trước nhé."); return; }
   if (sdk.puz[i]) { sdkMsg("Ô này là số cho sẵn, không sửa được."); return; }
-  sdk.checked = false;
+  sdk.checked = false; sdk.hl = null; sdk.expl = "";
   if (d === 0) { sdk.cur[i] = 0; sdk.notes[i] = []; }
   else if (sdk.noteMode) {
     var a = sdk.notes[i], p = a.indexOf(d);
@@ -3542,9 +3557,113 @@ function sdkHint() {
     if (i < 0) return;
   }
   sdk.sel = i; sdk.cur[i] = sdk.sol[i]; sdk.notes[i] = []; sdk.hints++; sdk.checked = false;
+  sdk.hl = null; sdk.expl = ""; sdk.hintOpen = false;
   sdkClearNotes(i, sdk.sol[i]);
   sdkAfter();
-  sdkMsg("Đã điền giúp một ô.");
+  sdkMsg("Đã điền giúp một ô: hàng " + (((i / sdkLevel(sdk.level).n) | 0) + 1) + ", cột " + (i % sdkLevel(sdk.level).n + 1) + " là số " + sdk.sol[i] + ".");
+}
+
+/* ---- Gợi ý "cách làm tiếp": tìm bước suy luận kế tiếp trên bảng hiện tại, KHÔNG điền số ---- */
+function sdkUnits(L) {
+  var n = L.n, u = [], r, c, k, cells;
+  for (r = 0; r < n; r++) { cells = []; for (c = 0; c < n; c++) cells.push(r * n + c); u.push({name: "hàng " + (r + 1), cells: cells, kind: "row"}); }
+  for (c = 0; c < n; c++) { cells = []; for (r = 0; r < n; r++) cells.push(r * n + c); u.push({name: "cột " + (c + 1), cells: cells, kind: "col"}); }
+  var nb = 0;
+  for (var br = 0; br < n; br += L.br) for (var bc = 0; bc < n; bc += L.bc) {
+    cells = []; for (r = 0; r < L.br; r++) for (k = 0; k < L.bc; k++) cells.push((br + r) * n + bc + k);
+    nb++; u.push({name: "khối " + nb + " (ô lớn " + (br / L.br + 1) + "-" + (bc / L.bc + 1) + ")", cells: cells, kind: "box"});
+  }
+  return u;
+}
+function sdkCellName(n, i) { return "hàng " + (((i / n) | 0) + 1) + ", cột " + (i % n + 1); }
+function sdkNextStep() {
+  var L = sdkLevel(sdk.level), n = L.n, N = n * n, units = sdkUnits(L), cur = sdk.cur, i, j, d, u;
+  var cand = [];
+  function peers(i) { var out = [], r = (i / n) | 0, c = i % n, k;
+    for (k = 0; k < N; k++) { var kr = (k / n) | 0, kc = k % n;
+      if (k !== i && (kr === r || kc === c || (kr - kr % L.br === r - r % L.br && kc - kc % L.bc === c - c % L.bc))) out.push(k); }
+    return out; }
+  var P = []; for (i = 0; i < N; i++) P.push(peers(i));
+  for (i = 0; i < N; i++) {
+    cand.push([]);
+    if (cur[i]) continue;
+    var seen = {}; P[i].forEach(function (k) { if (cur[k]) seen[cur[k]] = 1; });
+    for (d = 1; d <= n; d++) if (!seen[d]) cand[i].push(d);
+  }
+  function single() {
+    for (i = 0; i < N; i++) if (!cur[i] && cand[i].length === 1) {
+      d = cand[i][0];
+      var seenList = []; P[i].forEach(function (k) { if (cur[k] && seenList.indexOf(cur[k]) < 0) seenList.push(cur[k]); });
+      seenList.sort();
+      return {cell: i, d: d, cells: [i],
+        text: "Nhìn ô ở " + sdkCellName(n, i) + ": hàng, cột và khối chứa nó đã có các số " + seenList.join(", ") + ". Chỉ còn thiếu số " + d + " nên ô này là " + d + "."};
+    }
+    for (var ui = 0; ui < units.length; ui++) {
+      u = units[ui];
+      for (d = 1; d <= n; d++) {
+        var has = u.cells.some(function (k) { return cur[k] === d; });
+        if (has) continue;
+        var pos = u.cells.filter(function (k) { return !cur[k] && cand[k].indexOf(d) >= 0; });
+        if (pos.length === 1) return {cell: pos[0], d: d, cells: u.cells,
+          text: "Trong " + u.name + " còn thiếu số " + d + ". Các ô trống khác của " + (u.kind === "box" ? "khối" : u.kind === "row" ? "hàng" : "cột") + " này đều bị chặn vì cùng hàng, cột hoặc khối đã có số " + d + ". Chỉ ô ở " + sdkCellName(n, pos[0]) + " đặt được " + d + "."};
+      }
+    }
+    return null;
+  }
+  var st = single();
+  if (st) return st;
+  // Bộ đôi (naked pair): 2 ô cùng một đơn vị chỉ còn đúng 2 khả năng giống nhau → loại 2 số đó khỏi các ô còn lại
+  for (var round = 0; round < 6; round++) {
+    var changed = null;
+    for (var ui2 = 0; ui2 < units.length && !changed; ui2++) {
+      u = units[ui2];
+      var emp = u.cells.filter(function (k) { return !cur[k] && cand[k].length === 2; });
+      for (var a = 0; a < emp.length && !changed; a++) for (var b = a + 1; b < emp.length && !changed; b++) {
+        var A = cand[emp[a]], B = cand[emp[b]];
+        if (A[0] !== B[0] || A[1] !== B[1]) continue;
+        var rm = [];
+        u.cells.forEach(function (k) { if (k !== emp[a] && k !== emp[b] && !cur[k]) {
+          var before = cand[k].length; cand[k] = cand[k].filter(function (x) { return x !== A[0] && x !== A[1]; });
+          if (cand[k].length !== before) rm.push(k); } });
+        if (rm.length) changed = {pair: [emp[a], emp[b]], nums: A.slice(), unit: u};
+      }
+    }
+    if (!changed) break;
+    var s2 = single();
+    if (s2) {
+      s2.cells = s2.cells.concat(changed.pair);
+      s2.text = "Kỹ thuật bộ đôi: trong " + changed.unit.name + ", hai ô ở " + sdkCellName(n, changed.pair[0]) + " và " + sdkCellName(n, changed.pair[1]) +
+        " đều chỉ còn khả năng " + changed.nums[0] + " hoặc " + changed.nums[1] + ". Vậy hai số " + changed.nums[0] + ", " + changed.nums[1] +
+        " thuộc về hai ô đó, nên các ô khác trong " + changed.unit.name + " không thể là " + changed.nums[0] + " hay " + changed.nums[1] +
+        ". Sau khi loại bỏ, " + (s2.cells.length > 2 ? "ô ở " + sdkCellName(n, s2.cell) + " chỉ còn đặt được số " + s2.d + "." : "");
+      s2.pair = changed.pair;
+      return s2;
+    }
+  }
+  return null;
+}
+function sdkHintMethod() {
+  if (sdk.done) return;
+  var L = sdkLevel(sdk.level), n = L.n, i, bad = [];
+  for (i = 0; i < sdk.cur.length; i++) if (sdk.cur[i] && sdk.cur[i] !== sdk.sol[i]) bad.push(i);
+  sdk.hintOpen = false;
+  if (bad.length) {
+    sdk.checked = true; sdk.hl = null; sdk.expl = "";
+    sdkRender(true);
+    sdkMsg("Bảng đang có " + bad.length + " ô điền sai (tô đỏ). Con sửa các ô đó trước, rồi xin gợi ý cách làm tiếp nhé.");
+    return;
+  }
+  var st = sdkNextStep();
+  if (!st) {
+    sdk.hl = null; sdk.expl = "Bước này cần kỹ thuật nâng cao hơn (ví dụ: bộ ba, X-wing…) nên máy chưa chỉ cách được. Con thử ghi chú các số có thể điền, hoặc bấm “Cho biết số”.";
+    sdkRender(true); return;
+  }
+  sdk.hints++;
+  sdk.sel = st.cell; sdk.hl = {cells: st.cells, target: st.cell};
+  sdk.expl = "🧭 " + st.text + " (Con tự điền số " + st.d + " vào ô màu xanh nhé.)";
+  sdkPersist();
+  sdkRender(true);
+  var el2 = document.getElementById("sdkexp"); if (el2 && el2.scrollIntoView) { try { el2.scrollIntoView({block: "nearest"}); } catch (e) {} }
 }
 function sdkCheck() {
   if (sdk.done) return;
