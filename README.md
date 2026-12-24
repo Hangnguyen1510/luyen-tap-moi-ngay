@@ -166,3 +166,8 @@ GitHub Pages: tạo repo công khai, tải `index.html` lên, vào Settings > Pa
 - Đề in thứ hai (`c2`, 25 số gợi ý, nghiệm duy nhất; 3 ô viết tay của bé đều đúng). Trang chủ hiển thị mọi đề trong `SDK_PRINTED`.
 - Liên kết mở thẳng đề: `…/luyen-tap-moi-ngay/?sudoku=c2` (hoặc `?sudoku=c086`); nếu đang có ván dở cùng đề thì chơi tiếp.
 - Gợi ý Sudoku nay có 2 kiểu để chọn: "🧭 Cách làm tiếp" (chỉ ra bước suy luận kế tiếp – ô duy nhất, số duy nhất trong hàng/cột/khối, bộ đôi – tô ô đích màu xanh, không điền số) và "🔢 Cho biết số" (điền luôn ô). Cả hai đều tính là 1 lần dùng gợi ý; nếu đang có ô sai thì yêu cầu sửa trước.
+
+### 7.9 Ôn thi HKI lớp 2 (Toán 50 + Tiếng Việt 50)
+- Thẻ "Ôn thi học kỳ I · Lớp 2" (chỉ hiện ở lớp 2): Toán 50 câu, Tiếng Việt 50 câu, hoặc cả hai (100 câu). Điểm lưu riêng trong `store.rev`.
+- Toán (sinh ngẫu nhiên, đề mới mỗi lần): cộng/trừ qua 10 (4+4), cộng/trừ có nhớ trong 100 (5+5), tìm x (5), nhiều hơn/ít hơn (4), thêm/bớt (3), số và so sánh (3), đơn vị đo (3), đường gấp khúc (3), **xem đồng hồ (6)**, **xem lịch (5)**.
+- Tiếng Việt (55 câu, mỗi lần bốc 50): chính tả, từ chỉ sự vật/hoạt động/đặc điểm, từ trái nghĩa/cùng nghĩa, câu và dấu câu, đọc hiểu 2 đoạn. Nội dung theo chương trình lớp 2 phổ thông (chưa có đề cương riêng của lớp).

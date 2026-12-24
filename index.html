@@ -2744,6 +2744,190 @@ function buildShort(part) {
 }
 //SHORT-END
 
+//L2-START
+/* ================= ÔN TẬP HỌC KỲ I · LỚP 2: Toán 50 câu + Tiếng Việt 50 câu =================
+   (Chương trình lớp 2 phổ thông; chưa có đề cương riêng của lớp nên bám các nội dung thường gặp ở HK I.) */
+var L2_NAMES = ["Lan", "Nam", "Hoa", "Minh", "Mai", "Tú", "Bình", "An"], L2_THINGS = ["viên bi", "quyển vở", "bông hoa", "quả cam", "cái kẹo", "chiếc bút"];
+function l2name2() { var a = pick(L2_NAMES), b = pick(L2_NAMES); while (b === a) b = pick(L2_NAMES); return [a, b]; }
+var L2T = [];
+function L2(n, topic, fn) { L2T.push({n: n, topic: topic, fn: fn}); }
+
+L2(4, "Cộng qua 10", function () {
+  var a = ri(6, 9), b = ri(2, 9); while (a + b <= 10) b = ri(2, 9);
+  var t = 10 - a;
+  return NUM("Tính: " + a + " + " + b + " = ?", a + b, "Tách số " + b + " để cùng " + a + " tạo thành 10.", "Lấy " + a + " + " + t + " = 10, phần còn lại của " + b + " là " + (b - t) + ".",
+    a + " + " + b + ": " + a + " + " + t + " = 10, rồi 10 + " + (b - t) + " = " + (a + b) + ".");
+});
+L2(4, "Trừ qua 10", function () {
+  var a = ri(11, 18), b = ri(a - 10 + 1, 9), u = a - 10;
+  return NUM("Tính: " + a + " − " + b + " = ?", a - b, "Trừ đi phần đơn vị để về 10 trước.", "Lấy " + a + " − " + u + " = 10, rồi 10 − " + (b - u) + ".",
+    a + " − " + b + ": " + a + " − " + u + " = 10, rồi 10 − " + (b - u) + " = " + (a - b) + ".");
+});
+L2(5, "Cộng có nhớ trong phạm vi 100", function () {
+  var a, b; do { a = ri(14, 79); b = ri(12, 79); } while (a % 10 + b % 10 < 10 || a + b > 100);
+  return NUM("Tính: " + a + " + " + b + " = ?", a + b, "Đặt tính rồi tính; cộng hàng đơn vị trước, nhớ 1 sang hàng chục.", "Hàng đơn vị: " + (a % 10) + " + " + (b % 10) + " = " + (a % 10 + b % 10) + ", viết " + ((a % 10 + b % 10) % 10) + " nhớ 1.",
+    "Đơn vị: " + (a % 10) + " + " + (b % 10) + " = " + (a % 10 + b % 10) + ", viết " + ((a % 10 + b % 10) % 10) + " nhớ 1. Chục: " + ((a / 10) | 0) + " + " + ((b / 10) | 0) + " + 1 = " + (((a / 10) | 0) + ((b / 10) | 0) + 1) + ". Vậy " + a + " + " + b + " = " + (a + b) + ".");
+});
+L2(5, "Trừ có nhớ trong phạm vi 100", function () {
+  var a, b; do { a = ri(31, 95); b = ri(12, a - 5); } while (a % 10 >= b % 10 || a - b < 1);
+  return NUM("Tính: " + a + " − " + b + " = ?", a - b, "Hàng đơn vị không đủ trừ thì mượn 1 chục.", "Hàng đơn vị: " + (10 + a % 10) + " − " + (b % 10) + " = " + (10 + a % 10 - b % 10) + " (nhớ 1).",
+    "Đơn vị: " + (10 + a % 10) + " − " + (b % 10) + " = " + (10 + a % 10 - b % 10) + ", nhớ 1. Chục: " + ((a / 10) | 0) + " − (" + ((b / 10) | 0) + " + 1) = " + (((a / 10) | 0) - ((b / 10) | 0) - 1) + ". Vậy " + a + " − " + b + " = " + (a - b) + ".");
+});
+L2(5, "Tìm số chưa biết", function () {
+  var t = ri(0, 2), a = ri(12, 60), b = ri(11, 35), c;
+  if (t === 0) { c = a + b; return NUM("Tìm x: x + " + b + " = " + c, a, "Số hạng chưa biết = tổng − số hạng đã biết.", c + " − " + b + " = ?", "x = " + c + " − " + b + " = " + a + "."); }
+  if (t === 1) { c = a; return NUM("Tìm x: x − " + b + " = " + c, a + b, "Số bị trừ = hiệu + số trừ.", c + " + " + b + " = ?", "x = " + c + " + " + b + " = " + (a + b) + "."); }
+  c = a; var big = a + b; return NUM("Tìm x: " + big + " − x = " + c, b, "Số trừ = số bị trừ − hiệu.", big + " − " + c + " = ?", "x = " + big + " − " + c + " = " + b + ".");
+});
+L2(4, "Bài toán nhiều hơn, ít hơn", function () {
+  var p = l2name2(), th = pick(L2_THINGS), a = ri(25, 70), b = ri(4, 20), more = Math.random() < 0.5;
+  if (more) return NUM(p[0] + " có " + a + " " + th + ". " + p[1] + " có nhiều hơn " + p[0] + " " + b + " " + th + ". Hỏi " + p[1] + " có bao nhiêu " + th + "?", a + b,
+    "“Nhiều hơn” thì làm phép cộng.", a + " + " + b + " = ?", "Số " + th + " của " + p[1] + ": " + a + " + " + b + " = " + (a + b) + ".");
+  return NUM(p[0] + " có " + a + " " + th + ". " + p[1] + " có ít hơn " + p[0] + " " + b + " " + th + ". Hỏi " + p[1] + " có bao nhiêu " + th + "?", a - b,
+    "“Ít hơn” thì làm phép trừ.", a + " − " + b + " = ?", "Số " + th + " của " + p[1] + ": " + a + " − " + b + " = " + (a - b) + ".");
+});
+L2(3, "Bài toán thêm, bớt", function () {
+  var nm = pick(L2_NAMES), th = pick(L2_THINGS), a = ri(20, 70), b = ri(6, 19), add = Math.random() < 0.5;
+  if (add) return NUM(nm + " có " + a + " " + th + ", được tặng thêm " + b + " " + th + ". Hỏi " + nm + " có tất cả bao nhiêu " + th + "?", a + b, "“Thêm”, “tất cả” là phép cộng.", a + " + " + b + " = ?", a + " + " + b + " = " + (a + b) + " " + th + ".");
+  return NUM(nm + " có " + a + " " + th + ", đã cho bạn " + b + " " + th + ". Hỏi " + nm + " còn lại bao nhiêu " + th + "?", a - b, "“Cho đi”, “còn lại” là phép trừ.", a + " − " + b + " = ?", a + " − " + b + " = " + (a - b) + " " + th + ".");
+});
+L2(3, "Số và so sánh", function () {
+  var t = ri(0, 3), n = ri(21, 98);
+  if (t === 0) return MC("Số liền sau của " + n + " là số nào?", n + 1, [n - 1, n + 2, n + 10], "Số liền sau lớn hơn số đó 1 đơn vị.", n + " + 1 = ?", "Số liền sau của " + n + " là " + (n + 1) + ".");
+  if (t === 1) return MC("Số liền trước của " + n + " là số nào?", n - 1, [n + 1, n - 2, n - 10], "Số liền trước bé hơn số đó 1 đơn vị.", n + " − 1 = ?", "Số liền trước của " + n + " là " + (n - 1) + ".");
+  if (t === 2) { var a = ri(2, 9), b = ri(1, 9), v = a * 10 + b; return MC("Số gồm " + a + " chục và " + b + " đơn vị là số nào?", v, [b * 10 + a, v + 10, v - 1], "Chữ số hàng chục viết trước, hàng đơn vị viết sau.", a + " chục = " + a * 10, a + " chục và " + b + " đơn vị là " + v + "."); }
+  var x = ri(20, 80), y = x + ri(3, 15), z = ri(20, 90); while (z === x || z === y) z = ri(20, 90);
+  var mx = Math.max(x, y, z);
+  return MC("Số nào lớn nhất trong các số: " + x + ", " + y + ", " + z + "?", mx, [x, y, z].filter(function (v) { return v !== mx; }).concat([mx - 10]), "So sánh chữ số hàng chục trước, nếu bằng nhau thì so sánh hàng đơn vị.", "Hàng chục lớn nhất là số lớn nhất.", "Số lớn nhất là " + mx + ".");
+});
+L2(3, "Đơn vị đo", function () {
+  var t = ri(0, 3);
+  if (t === 0) { var a = ri(2, 9); return NUM(a + " dm = ... cm", a * 10, "1 dm = 10 cm.", a + " × 10 = ?", a + " dm = " + a + " × 10 = " + a * 10 + " cm."); }
+  if (t === 1) { var b = ri(2, 9); return NUM(b * 10 + " cm = ... dm", b, "10 cm = 1 dm.", b * 10 + " : 10 = ?", b * 10 + " cm = " + b + " dm."); }
+  if (t === 2) { var p = ri(12, 45), q = ri(8, 35); return NUM("Bao gạo nặng " + p + " kg, bao ngô nặng " + q + " kg. Cả hai bao nặng bao nhiêu ki-lô-gam?", p + q, "Cả hai bao: làm phép cộng.", p + " + " + q + " = ?", p + " + " + q + " = " + (p + q) + " kg."); }
+  var u = ri(30, 60), w = ri(8, 25); return NUM("Thùng có " + u + " lít nước, đã dùng " + w + " lít. Hỏi thùng còn bao nhiêu lít nước?", u - w, "Còn lại: làm phép trừ.", u + " − " + w + " = ?", u + " − " + w + " = " + (u - w) + " lít.");
+});
+L2(3, "Hình học", function () {
+  var t = ri(0, 1), a = ri(3, 12), b = ri(3, 12), c = ri(3, 12);
+  if (t === 0) return NUM("Đường gấp khúc ABC có AB = " + a + " cm, BC = " + b + " cm. Độ dài đường gấp khúc ABC là bao nhiêu xăng-ti-mét?", a + b, "Độ dài đường gấp khúc là tổng độ dài các đoạn thẳng.", a + " + " + b + " = ?", a + " + " + b + " = " + (a + b) + " cm.");
+  return NUM("Đường gấp khúc ABCD có AB = " + a + " cm, BC = " + b + " cm, CD = " + c + " cm. Độ dài đường gấp khúc ABCD là bao nhiêu xăng-ti-mét?", a + b + c, "Cộng độ dài cả ba đoạn thẳng.", a + " + " + b + " + " + c + " = ?", a + " + " + b + " + " + c + " = " + (a + b + c) + " cm.");
+});
+var L2_DAYS = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ nhật"];
+L2(6, "Xem đồng hồ", function () {
+  var t = ri(0, 5), h = ri(1, 11);
+  if (t === 0) return MC("Kim ngắn chỉ số " + h + ", kim dài chỉ số 12. Đồng hồ chỉ mấy giờ?", h + " giờ", [(h % 12 + 1) + " giờ", ((h + 5) % 12 + 1) + " giờ", h + " giờ 30 phút"], "Kim dài chỉ số 12 thì là đúng giờ.", "Kim ngắn chỉ số mấy thì là mấy giờ.", "Kim dài ở số 12 nên là " + h + " giờ đúng.");
+  if (t === 1) return MC("Kim ngắn ở giữa số " + h + " và số " + (h % 12 + 1) + ", kim dài chỉ số 6. Đồng hồ chỉ mấy giờ?", h + " giờ 30 phút", [h + " giờ", (h % 12 + 1) + " giờ", (h % 12 + 1) + " giờ 30 phút"], "Kim dài chỉ số 6 là 30 phút (rưỡi).", "Kim ngắn chưa tới số " + (h % 12 + 1) + " nên vẫn là " + h + " giờ.", h + " giờ 30 phút (còn gọi là " + h + " giờ rưỡi).");
+  if (t === 2) { var c = ri(13, 18); return MC(c + " giờ còn gọi là mấy giờ?", (c - 12) + " giờ chiều", [(c - 11) + " giờ chiều", (c - 12) + " giờ sáng", c + " giờ sáng"], "Sau 12 giờ trưa, ta tính tiếp 13, 14, 15… giờ.", c + " − 12 = ?", c + " giờ = " + c + " − 12 = " + (c - 12) + " giờ chiều."); }
+  if (t === 3) { var st = ri(6, 8), d = ri(2, 4), nm = pick(L2_NAMES); return NUM(nm + " đi học lúc " + st + " giờ sáng và tan học lúc " + (st + d) + " giờ. " + nm + " học ở trường trong bao nhiêu giờ?", d, "Lấy giờ về trừ giờ đi.", (st + d) + " − " + st + " = ?", (st + d) + " − " + st + " = " + d + " giờ."); }
+  if (t === 4) { var a = ri(1, 6), k = ri(2, 5); return MC("Bây giờ là " + a + " giờ. Sau " + k + " giờ nữa là mấy giờ?", (a + k) + " giờ", [(a + k + 1) + " giờ", (a + k - 1) + " giờ", Math.max(1, a - k + 6) + " giờ"], "Thêm giờ thì làm phép cộng.", a + " + " + k + " = ?", a + " + " + k + " = " + (a + k) + " giờ.");
+  }
+  return NUM("Một ngày có bao nhiêu giờ?", 24, "Một ngày có cả ngày và đêm.", "Nhớ: 1 ngày = 24 giờ.", "Một ngày có 24 giờ.");
+});
+L2(5, "Xem lịch", function () {
+  var t = ri(0, 5), i = ri(0, 5);
+  if (t === 0) return MC("Hôm nay là " + L2_DAYS[i] + ". Ngày mai là thứ mấy?", L2_DAYS[i + 1], L2_DAYS.filter(function (d, k) { return k !== i + 1; }).slice(0, 3), "Ngày mai là ngày liền sau hôm nay.", "Sau " + L2_DAYS[i] + " là ngày nào?", "Sau " + L2_DAYS[i] + " là " + L2_DAYS[i + 1] + ".");
+  if (t === 1) { var j = ri(1, 6); return MC("Hôm nay là " + L2_DAYS[j] + ". Hôm qua là thứ mấy?", L2_DAYS[j - 1], L2_DAYS.filter(function (d, k) { return k !== j - 1; }).slice(0, 3), "Hôm qua là ngày liền trước hôm nay.", "Trước " + L2_DAYS[j] + " là ngày nào?", "Trước " + L2_DAYS[j] + " là " + L2_DAYS[j - 1] + "."); }
+  if (t === 2) { var m = pick([[9, 30], [10, 31], [11, 30], [12, 31], [1, 31], [3, 31], [4, 30]]); return NUM("Tháng " + m[0] + " có bao nhiêu ngày?", m[1], "Nhớ các tháng có 30 ngày: 4, 6, 9, 11; các tháng còn lại (trừ tháng 2) có 31 ngày.", "Tháng " + m[0] + " có 30 hay 31 ngày?", "Tháng " + m[0] + " có " + m[1] + " ngày.");}
+  if (t === 3) { var d = ri(2, 20), w = pick(L2_DAYS); return MC("Trên tờ lịch tháng 12, ngày " + d + " là " + w + ". Ngày " + (d + 7) + " tháng 12 là thứ mấy?", w, L2_DAYS.filter(function (x) { return x !== w; }).slice(0, 3), "Một tuần có 7 ngày nên sau 7 ngày thì lại cùng thứ.", d + " + 7 = " + (d + 7), "Ngày " + (d + 7) + " cách ngày " + d + " đúng 7 ngày (1 tuần) nên cũng là " + w + "."); }
+  if (t === 4) { var f = ri(2, 20); return NUM("Thứ Sáu tuần này là ngày " + f + ". Thứ Sáu tuần sau là ngày mấy?", f + 7, "Một tuần có 7 ngày.", f + " + 7 = ?", "Thứ Sáu tuần sau là ngày " + f + " + 7 = " + (f + 7) + "."); }
+  return NUM("Một năm có bao nhiêu tháng?", 12, "Đếm từ tháng Một đến tháng Mười hai.", "Nhớ: 1 năm = 12 tháng.", "Một năm có 12 tháng.");
+});
+
+var L2V = [];
+function V2(topic, arr) { arr.forEach(function (x) { L2V.push({topic: topic, q: x[0], ans: x[1], wr: x[2], sol: x[3]}); }); }
+V2("Chính tả", [
+["Từ nào viết đúng chính tả?", "giọt sương", ["dọt sương", "giọt xương", "rọt sương"], "Viết là “giọt sương” (gi)."],
+["Từ nào viết đúng chính tả?", "chăm chỉ", ["trăm chỉ", "chăm trỉ", "trăm trỉ"], "Viết là “chăm chỉ” (ch)."],
+["Từ nào viết đúng chính tả?", "nghỉ ngơi", ["ngỉ ngơi", "nghĩ ngơi", "nghỉ nghơi"], "“nghỉ ngơi”: ngh đứng trước e, ê, i; “ngơi” viết ng."],
+["Điền ng hay ngh: …ỉ hè", "ngh", ["ng", "g", "gh"], "Trước chữ i viết “ngh”: nghỉ hè."],
+["Điền g hay gh: …ế gỗ", "gh", ["g", "ng", "ngh"], "Trước chữ ê viết “gh”: ghế gỗ."],
+["Điền c hay k: …ính yêu", "k", ["c", "q", "kh"], "Trước chữ i viết “k”: kính yêu."],
+["Điền c hay k: …on cá", "c", ["k", "q", "g"], "Trước chữ o viết “c”: con cá."],
+["Điền l hay n: …ớp học", "l", ["n", "ch", "tr"], "Viết là “lớp học”."],
+["Điền ch hay tr: …ường học", "tr", ["ch", "s", "x"], "Viết là “trường học”."],
+["Điền s hay x: …ách vở", "s", ["x", "ch", "tr"], "Viết là “sách vở”."],
+["Điền r, d hay gi: …ổ rá — chọn chữ đúng cho “…ổ”", "r", ["d", "gi", "g"], "Viết là “rổ rá”."],
+["Điền i hay y: …ên tâm", "y", ["i", "iê", "ia"], "Viết là “yên tâm”."],
+["Từ nào viết đúng chính tả?", "sáng sớm", ["xáng sớm", "sáng xớm", "xáng xớm"], "Viết là “sáng sớm” (s)."]
+]);
+V2("Từ chỉ sự vật, hoạt động, đặc điểm", [
+["Từ nào chỉ sự vật?", "bàn học", ["chạy", "đẹp", "nhanh"], "“bàn học” là tên đồ vật nên chỉ sự vật."],
+["Từ nào chỉ hoạt động?", "đọc", ["xanh", "thước kẻ", "cao"], "“đọc” là việc làm nên chỉ hoạt động."],
+["Từ nào chỉ đặc điểm?", "ngoan ngoãn", ["học bài", "cái bút", "múa hát"], "“ngoan ngoãn” nói về tính nết nên chỉ đặc điểm."],
+["Nhóm nào gồm toàn từ chỉ sự vật?", "bút, thước, cặp sách, bảng", ["chạy, nhảy, bơi, hát", "đỏ, xanh, vàng, tím", "đọc, viết, vẽ, bàn"], "Bút, thước, cặp sách, bảng đều là đồ vật."],
+["Nhóm nào gồm toàn từ chỉ hoạt động?", "chạy, nhảy, bơi, hát", ["bút, thước, cặp, bảng", "cao, thấp, béo, gầy", "xe đạp, ô tô, tàu, thuyền"], "Chạy, nhảy, bơi, hát là các việc làm."],
+["Trong câu “Em bé ngủ ngon lành.”, từ chỉ hoạt động là:", "ngủ", ["em bé", "ngon lành", "ngon"], "“ngủ” là việc làm của em bé."],
+["Trong câu “Chú mèo con rất đáng yêu.”, từ chỉ sự vật là:", "mèo", ["rất", "đáng yêu", "con"], "“mèo” là tên con vật."],
+["Trong câu “Hoa hồng nở đỏ thắm.”, từ chỉ đặc điểm là:", "đỏ thắm", ["hoa hồng", "nở", "hoa"], "“đỏ thắm” nói về màu sắc của hoa."],
+["Từ nào chỉ người?", "bác sĩ", ["bàn ghế", "chạy nhảy", "xinh xắn"], "“bác sĩ” chỉ người."],
+["Từ nào chỉ đồ dùng học tập?", "thước kẻ", ["cái nồi", "cái quạt", "bàn là"], "Thước kẻ dùng để học tập."],
+["Từ nào chỉ con vật?", "con trâu", ["cây tre", "bàn học", "dòng sông"], "“con trâu” là con vật."],
+["Từ nào chỉ cây cối?", "cây bàng", ["con gà", "hòn đá", "quyển vở"], "“cây bàng” là một loại cây."],
+["Từ nào chỉ tình cảm gia đình?", "yêu thương", ["chạy nhảy", "bàn ghế", "xanh biếc"], "“yêu thương” nói về tình cảm."]
+]);
+V2("Từ trái nghĩa, từ cùng nghĩa", [
+["Từ trái nghĩa với “cao” là:", "thấp", ["to", "dài", "rộng"], "Cao – thấp là hai từ trái nghĩa."],
+["Từ trái nghĩa với “nhanh” là:", "chậm", ["mau", "lẹ", "vội"], "Nhanh – chậm là hai từ trái nghĩa."],
+["Từ trái nghĩa với “sáng” là:", "tối", ["trắng", "đẹp", "nắng"], "Sáng – tối là hai từ trái nghĩa."],
+["Từ trái nghĩa với “vui” là:", "buồn", ["mừng", "hát", "cười"], "Vui – buồn là hai từ trái nghĩa."],
+["Từ trái nghĩa với “khóc” là:", "cười", ["buồn", "thương", "kêu"], "Khóc – cười là hai từ trái nghĩa."],
+["Từ nào cùng nghĩa với “chăm chỉ”?", "siêng năng", ["lười biếng", "ngoan ngoãn", "nhanh nhẹn"], "Chăm chỉ và siêng năng có nghĩa giống nhau."],
+["Từ nào cùng nghĩa với “bố”?", "ba", ["mẹ", "ông", "chú"], "Bố và ba cùng chỉ người sinh ra mình."],
+["Từ nào cùng nghĩa với “đẹp”?", "xinh", ["xấu", "to", "cao"], "Đẹp và xinh có nghĩa gần giống nhau."]
+]);
+V2("Câu và dấu câu", [
+["Câu nào là câu giới thiệu (Ai là gì?)?", "Bạn Lan là học sinh lớp 2A.", ["Lan đang đọc sách.", "Trời hôm nay rất đẹp.", "Mẹ em đi chợ."], "Câu giới thiệu có từ “là”: Ai là gì?"],
+["Bộ phận trả lời câu hỏi “Ai?” trong câu “Bạn Nam là lớp trưởng.” là:", "Bạn Nam", ["là lớp trưởng", "lớp trưởng", "Nam là"], "“Ai là lớp trưởng?” – Bạn Nam."],
+["Bộ phận trả lời câu hỏi “là gì?” trong câu “Cô Hoa là giáo viên.” là:", "giáo viên", ["Cô Hoa", "Cô", "Hoa là"], "“Cô Hoa là gì?” – giáo viên."],
+["Cuối câu kể cần đặt dấu gì?", "dấu chấm", ["dấu phẩy", "dấu chấm hỏi", "dấu hai chấm"], "Câu kể kết thúc bằng dấu chấm."],
+["Cuối câu hỏi cần đặt dấu gì?", "dấu chấm hỏi", ["dấu chấm", "dấu phẩy", "dấu chấm than"], "Câu hỏi kết thúc bằng dấu chấm hỏi."],
+["Câu nào đặt dấu phẩy đúng?", "Em thích ăn táo, cam và xoài.", ["Em, thích ăn táo cam và xoài.", "Em thích, ăn táo cam và xoài.", "Em thích ăn táo cam và, xoài."], "Dấu phẩy ngăn cách các từ cùng chỉ sự vật: táo, cam và xoài."],
+["Sắp xếp các từ thành câu đúng: “mẹ – nấu – cơm – em”", "Mẹ em nấu cơm.", ["Em mẹ nấu cơm.", "Cơm nấu mẹ em.", "Nấu mẹ em cơm."], "Câu có nghĩa: Mẹ em nấu cơm."],
+["Câu nào là câu hỏi?", "Bạn tên là gì?", ["Bạn tên là Lan.", "Hôm nay trời nắng.", "Con chó đang chạy."], "Câu hỏi để hỏi, cuối câu có dấu chấm hỏi."],
+["Câu nào bộc lộ cảm xúc?", "Chà, bông hoa đẹp quá!", ["Em đang tưới hoa.", "Bạn có thích hoa không?", "Hoa hồng màu đỏ."], "Câu có “Chà… quá!” và dấu chấm than bộc lộ cảm xúc."],
+["Câu “Con mèo đang bắt chuột.” thuộc kiểu câu:", "Ai làm gì?", ["Ai là gì?", "Ai thế nào?", "Câu hỏi"], "“đang bắt chuột” nói việc làm: Ai làm gì?"],
+["Câu “Bầu trời xanh ngắt.” thuộc kiểu câu:", "Ai (cái gì) thế nào?", ["Ai làm gì?", "Ai là gì?", "Câu hỏi"], "“xanh ngắt” nói đặc điểm: Cái gì thế nào?"],
+["Chữ cái đầu câu cần:", "viết hoa", ["viết thường", "gạch chân", "in đậm"], "Chữ cái đầu câu phải viết hoa."],
+["Tên riêng của người phải viết:", "hoa chữ cái đầu của mỗi tiếng", ["thường hết", "hoa chữ cuối cùng", "không cần viết hoa"], "Ví dụ: Nguyễn Thị Lan."],
+["Cách viết tên riêng nào đúng?", "Nguyễn Thị Lan", ["nguyễn thị lan", "Nguyễn thị lan", "nguyễn Thị Lan"], "Viết hoa chữ cái đầu của mỗi tiếng."],
+["Tên địa danh viết đúng là:", "Hà Nội", ["hà nội", "Hà nội", "hà Nội"], "Tên riêng của địa danh viết hoa chữ cái đầu mỗi tiếng."]
+]);
+var L2_P1 = "Sáng nào, bé Lan cũng dậy sớm. Bạn ấy đánh răng, rửa mặt rồi tự xếp gọn chăn màn. Mẹ rất vui vì Lan là cô bé ngoan.",
+    L2_P2 = "Mùa thu, bầu trời xanh cao. Những chiếc lá vàng rơi nhẹ trên sân trường. Các bạn học sinh náo nức đón ngày khai giảng.";
+V2("Đọc hiểu", [
+["Đọc đoạn văn: “" + L2_P1 + "”\nSáng nào bé Lan cũng làm gì đầu tiên?", "Dậy sớm", ["Đi chợ", "Xem ti vi", "Chơi ở sân"], "Câu đầu: “Sáng nào, bé Lan cũng dậy sớm.”"],
+["Đọc đoạn văn: “" + L2_P1 + "”\nLan tự làm việc gì?", "Xếp gọn chăn màn", ["Nấu cơm", "Rửa bát", "Quét nhà"], "“tự xếp gọn chăn màn”."],
+["Đọc đoạn văn: “" + L2_P1 + "”\nVì sao mẹ vui?", "Vì Lan là cô bé ngoan", ["Vì Lan đi chơi", "Vì Lan được điểm 10", "Vì Lan có quà"], "“Mẹ rất vui vì Lan là cô bé ngoan.”"],
+["Đọc đoạn văn: “" + L2_P2 + "”\nBầu trời mùa thu như thế nào?", "xanh cao", ["xám xịt", "đỏ rực", "tối đen"], "“bầu trời xanh cao”."],
+["Đọc đoạn văn: “" + L2_P2 + "”\nLá vàng rơi ở đâu?", "trên sân trường", ["trên đường phố", "trong lớp học", "ngoài biển"], "“rơi nhẹ trên sân trường”."],
+["Đọc đoạn văn: “" + L2_P2 + "”\nCác bạn học sinh náo nức đón ngày gì?", "khai giảng", ["Tết", "Trung thu", "Quốc khánh"], "“đón ngày khai giảng”."]
+]);
+
+var L2_PARTS = {l2toan: ["toan"], l2viet: ["viet"], l2: ["toan", "viet"]};
+function buildL2(part) {
+  var out = [];
+  L2_PARTS[part].forEach(function (sj) {
+    if (sj === "toan") {
+      var seen = {};
+      L2T.forEach(function (g) {
+        for (var k = 0, tries = 0; k < g.n && tries < 200; tries++) {
+          var q = g.fn();
+          if (seen[q.q]) continue;
+          seen[q.q] = 1; q.subj = "toan"; q.topic = g.topic; out.push(q); k++;
+        }
+      });
+    } else {
+      shuffle(L2V).slice(0, 50).forEach(function (x) {
+        out.push({subj: "viet", topic: x.topic, q: x.q, opts: [x.ans].concat(x.wr), ans: x.ans,
+          h1: "Nhớ lại bài học về “" + x.topic + "”.", h2: "Đáp án bắt đầu bằng: “" + x.ans.split(" ").slice(0, 2).join(" ") + "…”", sol: x.sol, say: null});
+      });
+    }
+  });
+  return part === "l2" ? out : shuffle(out);
+}
+//L2-END
+
+
 
 
 
@@ -2889,6 +3073,20 @@ function audioBox(qd) {
 function stopTimer() { if (ui.timerId) { clearInterval(ui.timerId); ui.timerId = null; } }
 
 /* ================= MÀN HÌNH CHỦ ================= */
+function l2Card() {
+  var recent = (store.rev || []).filter(function (r) { return L2_PARTS[r.part]; }).slice(-3).reverse().map(function (r) { return (r.part === "l2toan" ? "Toán " : r.part === "l2viet" ? "Tiếng Việt " : "Cả hai ") + r.score + "/" + r.max; });
+  return el("section", {class: "card"},
+    el("h3", {text: "Ôn thi học kỳ I · Lớp 2"}),
+    el("p", {class: "muted", style: "margin:0 0 10px;font-size:.92rem",
+      text: "Mỗi bộ 50 câu: Toán (cộng, trừ có nhớ, tìm x, bài toán nhiều hơn/ít hơn, đơn vị đo, đường gấp khúc, xem đồng hồ, xem lịch) và Tiếng Việt (chính tả, từ loại, từ trái nghĩa, câu, dấu câu, đọc hiểu). Mỗi lần là một đề mới, có giải thích sau mỗi câu."}),
+    el("div", {class: "row"},
+      el("button", {type: "button", class: "btn primary", id: "l2-toan", text: "Toán 50 câu", onclick: function () { startReview("l2toan", "2"); }}),
+      el("button", {type: "button", class: "btn primary", id: "l2-viet", text: "Tiếng Việt 50 câu", onclick: function () { startReview("l2viet", "2"); }})),
+    el("div", {style: "height:8px"}),
+    el("button", {type: "button", class: "btn", id: "l2-all", style: "width:100%", text: "Cả hai môn (100 câu)", onclick: function () { startReview("l2", "2"); }}),
+    recent.length ? el("p", {class: "muted", style: "font-size:.85rem;margin:10px 0 0", text: "Gần đây: " + recent.join(" · ")}) : null);
+}
+
 function englishCard(g) {
   var last = (store.rev || []).filter(function (r) { return (r.grade || "5") === g && r.part === "anh"; }).slice(-3).reverse().map(function (r) { return r.score + "/" + r.max; });
   return el("section", {class: "card"},
@@ -3008,6 +3206,7 @@ function renderHome() {
     g === "5" ? docCard() : null,
     g === "5" ? examCard() : null,
     g === "5" ? reviewCard() : null,
+    g === "2" ? l2Card() : null,
     englishCard(g),
     el("section", {class: "card"}, el("h3", {text: "7 ngày gần nhất"}), chart),
     el("section", {class: "card"}, el("h3", {text: "Thời gian mỗi câu"}), times,
@@ -3017,7 +3216,7 @@ function renderHome() {
       el("p", {class: "muted", style: "font-size:.88rem;margin-bottom:0",
         text: "Đề được sinh ngẫu nhiên từ ngân hàng câu hỏi theo chương trình học kỳ I; thiết bị ghi nhớ các câu đã ra để hạn chế lặp lại. Chọn “Trọng tâm ôn tập” để cả 5 câu của một môn tập trung vào một dạng bài. Điểm lưu trên chính thiết bị và trình duyệt này, không đồng bộ giữa các thiết bị."})),
     el("p", {class: "muted", style: "font-size:.8rem;text-align:center;margin:4px 0 0"},
-      "Phiên bản 22/12/2026 (+ câu trả lời ngắn, Sudoku đề in) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
+      "Phiên bản 22/12/2026 (+ ôn thi HKI lớp 2, Sudoku, câu trả lời ngắn) · Thiết bị này đã ghi nhận " + (today ? today.attempts.length : 0) + " lượt hôm nay")
   ]);
 }
 
@@ -3033,7 +3232,7 @@ function startRun(g, topicSel) {
 
 function startReview(part, g) {
   g = g || "5";
-  var G = GRADES[g], isShort = !!SHORT_PARTS[part], isDoc = !!DOC_PARTS[part] || isShort, list = (isShort ? buildShort(part) : isDoc ? buildDoc(part) : part === "anh" ? buildEnglish(g) : buildReview(part)).map(function (q) {
+  var G = GRADES[g], isShort = !!SHORT_PARTS[part], isL2 = !!L2_PARTS[part], isDoc = !!DOC_PARTS[part] || isShort, list = (isL2 ? buildL2(part) : isShort ? buildShort(part) : isDoc ? buildDoc(part) : part === "anh" ? buildEnglish(g) : buildReview(part)).map(function (q) {
     return {subj: q.subj, kind: q.kind || null, kw: q.kw || null, q: q.q, opts: q.opts ? shuffle(q.opts) : null, ans: q.ans, h1: q.h1, h2: q.h2, sol: q.sol, say: q.say || null, topic: q.topic};
   });
   run = {grade: g, review: part, list: list, i: 0, results: [], times: isShort ? {khoa: 120, su: 120, cn: 120} : isDoc ? {khoa: 60, su: 60, cn: 60} : G.times};
@@ -3950,7 +4149,7 @@ function finishRun() {
   renderResult(total, per);
 }
 
-var RV_PART = {all: "Ôn tập 200 câu (Toán + Tiếng Việt)", toan: "Ôn tập Toán 100 câu", viet: "Ôn tập Tiếng Việt 100 câu", anh: "Ôn tập Tiếng Anh 100 câu", khoa: "Ôn tập Khoa học 50 câu", su: "Ôn tập Lịch sử – Địa lí 50 câu", cn: "Ôn tập Công nghệ 50 câu", doc: "Ôn tập đề cương 150 câu", khoa_tl: "Câu trả lời ngắn Khoa học 50 câu", tl3: "Câu trả lời ngắn 3 môn 150 câu", su_tl: "Câu trả lời ngắn Lịch sử – Địa lí 50 câu", cn_tl: "Câu trả lời ngắn Công nghệ 50 câu", tl: "Câu trả lời ngắn Sử – Địa + Công nghệ 100 câu"};
+var RV_PART = {all: "Ôn tập 200 câu (Toán + Tiếng Việt)", toan: "Ôn tập Toán 100 câu", viet: "Ôn tập Tiếng Việt 100 câu", anh: "Ôn tập Tiếng Anh 100 câu", khoa: "Ôn tập Khoa học 50 câu", su: "Ôn tập Lịch sử – Địa lí 50 câu", cn: "Ôn tập Công nghệ 50 câu", doc: "Ôn tập đề cương 150 câu", khoa_tl: "Câu trả lời ngắn Khoa học 50 câu", tl3: "Câu trả lời ngắn 3 môn 150 câu", l2toan: "Ôn thi HKI lớp 2 · Toán 50 câu", l2viet: "Ôn thi HKI lớp 2 · Tiếng Việt 50 câu", l2: "Ôn thi HKI lớp 2 · Toán + Tiếng Việt 100 câu", su_tl: "Câu trả lời ngắn Lịch sử – Địa lí 50 câu", cn_tl: "Câu trả lời ngắn Công nghệ 50 câu", tl: "Câu trả lời ngắn Sử – Địa + Công nghệ 100 câu"};
 
 function writeCard() {
   var w = pick(WRITE5);
